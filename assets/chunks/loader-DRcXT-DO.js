@@ -1,0 +1,1 @@
+import{j as r}from"./client-Ctb0PJXS.js";import{L as t}from"./loader-CFpx2vUP.js";import"./utils-VNNtGTnX.js";import"./bundle-mjs-BGKYBunL.js";import"./motion-HBTB4CeL.js";import"./style-BdtxH3Yj.js";function p(){return r.jsx("div",{className:"stage",children:r.jsx(t,{})})}export{p as default};

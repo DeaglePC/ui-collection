@@ -1,0 +1,1 @@
+import{j as t}from"./client-Ctb0PJXS.js";import{M as o}from"./preferences-Ct596z13.js";import"./keyframery-BET4G3wf.js";import"./input-source-Tfct-dTv.js";import"./trusted-DBAcEQ3v.js";import"./change-BdK4lHUD.js";import"./dev-stub-DIToViFo.js";import"./env-CsRIqUC7.js";function l(){return t.jsx("div",{className:"stage",children:t.jsx(o,{children:"预览"})})}export{l as default};

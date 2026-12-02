@@ -1,0 +1,1 @@
+import{j as t}from"./client-Ctb0PJXS.js";import{G as r}from"./glitch-heading-DkotXR9V.js";import"./utils-CmRaKnAt.js";import"./bundle-mjs-BGKYBunL.js";function o(){return t.jsx("div",{className:"cybr-stage",children:t.jsx(r,{className:"text-[3.125rem]",children:"Signal lost"})})}export{o as default};

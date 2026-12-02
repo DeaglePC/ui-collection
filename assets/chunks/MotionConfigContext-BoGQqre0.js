@@ -1,0 +1,1 @@
+import{r as n}from"./client-Ctb0PJXS.js";function o(t){const e=n.useRef(null);return e.current===null&&(e.current=t()),e.current}const s=n.createContext({transformPagePoint:t=>t,isStatic:!1,reducedMotion:"never"});export{s as M,o as u};
