@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { Dot, DotSwarm, NavigationSwarm, type Shape } from "dots-swarm";
 import { Stage } from "./stage";
+import { useLang } from "@/lib/i18n";
 
 const FREE_SHAPES = [
   "cloud",
@@ -35,6 +36,7 @@ function SwarmDemo() {
 }
 
 function DotDemo() {
+  const [lang] = useLang();
   return (
     <Stage>
       <Dot
@@ -46,7 +48,7 @@ function DotDemo() {
           { size: 16, y: -36, color: "#d5f999", duration: 0.7 },
         ]}
         loop
-        label="单点运动"
+        label={lang === "en" ? "Single dot" : "单点运动"}
       />
     </Stage>
   );

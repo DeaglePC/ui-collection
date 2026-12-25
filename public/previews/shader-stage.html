@@ -92,7 +92,10 @@
         if (showBadge && !isFit) {
           const badge = document.createElement("div");
           badge.className = "badge";
-          badge.textContent = "WebGL 实时预览 · WebGPU 源码可复制";
+          badge.textContent =
+            params.get("lang") === "en"
+              ? "WebGL Live Preview · WebGPU Source Ready"
+              : "WebGL 实时预览 · WebGPU 源码可复制";
           root.appendChild(badge);
         }
 

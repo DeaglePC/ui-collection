@@ -16,6 +16,7 @@ import { ClickSpark } from "@/vendor/mekai/ui/click-spark";
 import { TiltCard } from "@/vendor/mekai/ui/tilt-card";
 import { Folder } from "@/vendor/mekai/ui/folder";
 import { Stage } from "./stage";
+import { useLang } from "@/lib/i18n";
 
 function CyclingHealth() {
   const [v, setV] = useState(100);
@@ -52,16 +53,71 @@ function CyclingXp() {
   );
 }
 
-export const mekaiPreviews: Record<string, () => ReactElement> = {
-  "mekai-split-text": () => (
+function T({ zh, en }: { zh: string; en: string }) {
+  const [lang] = useLang();
+  return <>{lang === "en" ? en : zh}</>;
+}
+
+function SplitTextDemo() {
+  const [lang] = useLang();
+  return (
     <Stage>
       <SplitText
-        text="字母逐个弹簧就位"
+        text={lang === "en" ? "Spring letter reveal" : "字母逐个弹簧就位"}
         once={false}
         className="text-3xl font-semibold tracking-tight text-[#f2eee6]"
       />
     </Stage>
-  ),
+  );
+}
+
+function BlurTextDemo() {
+  const [lang] = useLang();
+  return (
+    <Stage>
+      <BlurText
+        text={lang === "en" ? "Words emerge from blur" : "词语从模糊里走出来"}
+        once={false}
+        className="text-3xl font-semibold tracking-tight text-[#f2eee6]"
+      />
+    </Stage>
+  );
+}
+
+function ShinyTextDemo() {
+  const [lang] = useLang();
+  return (
+    <Stage>
+      <ShinyText
+        text={lang === "en" ? "Shimmer sweeping text" : "一道光从字上扫过"}
+        className="text-3xl font-semibold tracking-tight"
+      />
+    </Stage>
+  );
+}
+
+function FolderDemo() {
+  const [lang] = useLang();
+  return (
+    <Stage>
+      <div className="pointer-events-auto">
+        <Folder
+          openOnHover
+          size={1.4}
+          items={[
+            <div key="a" className="h-full w-full bg-[#f2eee6]" />,
+            <div key="b" className="h-full w-full bg-[#e07a3d]" />,
+            <div key="c" className="h-full w-full bg-[#f0c37a]" />,
+          ]}
+          label={lang === "en" ? "Folder" : "文件夹"}
+        />
+      </div>
+    </Stage>
+  );
+}
+
+export const mekaiPreviews: Record<string, () => ReactElement> = {
+  "mekai-split-text": () => <SplitTextDemo />,
   "mekai-scramble-text": () => (
     <Stage>
       <ScrambleText
@@ -70,23 +126,8 @@ export const mekaiPreviews: Record<string, () => ReactElement> = {
       />
     </Stage>
   ),
-  "mekai-blur-text": () => (
-    <Stage>
-      <BlurText
-        text="词语从模糊里走出来"
-        once={false}
-        className="text-3xl font-semibold tracking-tight text-[#f2eee6]"
-      />
-    </Stage>
-  ),
-  "mekai-shiny-text": () => (
-    <Stage>
-      <ShinyText
-        text="一道光从字上扫过"
-        className="text-3xl font-semibold tracking-tight"
-      />
-    </Stage>
-  ),
+  "mekai-blur-text": () => <BlurTextDemo />,
+  "mekai-shiny-text": () => <ShinyTextDemo />,
   "mekai-pixel-button": () => (
     <Stage>
       <div className="pointer-events-auto">
@@ -98,7 +139,7 @@ export const mekaiPreviews: Record<string, () => ReactElement> = {
     <Stage>
       <div className="pointer-events-auto">
         <MagneticButton className="rounded-full bg-[#f2eee6] text-[#0c0b09] px-6 py-3 font-medium">
-          靠近试试
+          <T zh="靠近试试" en="Hover nearby" />
         </MagneticButton>
       </div>
     </Stage>
@@ -118,7 +159,7 @@ export const mekaiPreviews: Record<string, () => ReactElement> = {
   "mekai-click-spark": () => (
     <Stage>
       <ClickSpark className="pointer-events-auto rounded-xl border border-[#2a2620] px-10 py-12 text-sm text-[#c9c2b6]">
-        点击任意位置
+        <T zh="点击任意位置" en="Click anywhere" />
       </ClickSpark>
     </Stage>
   ),
@@ -127,25 +168,12 @@ export const mekaiPreviews: Record<string, () => ReactElement> = {
       <div className="pointer-events-auto w-[240px]">
         <TiltCard className="rounded-xl border border-[#2a2620] bg-[#1c1a15] p-6">
           <p className="text-lg font-medium">Tilt Card</p>
-          <p className="mt-2 text-sm text-[#8f877c]">把指针放上来，卡片会跟着倾斜。</p>
+          <p className="mt-2 text-sm text-[#8f877c]">
+            <T zh="把指针放上来，卡片会跟着倾斜。" en="Move cursor over the card to tilt in 3D." />
+          </p>
         </TiltCard>
       </div>
     </Stage>
   ),
-  "mekai-folder": () => (
-    <Stage>
-      <div className="pointer-events-auto">
-        <Folder
-          openOnHover
-          size={1.4}
-          items={[
-            <div key="a" className="h-full w-full bg-[#f2eee6]" />,
-            <div key="b" className="h-full w-full bg-[#e07a3d]" />,
-            <div key="c" className="h-full w-full bg-[#f0c37a]" />,
-          ]}
-          label="文件夹"
-        />
-      </div>
-    </Stage>
-  ),
+  "mekai-folder": () => <FolderDemo />,
 };

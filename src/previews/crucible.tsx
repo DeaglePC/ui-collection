@@ -14,10 +14,19 @@ import { Piston } from "@/vendor/crucible/piston/piston";
 import { Flywheel } from "@/vendor/crucible/flywheel/flywheel";
 import type { RelayStatus } from "@/vendor/crucible/relay/relay";
 import { Stage } from "./stage";
+import { useLang } from "@/lib/i18n";
+
+function T({ zh, en }: { zh: string; en: string }) {
+  const [lang] = useLang();
+  return <>{lang === "en" ? en : zh}</>;
+}
 
 function MurmurDemo() {
+  const [lang] = useLang();
   const stream = useScriptedStream(
-    "每个到达的词会向上淡入就位。适合用在 AI 对话的流式回答里，思考过程也可以折叠显示。",
+    lang === "en"
+      ? "Each arriving word fades smoothly upward into place — crafted for streaming AI responses."
+      : "每个到达的词会向上淡入就位。适合用在 AI 对话的流式回答里，思考过程也可以折叠显示。",
     { cps: 36, startDelay: 400 },
   );
   return (
@@ -30,6 +39,7 @@ function MurmurDemo() {
 }
 
 function RelayDemo() {
+  const [lang] = useLang();
   const sequence: RelayStatus[] = ["pending", "running", "success"];
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -41,7 +51,7 @@ function RelayDemo() {
       <div className="w-[min(400px,90%)]">
         <Relay
           name="search_docs"
-          summary="查找许可条款"
+          summary={lang === "en" ? "Checking license terms" : "查找许可条款"}
           status={sequence[i]}
         />
       </div>
@@ -50,6 +60,7 @@ function RelayDemo() {
 }
 
 function SluiceDemo() {
+  const [lang] = useLang();
   const [v, setV] = useState("");
   return (
     <Stage>
@@ -57,7 +68,7 @@ function SluiceDemo() {
         <Sluice
           value={v}
           onValueChange={setV}
-          placeholder="问任何事…"
+          placeholder={lang === "en" ? "Ask anything…" : "问任何事…"}
           onSubmit={() => setV("")}
         />
       </div>
@@ -65,30 +76,43 @@ function SluiceDemo() {
   );
 }
 
-export const cruciblePreviews: Record<string, () => ReactElement> = {
-  "crucible-anneal": () => (
+function AnnealDemo() {
+  const [lang] = useLang();
+  return (
     <Stage>
-      <Anneal
-        by="word"
-        repeat
-        className="text-3xl font-medium tracking-tight text-[#f2eee6]"
-      >
-        文字从模糊里退火变清晰
+      <Anneal by="word" repeat className="text-3xl font-medium tracking-tight text-[#f2eee6]">
+        {lang === "en" ? "Text sharpens cleanly from blur" : "文字从模糊里退火变清晰"}
       </Anneal>
     </Stage>
-  ),
-  "crucible-cipher": () => (
+  );
+}
+
+function CipherDemo() {
+  const [lang] = useLang();
+  return (
     <Stage>
       <Cipher className="text-3xl font-medium tracking-tight text-[#f2eee6]" repeat>
-        符文翻搅后再淬成句子
+        {lang === "en" ? "Glyphs decode into clear text" : "符文翻搅后再淬成句子"}
       </Cipher>
     </Stage>
-  ),
-  "crucible-gild": () => (
+  );
+}
+
+function GildDemo() {
+  const [lang] = useLang();
+  return (
     <Stage>
-      <Gild className="text-4xl font-medium tracking-tight">鎏金扫过字形</Gild>
+      <Gild className="text-4xl font-medium tracking-tight">
+        {lang === "en" ? "Gilded light across type" : "鎏金扫过字形"}
+      </Gild>
     </Stage>
-  ),
+  );
+}
+
+export const cruciblePreviews: Record<string, () => ReactElement> = {
+  "crucible-anneal": () => <AnnealDemo />,
+  "crucible-cipher": () => <CipherDemo />,
+  "crucible-gild": () => <GildDemo />,
   "crucible-murmur": () => <MurmurDemo />,
   "crucible-relay": () => <RelayDemo />,
   "crucible-sluice": () => <SluiceDemo />,
@@ -111,13 +135,17 @@ export const cruciblePreviews: Record<string, () => ReactElement> = {
   "crucible-quench": () => (
     <Stage>
       <div className="pointer-events-auto">
-        <Quench className="px-6 py-3 text-sm">点击看涟漪</Quench>
+        <Quench className="px-6 py-3 text-sm">
+          <T zh="点击看涟漪" en="Click for ripple" />
+        </Quench>
       </div>
     </Stage>
   ),
   "crucible-sheen": () => (
     <Stage>
-      <Sheen>扫光按钮</Sheen>
+      <Sheen>
+        <T zh="扫光按钮" en="Sheen Button" />
+      </Sheen>
     </Stage>
   ),
   "crucible-piston": () => (
@@ -127,7 +155,7 @@ export const cruciblePreviews: Record<string, () => ReactElement> = {
           onClick={() => new Promise((r) => setTimeout(r, 900))}
           className="px-6 py-3 text-sm"
         >
-          提交
+          <T zh="提交" en="Submit" />
         </Piston>
       </div>
     </Stage>

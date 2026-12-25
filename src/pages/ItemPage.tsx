@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router";
 import { getRelatedItems, useItem } from "@/data/catalog";
 import { loadItemSource } from "@/data/load-source";
 import type { ItemSource } from "@/data/types";
-import { categoryLabel, itemDescription, itemTitle, licenseLabel, useT } from "@/lib/i18n";
+import { categoryLabel, filterDisplayTags, itemDescription, itemNoticeText, itemTitle, licenseLabel, useT } from "@/lib/i18n";
 import { PreviewFrame } from "@/components/PreviewFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { SourceBlock } from "@/components/SourceBlock";
@@ -65,17 +65,16 @@ export default function ItemPage() {
   const prompt = source?.prompt ?? "";
   const originalUrl = source?.originalUrl || item.originalUrl || item.sourceUrl;
   const install = source?.install || item.install;
-  const notice = source?.notice || item.notice;
+  const notice = itemNoticeText(source?.notice || item.notice, lang);
+  const displayTags = filterDisplayTags(item.tags, lang);
   const waiting = source === null && (item.fileCount > 0 || item.hasPrompt);
 
   const canPreview = item.kind !== "link" && item.preview !== "none" && (item.preview !== "code" || Boolean(item.stagePage));
   const standaloneHref =
     item.stagePage && item.stageSlug
-      ? `./${item.stagePage}?name=${encodeURIComponent(item.stageSlug)}`
+      ? `./${item.stagePage}?name=${encodeURIComponent(item.stageSlug)}&lang=${lang}`
       : item.preview === "iframe" && item.iframeSrc
-        ? item.iframeSrc.startsWith("/")
-          ? `.${item.iframeSrc}`
-          : item.iframeSrc
+        ? `${item.iframeSrc.startsWith("/") ? `.${item.iframeSrc}` : item.iframeSrc}${item.iframeSrc.includes("?") ? "&" : "?"}lang=${lang}`
         : "";
 
   const stageWidthClass =
@@ -242,13 +241,13 @@ export default function ItemPage() {
         <div className="order-1 lg:order-2">
           <div className="lg:sticky lg:top-20 space-y-4">
             <SourceBlock item={item} originalUrl={originalUrl} prominent />
-            {item.tags.length ? (
+            {displayTags.length ? (
               <div className="panel p-4">
                 <div className="text-[10.5px] font-mono tracking-[0.15em] uppercase text-[var(--color-dim)] mb-2.5">
                   {t.tagsTitle}
                 </div>
                 <div className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
+                  {displayTags.map((tag) => (
                     <Link
                       key={tag}
                       to={`/?q=${encodeURIComponent(tag)}`}

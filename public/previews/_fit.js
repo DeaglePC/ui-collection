@@ -1,6 +1,25 @@
 /* Card previews pass ?fit=1. Fit cleanly without scrollbars or clipped/blank scroll-reveal traps. */
 (function () {
-  var fit = new URLSearchParams(location.search).get("fit") === "1";
+  var sp = new URLSearchParams(location.search);
+  var fit = sp.get("fit") === "1";
+  var isEn = sp.get("lang") === "en";
+  if (isEn) {
+    document.documentElement.lang = "en";
+    var EN_HINTS = {
+      "进入画面后数字会翻滚到位。": "Numbers roll into place on view.",
+      "把指针放在标题上试试。": "Hover over the title to scramble.",
+      "向下滚动页面看视差效果。": "Scroll to preview parallax motion.",
+    };
+    var translateHints = function () {
+      var nodes = document.querySelectorAll("p, .hint");
+      for (var i = 0; i < nodes.length; i++) {
+        var t = (nodes[i].textContent || "").trim();
+        if (EN_HINTS[t]) nodes[i].textContent = EN_HINTS[t];
+      }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", translateHints);
+    else translateHints();
+  }
   var css = document.createElement("style");
   css.textContent = fit
     ? "html{color-scheme:dark;background:#060709}html,body{margin:0;width:100%;height:100%;overflow:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}body{box-sizing:border-box;padding:10px 14px!important;place-content:center}html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}"

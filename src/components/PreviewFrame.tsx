@@ -10,12 +10,16 @@ function assetUrl(src: string): string {
   return src;
 }
 
-function withFit(src: string, fit: boolean, sourceId?: string) {
+function withFit(src: string, fit: boolean, sourceId?: string, lang?: string) {
   const url = assetUrl(src);
-  if (!fit) return url;
   const sep = url.includes("?") ? "&" : "?";
-  const extra = sourceId === "radiant" ? "&p=0.5" : "";
-  return `${url}${sep}fit=1${extra}`;
+  const parts: string[] = [];
+  if (fit) {
+    parts.push("fit=1");
+    if (sourceId === "radiant") parts.push("p=0.5");
+  }
+  if (lang) parts.push(`lang=${lang}`);
+  return parts.length ? `${url}${sep}${parts.join("&")}` : url;
 }
 
 function useNearViewport() {
@@ -89,7 +93,7 @@ export const PreviewFrame = memo(function PreviewFrame({
   /** Keep off-screen interactive showcases (like Hero Spotlight) paused once scrolled away. */
   unmountOffscreen?: boolean;
 }) {
-  const { t } = useT();
+  const { lang, t } = useT();
   const { ref, near } = useNearViewport();
   const [frameReady, setFrameReady] = useState(false);
 
@@ -130,7 +134,7 @@ export const PreviewFrame = memo(function PreviewFrame({
       ? Math.max(h, item.category === "背景/Shader" || item.sourceId === "cybr" ? 580 : 480)
       : h;
     const fitQuery = interactive ? "" : "&fit=1";
-    const stageUrl = `./${item.stagePage}?name=${encodeURIComponent(item.stageSlug!)}${fitQuery}${reloadKey ? `&r=${reloadKey}` : ""}`;
+    const stageUrl = `./${item.stagePage}?name=${encodeURIComponent(item.stageSlug!)}${fitQuery}&lang=${lang}${reloadKey ? `&r=${reloadKey}` : ""}`;
     return (
       <div
         ref={ref}
@@ -142,7 +146,7 @@ export const PreviewFrame = memo(function PreviewFrame({
         <StageArt item={item} />
         {showLive ? (
           <iframe
-            key={reloadKey}
+            key={`${reloadKey}-${lang}`}
             title={`${item.nameZh} 实时预览`}
             src={stageUrl}
             sandbox="allow-scripts allow-same-origin"
@@ -188,9 +192,9 @@ export const PreviewFrame = memo(function PreviewFrame({
       <StageArt item={item} />
       {showLive && item.preview === "iframe" && item.iframeSrc ? (
         <iframe
-          key={reloadKey}
+          key={`${reloadKey}-${lang}`}
           title={`${item.nameZh} 预览`}
-          src={`${withFit(item.iframeSrc, !interactive, item.sourceId)}${reloadKey ? `&r=${reloadKey}` : ""}`}
+          src={`${withFit(item.iframeSrc, !interactive, item.sourceId, lang)}${reloadKey ? `&r=${reloadKey}` : ""}`}
           sandbox="allow-scripts allow-same-origin"
           scrolling={interactive ? "auto" : "no"}
           loading="lazy"

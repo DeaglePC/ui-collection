@@ -123,42 +123,78 @@ export function licenseFullLabel(lic: string, lang: Lang): string {
   return lic;
 }
 
+const HAS_CJK = /[\u4e00-\u9fff]/;
+
 export function itemTitle(item: Item, lang: Lang): { primary: string; secondary: string } {
   if (lang === "en") {
     const primary = item.name || item.nameZh;
-    const secondary = item.nameZh && item.nameZh !== primary ? item.nameZh : item.sourceName;
-    return { primary, secondary };
+    return { primary, secondary: "" };
   }
   const primary = item.nameZh || item.name;
   const secondary = item.name && item.name !== primary ? item.name : "";
   return { primary, secondary };
 }
 
+const SOURCE_EN_DESC: Record<string, (item: Item, catEn: string) => string> = {
+  shaders: (i) => `${i.name} shader from the MIT Shaders package with real-time GPU preview and copyable WebGPU/React code.`,
+  lucian: (i, c) => `Interactive MIT ${c} element "${i.name}" from Lucian UX/UI Prompt with standalone live preview and source.`,
+  radiant: (i) => `Real-time interactive WebGL shader "${i.name}" by ${i.author || "Radiant"} under MIT license.`,
+  foundry44: (i, c) => `Zero-dependency MIT ${c} micro-interaction "${i.name}" from Foundry44 with standalone vanilla JS & React usage.`,
+  affect: (i, c) => `MIT ${c} component "${i.name}" from affectUI, including clean variant source files (free open-source tier).`,
+  eased: (i, c) => `Spring-eased MIT ${c} primitive "${i.name}" from Eased UI with critically damped motion tokens.`,
+  keyframery: (i, c) => `Pure-CSS motion ${c} component "${i.name}" from Keyframery with adjustable speed tokens.`,
+  asciicn: (i, c) => `ASCII / matrix ${c} component "${i.name}" from asciicn powered by its lightweight character canvas engine.`,
+  republic: (i, c) => `Editorial interactive ${c} block "${i.name}" from Republic UI under MIT license.`,
+  mekai: (i, c) => `Game-grade interactive ${c} component "${i.name}" from Mekai UI built with React and Motion.`,
+  crucible: (i, c) => `Tactile motion ${c} component "${i.name}" from Crucible's free MIT registry.`,
+  voiceorbs: (i) => `Animated AI voice-state orb "${i.name}" from VoiceOrbs supporting idle, listening, thinking, and speaking states.`,
+  thinkingorbs: (i) => `SVG AI agent state orb "${i.name}" from Thinking Orbs with multi-state variants and currentColor styling.`,
+  dots: (i) => `Particle swarm motion component "${i.name}" from the open-source dots-swarm MIT core.`,
+  libraries: (i, c) => `Standalone MIT npm ${c} package "${i.name}" from Libraries.dev with live interactive preview.`,
+  cuekit: (i, c) => `Design-engineered ${c} foundation "${i.name}" from Cue Kit with copyable source and motion prompts.`,
+  ndekoui: (i, c) => `AI-native ${c} component "${i.name}" from ndekoui built with React and Motion.`,
+};
+
 export function itemDescription(item: Item, lang: Lang): string {
   if (lang === "zh") return item.description;
-  const raw = item.description || "";
-  // Many items already include English descriptions after a Chinese prefix ending with 「...」。
-  const afterPeriod = raw.match(/」[。.]\s*([A-Za-z][\s\S]+)$/);
-  if (afterPeriod) {
-    return afterPeriod[1].replace(/Pro\s*未收录[。.]?/g, "").trim();
+  const raw = (item.description || "").trim();
+
+  // Extract genuine upstream English copy after Chinese wrapper prefix (e.g. Peel, Arc, CYBR, Furin, ns-ui)
+  const afterWrapper = raw.match(/」[。.]\s*([A-Za-z][\s\S]+)$/);
+  if (afterWrapper) {
+    const cleaned = afterWrapper[1]
+      .replace(/\s*Pro\s*未收录[。.]?/g, "")
+      .replace(/\s*仅链接[。.]?/g, "")
+      .trim();
+    if (cleaned.length >= 12 && !HAS_CJK.test(cleaned)) {
+      return cleaned;
+    }
   }
-  // If description is already mostly English, return as-is
-  const asciiCount = (raw.match(/[A-Za-z]/g) || []).length;
-  if (asciiCount > raw.length * 0.45) return raw;
+
+  // Already pure English
+  if (raw && !HAS_CJK.test(raw)) return raw;
 
   if (item.kind === "link") {
-    return `External reference from ${item.sourceName}. Linked for discovery only; source code is not mirrored.`;
+    return `External reference from ${item.sourceName}. Indexed for discovery only; source code is not mirrored due to non-standard license terms.`;
   }
-  if (item.sourceId === "shaders") {
-    return `${item.name} shader from the MIT Shaders package with live GPU preview and copyable React/WebGPU source.`;
-  }
-  if (item.sourceId === "lucian") {
-    return `Interactive MIT UI element "${item.name}" from ${item.sourceName} with standalone preview and copyable code.`;
-  }
-  if (item.sourceId === "radiant") {
-    return `Interactive WebGL shader "${item.name}" by ${item.author || "Radiant"} under MIT license.`;
-  }
-  return `Open-source ${categoryLabel(item.category, "en").toLowerCase()} component "${item.name}" from ${item.sourceName} (${licenseLabel(item.license, "en")}).`;
+
+  const catEn = categoryLabel(item.category, "en").toLowerCase();
+  const builder = SOURCE_EN_DESC[item.sourceId];
+  if (builder) return builder(item, catEn);
+
+  return `Open-source ${catEn} component "${item.name}" from ${item.sourceName} (${licenseLabel(item.license, "en")}).`;
+}
+
+export function filterDisplayTags(tags: string[], lang: Lang): string[] {
+  if (lang === "zh") return tags;
+  const out = tags.filter((tag) => !HAS_CJK.test(tag));
+  return out.length ? out : [];
+}
+
+export function itemNoticeText(notice: string, lang: Lang): string {
+  if (!notice) return "";
+  if (lang === "zh" || !HAS_CJK.test(notice)) return notice;
+  return "";
 }
 
 export const MESSAGES = {

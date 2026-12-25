@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { enableStageEn } from "../src/lib/stage-i18n";
 import "./stage.css";
 
 const loaders = import.meta.glob("./mounts/*.tsx");
@@ -49,6 +50,7 @@ async function boot() {
   const name = sp.get("name") || "";
   const fit = sp.get("fit") === "1";
   setupFit(fit);
+  enableStageEn(rootEl);
   const load = loaders[`./mounts/${name}.tsx`];
   if (!name || !load) {
     createRoot(rootEl).render(<Missing name={name || "未命名"} />);

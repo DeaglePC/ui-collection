@@ -77,6 +77,7 @@ html, body, #root { margin: 0; width: 100%; min-height: 100%; background: var(--
 function stageTsx(id) {
   return `import { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { enableStageEn } from "../src/lib/stage-i18n";
 import "./stage.css";
 
 const loaders = import.meta.glob("./mounts/*.tsx");
@@ -119,6 +120,7 @@ async function boot() {
   const sp = new URLSearchParams(location.search);
   const name = sp.get("name") || "";
   setupFit(sp.get("fit") === "1");
+  enableStageEn(rootEl);
   const load = loaders[\`./mounts/\${name}.tsx\`];
   if (!name || !load) {
     createRoot(rootEl).render(<p className="stage-error" data-${id}="error">没有找到「{name || "未命名"}」的预览。</p>);

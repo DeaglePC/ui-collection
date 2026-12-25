@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { enableStageEn } from "../src/lib/stage-i18n";
 import "./nsui.css";
 
 const loaders = import.meta.glob("./mounts/*.tsx");
@@ -28,6 +29,7 @@ async function boot() {
   if (!rootEl) return;
   const sp = new URLSearchParams(location.search);
   const name = sp.get("name") || "";
+  enableStageEn(rootEl);
   if (sp.get("fit") === "1") {
     const style = document.createElement("style");
     style.textContent = "html,body,#root,.ns-stage{overflow:hidden!important;scrollbar-width:none!important}.ns-stage>*{min-height:0!important}";

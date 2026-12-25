@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { enableStageEn } from "../src/lib/stage-i18n";
 import "./cybr.css";
 
 const loaders = import.meta.glob("./mounts/*.tsx");
@@ -36,6 +37,7 @@ async function boot() {
   if (!rootEl) return;
   const sp = new URLSearchParams(location.search);
   const name = sp.get("name") || "";
+  enableStageEn(rootEl);
   if (sp.get("fit") === "1") {
     const style = document.createElement("style");
     style.textContent = "html,body,#root{overflow:hidden!important;height:100%!important;scrollbar-width:none!important}.cybr-stage{min-height:100vh!important;padding:12px 14px!important}.cybr-stage-fill>:not(button){min-height:0!important}";

@@ -9,6 +9,7 @@ import { VoiceBeam } from "voice-glow";
 import { BotAvatar } from "bot-avatars";
 import { ImageGeneration } from "img-fx";
 import { Stage } from "./stage";
+import { useLang } from "@/lib/i18n";
 
 const ORB_STATES = [
   "searching",
@@ -69,6 +70,7 @@ function GooeyDemo() {
 const voiceLevel = () => (Math.sin(performance.now() / 220) * 0.5 + 0.5) * 0.85;
 
 function VoiceDemo() {
+  const [lang] = useLang();
   return (
     <Stage>
       <VoiceBeam level={voiceLevel} type="pill">
@@ -83,7 +85,7 @@ function VoiceDemo() {
             textAlign: "center",
           }}
         >
-          语音光晕
+          {lang === "en" ? "Voice Glow" : "语音光晕"}
         </div>
       </VoiceBeam>
     </Stage>
@@ -107,25 +109,32 @@ function BotDemo() {
   );
 }
 
-export const librariesPreviews: Record<string, () => ReactElement> = {
-  "libraries-border-beam": () => (
+function BorderBeamDemo() {
+  const [lang] = useLang();
+  return (
     <Stage>
       <BorderBeam size="md">
         <div
           style={{
             padding: "36px 40px",
             borderRadius: 18,
-            background: "#1d1b16",
+            background: "#14161c",
             minWidth: 240,
             textAlign: "center",
           }}
         >
           <p className="text-lg font-medium">Border Beam</p>
-          <p className="mt-1 text-sm text-[#8f877c]">光沿边框走一圈</p>
+          <p className="mt-1 text-sm text-[#8f95a3]">
+            {lang === "en" ? "Animated light tracing the border" : "光沿边框走一圈"}
+          </p>
         </div>
       </BorderBeam>
     </Stage>
-  ),
+  );
+}
+
+export const librariesPreviews: Record<string, () => ReactElement> = {
+  "libraries-border-beam": () => <BorderBeamDemo />,
   "libraries-thinking-orbs": () => <ThinkingDemo />,
   "libraries-metal-fx": () => (
     <Stage>
