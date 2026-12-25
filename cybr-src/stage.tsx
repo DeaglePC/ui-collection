@@ -34,7 +34,27 @@ function Missing({ name }: { name: string }) {
 async function boot() {
   const rootEl = document.getElementById("root");
   if (!rootEl) return;
-  const name = new URLSearchParams(location.search).get("name") || "";
+  const sp = new URLSearchParams(location.search);
+  const name = sp.get("name") || "";
+  if (sp.get("fit") === "1") {
+    const style = document.createElement("style");
+    style.textContent = "html,body,#root{overflow:hidden!important;height:100%!important;scrollbar-width:none!important}.cybr-stage{min-height:100vh!important;padding:12px 14px!important}.cybr-stage-fill>:not(button){min-height:0!important}";
+    document.head.appendChild(style);
+    const rescale = () => {
+      const body = document.body;
+      const stage = document.querySelector<HTMLElement>(".cybr-stage");
+      if (!body || !stage) return;
+      body.style.zoom = "1";
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
+      const sw = Math.max(stage.scrollWidth, body.scrollWidth, 1);
+      const sh = Math.max(stage.scrollHeight, body.scrollHeight, 1);
+      const scale = Math.max(0.42, Math.min(1, vw / sw, vh / sh));
+      if (scale < 0.99) body.style.zoom = scale.toFixed(3);
+    };
+    window.addEventListener("resize", rescale);
+    setTimeout(() => { rescale(); requestAnimationFrame(rescale); setTimeout(rescale, 240); }, 50);
+  }
   const key = `./mounts/${name}.tsx`;
   const load = loaders[key];
   if (!name || !load) {

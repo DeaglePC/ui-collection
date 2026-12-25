@@ -1,48 +1,83 @@
+import { Link } from "react-router";
 import type { Item } from "@/data/types";
+import { licenseFullLabel, useT } from "@/lib/i18n";
 
-export function SourceBlock({ item, prominent = false }: { item: Item; prominent?: boolean }) {
+export function SourceBlock({
+  item,
+  originalUrl,
+  prominent = false,
+}: {
+  item: Item;
+  originalUrl?: string;
+  prominent?: boolean;
+}) {
+  const { lang, t } = useT();
+  const url = originalUrl || item.originalUrl || item.sourceUrl;
   return (
     <aside
-      className={`rounded-xl border ${
+      className={`rounded-2xl border ${
         item.kind === "link"
-          ? "border-dashed border-[#5a4a32] bg-[#1a150e]"
-          : "border-[var(--color-line)] bg-[var(--color-panel)]"
+          ? "border-dashed border-[var(--color-line-strong)] bg-[var(--color-panel)]"
+          : "panel"
       } ${prominent ? "p-5" : "p-4"}`}
     >
-      <div className="text-[11px] tracking-[0.18em] uppercase text-[var(--color-accent-2)] mb-2">
-        来源与协议
+      <div className="flex items-center justify-between gap-2 mb-2.5">
+        <span className="text-[10.5px] font-mono tracking-[0.16em] uppercase text-[var(--color-accent)]">
+          {t.provenanceTitle}
+        </span>
+        <Link
+          to={`/?src=${encodeURIComponent(item.sourceId)}`}
+          className="text-[11.5px] text-[var(--color-mute)] hover:text-[var(--color-ink)] transition-colors"
+        >
+          {t.sameSource}
+        </Link>
       </div>
-      <h3 className="text-base font-medium mb-1">{item.sourceName}</h3>
-      <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1.5 text-sm">
-        <dt className="text-[var(--color-mute)]">作者</dt>
-        <dd>{item.author || "—"}</dd>
-        <dt className="text-[var(--color-mute)]">许可</dt>
+      <h3 className="text-[17px] font-medium text-[var(--color-ink)] mb-3.5">{item.sourceName}</h3>
+      <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-2 text-[13px]">
+        <dt className="text-[var(--color-dim)]">{t.author}</dt>
+        <dd className="text-[var(--color-ink-2)]">{item.author || "—"}</dd>
+        <dt className="text-[var(--color-dim)]">{t.license}</dt>
         <dd>
           {item.licenseUrl ? (
-            <a href={item.licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 hover:decoration-[var(--color-accent)]">
-              {item.license}
+            <a
+              href={item.licenseUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--color-accent)] underline decoration-[var(--color-line-strong)] underline-offset-3 hover:decoration-[var(--color-accent)]"
+            >
+              {licenseFullLabel(item.license, lang)}
             </a>
           ) : (
-            item.license
+            licenseFullLabel(item.license, lang)
           )}
         </dd>
         {item.copyright ? (
           <>
-            <dt className="text-[var(--color-mute)]">版权</dt>
-            <dd className="text-[13px]">{item.copyright}</dd>
+            <dt className="text-[var(--color-dim)]">{t.copyright}</dt>
+            <dd className="text-[12px] text-[var(--color-mute)] leading-relaxed">{item.copyright}</dd>
           </>
         ) : null}
-        <dt className="text-[var(--color-mute)]">原页</dt>
+        <dt className="text-[var(--color-dim)]">{t.originalPage}</dt>
         <dd>
-          <a href={item.originalUrl} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 break-all hover:decoration-[var(--color-accent)]">
-            {item.originalUrl}
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[var(--color-ink-2)] underline decoration-[var(--color-line-strong)] underline-offset-3 break-all hover:text-[var(--color-ink)] hover:decoration-[var(--color-accent)]"
+          >
+            {url}
           </a>
         </dd>
         {item.repo ? (
           <>
-            <dt className="text-[var(--color-mute)]">仓库</dt>
+            <dt className="text-[var(--color-dim)]">{t.repo}</dt>
             <dd>
-              <a href={item.repo} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 break-all hover:decoration-[var(--color-accent)]">
+              <a
+                href={item.repo}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--color-ink-2)] underline decoration-[var(--color-line-strong)] underline-offset-3 break-all hover:text-[var(--color-ink)] hover:decoration-[var(--color-accent)]"
+              >
                 {item.repo}
               </a>
             </dd>
@@ -50,7 +85,9 @@ export function SourceBlock({ item, prominent = false }: { item: Item; prominent
         ) : null}
       </dl>
       {item.kind === "link" ? (
-        <p className="mt-3 text-sm text-[#c9a06a]">仅链接，未确认可再分发。本站没有复制它的源码、提示词或截图。</p>
+        <p className="mt-4 rounded-xl border border-dashed border-[var(--color-line-strong)] bg-[var(--color-panel-2)] p-3 text-[12.5px] leading-relaxed text-[var(--color-ink-2)]">
+          {t.linkOnlyNotice}
+        </p>
       ) : null}
     </aside>
   );

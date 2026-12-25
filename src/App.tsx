@@ -1,55 +1,29 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation, useNavigate } from "react-router";
+import { lazy, Suspense } from "react";
+import { Link, Route, Routes } from "react-router";
 import { Header } from "@/components/Header";
+import { CommandPalette } from "@/components/CommandPalette";
 import { Home } from "@/pages/Home";
+import { useT } from "@/lib/i18n";
 
 const ItemPage = lazy(() => import("@/pages/ItemPage"));
 const LicensesPage = lazy(() => import("@/pages/LicensesPage"));
 
-function Hotkeys() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  useEffect(() => {
-    const focusSearch = () => {
-      const open = () => {
-        const input = document.getElementById("catalog-search");
-        if (input instanceof HTMLInputElement) {
-          input.focus();
-          input.select();
-        }
-      };
-      if (location.pathname !== "/") navigate("/");
-      window.setTimeout(open, 30);
-    };
-    const onKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        focusSearch();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    window.addEventListener("yuanji-search", focusSearch);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("yuanji-search", focusSearch);
-    };
-  }, [location.pathname, navigate]);
-  return null;
-}
-
 export default function App() {
+  const { t } = useT();
   return (
     <div className="relative min-h-full flex flex-col">
-      <div className="ambient" aria-hidden="true">
-        <span className="ambient-blob ambient-blob-a" />
-        <span className="ambient-blob ambient-blob-b" />
-        <span className="ambient-blob ambient-blob-c" />
-        <span className="ambient-noise" />
-      </div>
-      <Hotkeys />
+      <div className="ambient-canvas" aria-hidden="true" />
+      <div className="ambient-grid" aria-hidden="true" />
+      <CommandPalette />
       <Header />
       <main className="relative flex-1">
-        <Suspense fallback={<div className="grid place-items-center py-24 text-sm text-[var(--color-mute)]">载入页面…</div>}>
+        <Suspense
+          fallback={
+            <div className="grid place-items-center py-28 text-sm text-[var(--color-mute)] font-mono">
+              {t.loadingGallery}
+            </div>
+          }
+        >
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/item/:id" element={<ItemPage />} />
@@ -57,10 +31,18 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-      <footer className="relative border-t border-[var(--color-line)] px-4 sm:px-6 py-8 text-sm text-[var(--color-mute)]">
-        <div className="mx-auto max-w-6xl flex flex-wrap gap-x-8 gap-y-2 justify-between">
-          <p>源集只收录许可明确的开源或可再分发部分，并在每条下注明来源与协议。付费内容没有收入。</p>
-          <p>第三方代码版权归原作者，见「来源与协议」。</p>
+      <footer className="relative border-t border-[var(--color-line)] bg-[var(--color-footer-bg)] px-4 sm:px-6 py-8 text-[12.5px] text-[var(--color-mute)]">
+        <div className="mx-auto max-w-[1340px] flex flex-wrap gap-x-8 gap-y-2.5 items-center justify-between">
+          <p>
+            <span className="display text-[16px] text-[var(--color-ink)] mr-2">{t.brand}</span>
+            {t.footerLead}
+          </p>
+          <p className="flex items-center gap-4">
+            <span>{t.footerRight}</span>
+            <Link to="/licenses" className="text-[var(--color-accent)] hover:underline underline-offset-4">
+              {t.navLicenses} →
+            </Link>
+          </p>
         </div>
       </footer>
     </div>

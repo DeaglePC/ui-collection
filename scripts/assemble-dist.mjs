@@ -22,10 +22,11 @@ if (!readFileSync("dist/index.html", "utf8").includes("app.file.js")) {
 
 const entryBytes = statSync("dist/assets/app.js").size;
 const fileBytes = statSync("dist/assets/app.file.js").size;
+const cssBytes = statSync("dist/assets/main.css").size;
 const chunks = readdirSync("dist/assets/chunks").filter((name) => name.endsWith(".js"));
 console.log(
-  `pages entry ${(entryBytes / 1024).toFixed(1)} KiB, file bundle ${(fileBytes / 1024).toFixed(1)} KiB, async chunks ${chunks.length}`,
+  `pages entry ${(entryBytes / 1024).toFixed(1)} KiB, main.css ${(cssBytes / 1024).toFixed(1)} KiB, file bundle ${(fileBytes / 1024).toFixed(1)} KiB, async chunks ${chunks.length}`,
 );
-if (entryBytes > 2400 * 1024) {
-  throw new Error(`pages entry is ${entryBytes} bytes; expected the initial bundle to stay under 2400 KiB`);
+if (entryBytes > 600 * 1024) {
+  throw new Error(`pages entry is ${entryBytes} bytes; expected the initial bundle to stay under 600 KiB`);
 }

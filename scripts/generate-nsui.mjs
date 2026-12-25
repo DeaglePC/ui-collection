@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const items = JSON.parse(readFileSync(join(root, "src/data/items.json"), "utf8"));
 const out = join(root, "nsui-src");
 const components = join(out, "components");

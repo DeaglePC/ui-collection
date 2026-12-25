@@ -4,6 +4,8 @@ node_modules
 /dist-ssr
 *.tsbuildinfo
 src/data/generated
+public/payloads
+public/catalog.json
 nsui-src/components
 nsui-src/mounts
 cybr-src/components
@@ -33,6 +35,10 @@ peel-src/lib
 peel-src/mounts
 peel-src/demos
 peel-src/src
+mekai-src
+crucible-src
+cuekit-src
+voiceorbs-src
 
 .DS_Store
 *.local

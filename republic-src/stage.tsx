@@ -19,10 +19,36 @@ function Missing({ name }: { name: string }) {
   return <p className="stage-error" data-republic="error">没有找到「{name}」的预览。</p>;
 }
 
+function setupFit(fit: boolean) {
+  
+  if (!fit) return;
+  const style = document.createElement("style");
+  style.textContent = "html,body,#root{overflow:hidden!important;height:100%!important;scrollbar-width:none!important}.stage{min-height:100vh!important;padding:12px 14px!important}";
+  document.head.appendChild(style);
+  const rescale = () => {
+    const body = document.body;
+    const stage = document.querySelector<HTMLElement>(".stage");
+    if (!body || !stage) return;
+    body.style.zoom = "1";
+    const vw = window.innerWidth || 1;
+    const vh = window.innerHeight || 1;
+    const sw = Math.max(stage.scrollWidth, body.scrollWidth, 1);
+    const sh = Math.max(stage.scrollHeight, body.scrollHeight, 1);
+    const scale = Math.max(0.42, Math.min(1, vw / sw, vh / sh));
+    if (scale < 0.99) body.style.zoom = scale.toFixed(3);
+  };
+  const kick = () => { rescale(); requestAnimationFrame(rescale); setTimeout(rescale, 240); };
+  window.addEventListener("resize", rescale);
+  setTimeout(kick, 40);
+}
+
 async function boot() {
   const rootEl = document.getElementById("root");
   if (!rootEl) return;
-  const name = new URLSearchParams(location.search).get("name") || "";
+  const sp = new URLSearchParams(location.search);
+  const name = sp.get("name") || "";
+  const fit = sp.get("fit") === "1";
+  setupFit(fit);
   const load = loaders[`./mounts/${name}.tsx`];
   if (!name || !load) {
     createRoot(rootEl).render(<Missing name={name || "未命名"} />);

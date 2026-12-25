@@ -1,12 +1,15 @@
 import type { ItemSource } from "./types";
 
 const empty: ItemSource = { files: [], prompt: "" };
+const cache = new Map<string, Promise<ItemSource>>();
 
-const payloadLoaders = import.meta.glob("./generated/payloads/*.json");
-
-export async function loadItemSource(id: string): Promise<ItemSource> {
-  const load = payloadLoaders[`./generated/payloads/${id}.json`];
-  if (!load) return empty;
-  const mod = (await load()) as { default: ItemSource };
-  return mod.default ?? empty;
+export function loadItemSource(id: string): Promise<ItemSource> {
+  if (!/^[A-Za-z0-9._-]+$/.test(id)) return Promise.resolve(empty);
+  const hit = cache.get(id);
+  if (hit) return hit;
+  const req = fetch(`./payloads/${encodeURIComponent(id)}.json`)
+    .then((res) => (res.ok ? (res.json() as Promise<ItemSource>) : empty))
+    .catch(() => empty);
+  cache.set(id, req);
+  return req;
 }

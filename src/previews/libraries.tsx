@@ -66,23 +66,12 @@ function GooeyDemo() {
   );
 }
 
+const voiceLevel = () => (Math.sin(performance.now() / 220) * 0.5 + 0.5) * 0.85;
+
 function VoiceDemo() {
-  const [t, setT] = useState(0);
-  useEffect(() => {
-    let id = 0;
-    const loop = () => {
-      setT(performance.now());
-      id = requestAnimationFrame(loop);
-    };
-    id = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(id);
-  }, []);
-  const level = () => (Math.sin(t / 220) * 0.5 + 0.5) * 0.85;
-  // t used so level closes over current time
-  void t;
   return (
     <Stage>
-      <VoiceBeam level={level} type="pill">
+      <VoiceBeam level={voiceLevel} type="pill">
         <div
           style={{
             padding: "28px 36px",

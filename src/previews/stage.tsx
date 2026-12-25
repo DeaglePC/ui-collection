@@ -14,7 +14,7 @@ export function Stage({
       className={`h-full w-full flex items-center justify-center ${pad ? "p-6" : ""} ${className}`}
       style={{
         background:
-          "radial-gradient(80% 70% at 50% 0%, #1c1914 0%, #0e0d0b 70%)",
+          "radial-gradient(80% 70% at 50% 0%, #14161c 0%, #060709 70%)",
       }}
     >
       {children}

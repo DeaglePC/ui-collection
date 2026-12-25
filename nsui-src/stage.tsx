@@ -26,7 +26,27 @@ function Missing({ name }: { name: string }) {
 async function boot() {
   const rootEl = document.getElementById("root");
   if (!rootEl) return;
-  const name = new URLSearchParams(location.search).get("name") || "";
+  const sp = new URLSearchParams(location.search);
+  const name = sp.get("name") || "";
+  if (sp.get("fit") === "1") {
+    const style = document.createElement("style");
+    style.textContent = "html,body,#root,.ns-stage{overflow:hidden!important;scrollbar-width:none!important}.ns-stage>*{min-height:0!important}";
+    document.head.appendChild(style);
+    const rescale = () => {
+      const body = document.body;
+      const stage = document.querySelector<HTMLElement>(".ns-stage");
+      if (!body || !stage) return;
+      body.style.zoom = "1";
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
+      const sw = Math.max(stage.scrollWidth, body.scrollWidth, 1);
+      const sh = Math.max(stage.scrollHeight, body.scrollHeight, 1);
+      const scale = Math.max(0.45, Math.min(1, vw / sw, vh / sh));
+      if (scale < 0.99) body.style.zoom = scale.toFixed(3);
+    };
+    window.addEventListener("resize", rescale);
+    setTimeout(() => { rescale(); requestAnimationFrame(rescale); setTimeout(rescale, 240); }, 50);
+  }
   const key = `./mounts/${name}.tsx`;
   const load = loaders[key];
   if (!name || !load) {

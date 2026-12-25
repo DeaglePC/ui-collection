@@ -100,6 +100,10 @@ export default defineConfig(({ mode }) => {
                 find: "@/data/load-source",
                 replacement: fileURLToPath(new URL("./src/data/load-source.file.ts", import.meta.url)),
               },
+              {
+                find: "@/data/load-catalog",
+                replacement: fileURLToPath(new URL("./src/data/load-catalog.file.ts", import.meta.url)),
+              },
             ]
           : []),
         { find: "@", replacement: srcDir },
@@ -129,11 +133,15 @@ export default defineConfig(({ mode }) => {
               republic: fileURLToPath(new URL("./republic-stage.html", import.meta.url)),
               arc: fileURLToPath(new URL("./arc-stage.html", import.meta.url)),
               peel: fileURLToPath(new URL("./peel-stage.html", import.meta.url)),
+              mekai: fileURLToPath(new URL("./mekai-stage.html", import.meta.url)),
+              crucible: fileURLToPath(new URL("./crucible-stage.html", import.meta.url)),
+              cuekit: fileURLToPath(new URL("./cuekit-stage.html", import.meta.url)),
+              voiceorbs: fileURLToPath(new URL("./voiceorbs-stage.html", import.meta.url)),
             },
         output: {
           inlineDynamicImports: file,
           entryFileNames(chunk) {
-            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel") {
+            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel" || chunk.name === "mekai" || chunk.name === "crucible" || chunk.name === "cuekit" || chunk.name === "voiceorbs") {
               return `assets/${chunk.name}.js`;
             }
             return file ? "assets/app.file.js" : "assets/app.js";

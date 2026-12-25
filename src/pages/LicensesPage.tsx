@@ -1,81 +1,123 @@
 import { Link } from "react-router";
-import { sources, items } from "@/data/catalog";
+import { catalogStats, sources } from "@/data/catalog";
+import { licenseFullLabel, useT } from "@/lib/i18n";
 
 export default function LicensesPage() {
+  const { lang, t } = useT();
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12 pb-24">
-      <h1 className="display text-4xl mb-3">来源与协议</h1>
-      <p className="text-[#c9c2b6] leading-relaxed mb-4">
-        每一条收录都核过许可：有明确的开源许可（MIT 等）才复制源码，并保留版权声明。
-        许可不清楚、或条款禁止再分发的，只放链接，标记为「仅链接，未确认可再分发」。
-        付费和 Pro 内容没有收入，也没有绕过登录或付费墙。
-      </p>
-      <p className="text-sm text-[var(--color-mute)] mb-10">
-        完整声明也写在仓库的 <code className="font-mono text-[12px]">THIRD_PARTY_NOTICES.md</code> 和{" "}
-        <code className="font-mono text-[12px]">LICENSES/</code> 目录里。
-      </p>
+    <div className="mx-auto max-w-[1160px] px-4 sm:px-6 py-10 pb-24">
+      <header className="mb-10 max-w-3xl">
+        <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-[var(--color-accent)] mb-3">
+          Attribution & Open Source Provenance
+        </p>
+        <h1 className="display text-4xl sm:text-5xl text-[var(--color-ink)] mb-4">{t.navLicenses}</h1>
+        <p className="text-[15px] text-[var(--color-ink-2)] leading-relaxed mb-3">{t.licensesIntro}</p>
+        <p className="text-[13px] text-[var(--color-mute)]">
+          {t.licensesArchiveNotePre}{" "}
+          <code className="rounded bg-[var(--color-panel-2)] px-1.5 py-0.5 font-mono text-[12px] text-[var(--color-ink)]">
+            THIRD_PARTY_NOTICES.md
+          </code>{" "}
+          {t.licensesArchiveNoteMid}{" "}
+          <code className="rounded bg-[var(--color-panel-2)] px-1.5 py-0.5 font-mono text-[12px] text-[var(--color-ink)]">
+            LICENSES/
+          </code>{" "}
+          {t.licensesArchiveNotePost}
+        </p>
+      </header>
 
-      <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {sources.map((s) => {
-          const nCode = items.filter((i) => i.sourceId === s.id && i.kind === "code").length;
-          const nLink = items.filter((i) => i.sourceId === s.id && i.kind === "link").length;
+          const nCode = catalogStats.sourceCodeCounts[s.id] ?? 0;
+          const nLink = catalogStats.sourceLinkCounts[s.id] ?? 0;
           return (
-            <article key={s.id} className="panel p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                <h2 className="text-xl font-medium">{s.name}</h2>
-                <span className="text-xs text-[var(--color-mute)]">
-                  {nCode} 个源码项 · {nLink} 个仅链接
+            <article key={s.id} className="panel flex flex-col p-5">
+              <div className="flex flex-wrap items-start justify-between gap-2 mb-3.5">
+                <div>
+                  <h2 className="text-[18px] font-medium text-[var(--color-ink)]">{s.name}</h2>
+                  <p className="text-[12px] text-[var(--color-dim)] mt-0.5">{s.author}</p>
+                </div>
+                <span className="rounded-full border border-[var(--color-line)] bg-[var(--color-panel-2)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--color-ink-2)]">
+                  {nCode > 0 ? t.sourceCountCode(nCode) : ""}
+                  {nCode > 0 && nLink > 0 ? " · " : ""}
+                  {nLink > 0 ? t.sourceCountLink(nLink) : ""}
                 </span>
               </div>
-              <dl className="grid grid-cols-[5rem_1fr] gap-x-3 gap-y-1.5 text-sm mb-4">
-                <dt className="text-[var(--color-mute)]">站点</dt>
-                <dd>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 break-all">
+
+              <dl className="grid grid-cols-[4rem_1fr] gap-x-3 gap-y-1.5 text-[12.5px] mb-4">
+                <dt className="text-[var(--color-dim)]">{t.site}</dt>
+                <dd className="truncate">
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[var(--color-ink-2)] underline decoration-[var(--color-line-strong)] underline-offset-2 hover:text-[var(--color-ink)]"
+                  >
                     {s.url}
                   </a>
                 </dd>
                 {s.repo ? (
                   <>
-                    <dt className="text-[var(--color-mute)]">仓库</dt>
-                    <dd>
-                      <a href={s.repo} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2 break-all">
+                    <dt className="text-[var(--color-dim)]">{t.repo}</dt>
+                    <dd className="truncate">
+                      <a
+                        href={s.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[var(--color-ink-2)] underline decoration-[var(--color-line-strong)] underline-offset-2 hover:text-[var(--color-ink)]"
+                      >
                         {s.repo}
                       </a>
                     </dd>
                   </>
                 ) : null}
-                <dt className="text-[var(--color-mute)]">许可</dt>
+                <dt className="text-[var(--color-dim)]">{t.license}</dt>
                 <dd>
                   {s.licenseUrl ? (
-                    <a href={s.licenseUrl} target="_blank" rel="noreferrer" className="underline decoration-white/20 underline-offset-2">
-                      {s.license}
+                    <a
+                      href={s.licenseUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[var(--color-accent)] underline decoration-[var(--color-line-strong)] underline-offset-2 hover:decoration-[var(--color-accent)]"
+                    >
+                      {licenseFullLabel(s.license, lang)}
                     </a>
                   ) : (
-                    s.license
+                    licenseFullLabel(s.license, lang)
                   )}
                 </dd>
-                <dt className="text-[var(--color-mute)]">作者</dt>
-                <dd>{s.author}</dd>
               </dl>
-              <div className="space-y-2 text-sm leading-relaxed text-[#d8d2c6]">
-                <p>
-                  <span className="text-[var(--color-mute)]">收录：</span>
-                  {s.included}
+
+              {lang === "zh" ? (
+                <div className="space-y-1.5 text-[12.5px] leading-relaxed text-[var(--color-ink-2)]/90 flex-1">
+                  <p>
+                    <span className="text-[var(--color-dim)]">{t.included}：</span>
+                    {s.included}
+                  </p>
+                  <p>
+                    <span className="text-[var(--color-dim)]">{t.excluded}：</span>
+                    {s.excluded}
+                  </p>
+                  <p>
+                    <span className="text-[var(--color-dim)]">{t.basis}：</span>
+                    {s.why}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-[12.5px] leading-relaxed text-[var(--color-ink-2)]/90 flex-1">
+                  {nCode > 0
+                    ? `Mirrors ${nCode} verified open-source exhibits under ${licenseFullLabel(s.license, "en")} with original attribution and copyright notices preserved.`
+                    : `Indexed as link-only (${nLink} ${nLink === 1 ? "entry" : "entries"}) because redistribution terms are not a standard open-source license.`}
                 </p>
-                <p>
-                  <span className="text-[var(--color-mute)]">未收录：</span>
-                  {s.excluded}
-                </p>
-                <p>
-                  <span className="text-[var(--color-mute)]">依据：</span>
-                  {s.why}
-                </p>
-              </div>
-              <p className="mt-3">
-                <Link to={`/?src=${s.id}`} className="text-sm underline decoration-white/20 underline-offset-2 hover:decoration-[var(--color-accent)]">
-                  查看该来源的条目
+              )}
+
+              <div className="mt-4 pt-3.5 border-t border-[var(--color-line)] flex justify-end">
+                <Link
+                  to={`/?src=${encodeURIComponent(s.id)}`}
+                  className="dock-btn !h-7 !px-3 text-[11.5px]"
+                >
+                  {t.browseSourceItems}
                 </Link>
-              </p>
+              </div>
             </article>
           );
         })}

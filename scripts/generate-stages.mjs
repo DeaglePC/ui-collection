@@ -194,6 +194,12 @@ html, body, #root { margin: 0; min-height: 100%; background: var(--background); 
 }
 
 function stageTsx(id) {
+  const darkInit =
+    id === "arc"
+      ? `document.documentElement.dataset.theme = "dark";`
+      : id === "eased"
+        ? `document.documentElement.classList.add("dark"); document.documentElement.dataset.theme = "dark";`
+        : "";
   return `import { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "./stage.css";
@@ -215,10 +221,36 @@ function Missing({ name }: { name: string }) {
   return <p className="stage-error" data-${id}="error">没有找到「{name}」的预览。</p>;
 }
 
+function setupFit(fit: boolean) {
+  ${darkInit}
+  if (!fit) return;
+  const style = document.createElement("style");
+  style.textContent = "html,body,#root{overflow:hidden!important;height:100%!important;scrollbar-width:none!important}.stage{min-height:100vh!important;padding:12px 14px!important}";
+  document.head.appendChild(style);
+  const rescale = () => {
+    const body = document.body;
+    const stage = document.querySelector<HTMLElement>(".stage");
+    if (!body || !stage) return;
+    body.style.zoom = "1";
+    const vw = window.innerWidth || 1;
+    const vh = window.innerHeight || 1;
+    const sw = Math.max(stage.scrollWidth, body.scrollWidth, 1);
+    const sh = Math.max(stage.scrollHeight, body.scrollHeight, 1);
+    const scale = Math.max(0.42, Math.min(1, vw / sw, vh / sh));
+    if (scale < 0.99) body.style.zoom = scale.toFixed(3);
+  };
+  const kick = () => { rescale(); requestAnimationFrame(rescale); setTimeout(rescale, 240); };
+  window.addEventListener("resize", rescale);
+  setTimeout(kick, 40);
+}
+
 async function boot() {
   const rootEl = document.getElementById("root");
   if (!rootEl) return;
-  const name = new URLSearchParams(location.search).get("name") || "";
+  const sp = new URLSearchParams(location.search);
+  const name = sp.get("name") || "";
+  const fit = sp.get("fit") === "1";
+  setupFit(fit);
   const load = loaders[\`./mounts/\${name}.tsx\`];
   if (!name || !load) {
     createRoot(rootEl).render(<Missing name={name || "未命名"} />);
@@ -666,6 +698,8 @@ const ARC_COMPONENT = {
   Sparkline: { data: "[4, 8, 6, 12, 9, 14, 11]", label: '"访问"' },
   RangeHistogramSlider: { data: "[12, 18, 18, 24, 30, 42, 48, 36]", label: '"价格"', defaultValue: "[18, 42]" },
   SlotText: { value: "1280" },
+  AnimatedCounter: { value: "12840", label: '"月活用户"' },
+  BlurNumber: { value: "48210", label: '"营收"' },
   SegmentedControl: { value: '"a"', options: ARC_LIST.options, onValueChange: "() => {}" },
   ChipGroup: { value: '["a"]', options: ARC_LIST.options, label: '"标签"' },
   MultiSelect: { value: '["a"]', options: ARC_LIST.options, label: '"选择"' },
@@ -714,7 +748,7 @@ const ARC_COMPONENT = {
     endLabel: '"本月"',
   },
   ActivityHeatmap: {
-    days: '[{ date: "2026-11-01", count: 2 }, { date: "2026-11-08", count: 5 }, { date: "2026-11-15", count: 3 }]',
+    days: 'Array.from({ length: 84 }, (_, i) => ({ date: new Date(Date.UTC(2026, 8, 1 + i)).toISOString().slice(0, 10), count: ((i * 7 + 3) % 6) }))',
     label: '"提交"',
     period: '"2026"',
   },
