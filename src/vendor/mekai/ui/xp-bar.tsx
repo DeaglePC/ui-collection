@@ -11,6 +11,7 @@ import { useState } from "react";
 
 type XpBarProps = {
   xp: number;
+  lang?: string;
   perLevel?: number;
   color?: string;
   className?: string;
@@ -18,7 +19,8 @@ type XpBarProps = {
 
 const BURST = Array.from({ length: 10 }, (_, i) => (i / 10) * Math.PI * 2);
 
-export function XpBar({ xp, perLevel = 100, color = "#ffc24a", className = "" }: XpBarProps) {
+export function XpBar({ xp, perLevel = 100, color = "#ffc24a", className = "", lang }: XpBarProps) {
+  const zh = lang === "zh";
   const level = Math.floor(xp / perLevel) + 1;
   const into = xp % perLevel;
   // Only celebrate levels gained after mount, not the starting level.
@@ -35,7 +37,7 @@ export function XpBar({ xp, perLevel = 100, color = "#ffc24a", className = "" }:
           transition={{ type: "spring", stiffness: 380, damping: 14 }}
           className="grid size-11 place-items-center rounded-md border-2 font-display text-lg font-extrabold tabular-nums"
           style={{ borderColor: color, color, backgroundColor: `${color}1a` }}
-          aria-label={`Level ${level}`}
+          aria-label={zh ? `第 ${level} 级` : `Level ${level}`}
         >
           {level}
         </motion.div>
@@ -61,7 +63,7 @@ export function XpBar({ xp, perLevel = 100, color = "#ffc24a", className = "" }:
         <div
           className="h-3 overflow-hidden rounded-[3px] bg-white/8 ring-1 ring-inset ring-white/10"
           role="progressbar"
-          aria-label={`Progress to level ${level + 1}`}
+          aria-label={zh ? `升至 ${level + 1} 级的进度` : `Progress to level ${level + 1}`}
           aria-valuemin={0}
           aria-valuemax={perLevel}
           aria-valuenow={into}
@@ -77,12 +79,12 @@ export function XpBar({ xp, perLevel = 100, color = "#ffc24a", className = "" }:
             <span className="absolute inset-y-0 right-0 w-1.5 bg-white/70" />
           </motion.div>
         </div>
-        <p className="mt-1.5 flex justify-between text-xs tabular-nums text-bone-dim">
+        <p className="mt-1.5 flex flex-wrap justify-between gap-x-2 gap-y-1 whitespace-nowrap text-xs tabular-nums text-bone-muted">
           <span>
-            {into} / {perLevel} XP
+            {into} / {perLevel} {zh ? "经验" : "XP"}
           </span>
           <span>
-            {perLevel - into} to level {level + 1}
+            {zh ? `还差 ${perLevel - into} 点升至 ${level + 1} 级` : `${perLevel - into} to level ${level + 1}`}
           </span>
         </p>
       </div>

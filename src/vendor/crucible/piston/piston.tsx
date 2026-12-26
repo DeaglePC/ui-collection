@@ -181,22 +181,23 @@ export function Piston({
     }
   };
 
+  const zh = rest.lang === "zh";
   const content: Record<PistonState, React.ReactNode> = {
-    idle: children ?? "Submit",
+    idle: children ?? (zh ? "提交" : "Submit"),
     pending: pendingContent ?? <Spinner reduced={reducedMotion} />,
     success: successContent ?? <Check color={successColor} reduced={reducedMotion} />,
-    error: errorContent ?? "Retry",
+    error: errorContent ?? (zh ? "重试" : "Retry"),
   };
 
   const announcement =
     status === "success"
       ? typeof successContent === "string"
         ? successContent
-        : "Success"
+        : zh ? "提交成功" : "Success"
       : status === "error"
         ? typeof errorContent === "string"
-          ? `Failed — ${errorContent.toLowerCase()}`
-          : "Something went wrong — press to retry"
+          ? (zh ? `操作失败，${errorContent}` : `Failed — ${errorContent.toLowerCase()}`)
+          : zh ? "提交失败，请重试" : "Something went wrong — press to retry"
         : "";
 
   const contracted = contractToCircle && status === "pending";

@@ -1,102 +1,75 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router";
-import type { Item, ItemSource } from "@/data/types";
-import { loadItemSource } from "@/data/load-source";
+import { ArrowUpRight, ChevronLeft, ChevronRight, RotateCcw, X } from "lucide-react";
+import type { Item } from "@/data/types";
+import { useItemSource } from "@/data/use-item-source";
 import { categoryLabel, itemDescription, itemTitle, licenseLabel, useT } from "@/lib/i18n";
-import { PreviewFrame } from "./PreviewFrame";
+import { canPreview, PreviewFrame } from "./PreviewFrame";
 import { CopyButton } from "./CopyButton";
 
-export function QuickPeekModal({ item, onClose }: { item: Item | null; onClose: () => void }) {
+type Props = {
+  item: Item;
+  onClose: () => void;
+  carousel?: { index: number; total: number; move: (delta: number) => void };
+};
+
+export function QuickPeekModal({ item, onClose, carousel }: Props) {
   const { lang, t } = useT();
-  const [source, setSource] = useState<ItemSource | null>(null);
+  const { source, allCode, payloadFailed, retry } = useItemSource(item);
   const [reloadKey, setReloadKey] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  // Close while the dialog is still connected so keyboard focus returns to its trigger.
+  useLayoutEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
 
-  useEffect(() => {
-    if (!item) return;
-    let cancel = false;
-    setSource(null);
-    setReloadKey(0);
-    loadItemSource(item.id).then((res) => {
-      if (!cancel) setSource(res);
-    });
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      cancel = true;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [item, onClose]);
-
-  if (!item) return null;
-
-  const { primary, secondary } = itemTitle(item, lang);
-  const files = source?.files ?? [];
-  const allCode = files.map((f) => `/* ${f.path} */\n${f.content}`).join("\n\n");
+  const { primary } = itemTitle(item, lang);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/78 p-4 backdrop-blur-md"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${primary} ${t.peek}`}
-    >
-      <div
-        className="modal-in flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--color-line-strong)] bg-[var(--color-modal-bg)] shadow-[0_36px_100px_var(--color-card-shadow),inset_0_1px_0_var(--color-specular)]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--color-line)] px-5 py-3.5">
+    <dialog className="peek-dialog" ref={dialog} aria-labelledby="peek-name"
+      onCancel={onClose} onClick={(e) => { if (e.currentTarget === e.target) onClose(); }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") carousel?.move(-1);
+        if (e.key === "ArrowRight") carousel?.move(1);
+      }}>
+      <div className="peek-surface modal-in">
+        <div className="peek-header">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h2 className="truncate text-[16px] font-medium text-[var(--color-ink)]">{primary}</h2>
-              {secondary ? (
-                <span className="hidden sm:inline truncate text-[12px] font-mono text-[var(--color-dim)]">{secondary}</span>
-              ) : null}
-            </div>
-            <p className="text-[12px] text-[var(--color-mute)] truncate">
+            <h2 id="peek-name" aria-live="polite" className="truncate">{primary}</h2>
+            <p className="truncate">
               {item.sourceName} · {categoryLabel(item.category, lang)} · {licenseLabel(item.license, lang)}
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setReloadKey((k) => k + 1)}
-              className="dock-btn !h-8 !px-2.5 text-[12px]"
-            >
-              {t.replay}
-            </button>
-            {allCode ? <CopyButton text={allCode} label={t.copyCode} className="!h-8 !rounded-full !text-[12px]" /> : null}
-            <Link
-              to={`/item/${item.id}`}
-              onClick={onClose}
-              className="inline-flex h-8 items-center rounded-full bg-[var(--color-cta-bg)] !text-[var(--color-cta-ink)] px-3.5 text-[12px] font-medium transition-opacity hover:opacity-90"
-            >
-              {t.detailAndSource}
-            </Link>
-            <button
-              type="button"
-              onClick={onClose}
-              className="grid h-8 w-8 place-items-center rounded-full border border-[var(--color-line)] text-[var(--color-mute)] hover:text-[var(--color-ink)]"
-              aria-label="Close"
-            >
-              ✕
-            </button>
-          </div>
+          {carousel && (
+            <div className="peek-pager">
+              <button type="button" onClick={() => carousel.move(-1)} aria-label={t.previous}><ChevronLeft size={18} /></button>
+              <span>{carousel.index + 1} / {carousel.total}</span>
+              <button type="button" onClick={() => carousel.move(1)} aria-label={t.next}><ChevronRight size={18} /></button>
+            </div>
+          )}
+          <button type="button" aria-label={t.close} onClick={onClose} className="peek-close"><X size={19} /></button>
         </div>
-
-        <div className="flex-1 overflow-y-auto bg-[var(--color-modal-sub)] p-4">
-          <PreviewFrame
-            item={item}
-            interactive={item.kind !== "link" && item.preview !== "none"}
-            height={460}
-            reloadKey={reloadKey}
-            className="rounded-xl border border-[var(--color-line)]"
-          />
-          <p className="mt-3.5 px-1 text-[13.5px] leading-relaxed text-[var(--color-ink-2)]">{itemDescription(item, lang)}</p>
+        <div className="peek-body">
+          <PreviewFrame key={item.id} item={item} interactive height={460} reloadKey={reloadKey} />
+          <p>{lang === "en" && source?.hintEn ? source.hintEn : itemDescription(item, lang)}</p>
+          {payloadFailed && (
+            <div role="status" className="mt-2 text-sm">
+              {t.payloadFailed} <button type="button" className="text-action" onClick={retry}>{t.retry}</button>
+            </div>
+          )}
+        </div>
+        <div className="peek-actions">
+          {canPreview(item) && <button type="button" onClick={() => setReloadKey((k) => k + 1)} className="dock-btn" aria-label={t.replay}>
+            <RotateCcw size={14} /><span>{t.replay}</span>
+          </button>}
+          {allCode && <CopyButton text={allCode} />}
+          <Link to={`/item/${item.id}`} onClick={onClose} className="primary-action">
+            {t.detailAndSource}<ArrowUpRight size={15} />
+          </Link>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

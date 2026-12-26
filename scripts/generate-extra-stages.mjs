@@ -150,40 +150,6 @@ import { twMerge } from "tailwind-merge";
 export function cn(...inputs: ClassValue[]) { return twMerge(clsx(inputs)); }
 `;
 
-const REDUCED_MOTION_SHIM = `import { useEffect, useState } from "react";
-export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  return reduced;
-}
-export default useReducedMotion;
-`;
-
-const VISIBILITY_SHIM = `import { useEffect, useState, type RefObject } from "react";
-export function useVisibilityPause(_ref?: RefObject<Element | null>): boolean {
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const onVis = () => setPaused(document.hidden);
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-  return paused;
-}
-export default useVisibilityPause;
-`;
-
-const DPR_CAP_SHIM = `export function useDprCap(max = 2): number {
-  return typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, max) : 1;
-}
-export default useDprCap;
-`;
-
 const LENIS_SHIM = `export default class Lenis {
   constructor(_opts?: Record<string, unknown>) {}
   raf(_time: number) {}
@@ -311,6 +277,26 @@ export const StaticRadialGradient = (p: ShaderShimProps) => <AnimatedOrbShader v
 `;
 
 // Build sample props tailored to each component signature
+// These demos need structured data, named slots or element refs. Supplying
+// generic "items"/"lines" props to them breaks their public component API.
+const previewBodies = {
+  "mekai-typewriter": '<Typewriter phrases={["设计", "工程", "源集 · 实时预览"]} className="text-3xl font-semibold" />',
+  "mekai-avatar-stack": '<AvatarStack size={56} people={[{name:"林夏"}, {name:"周宁"}, {name:"阿禾"}, {name:"Mika"}, {name:"Rio"}]} />',
+  "mekai-before-after": '<BeforeAfter className="w-full max-w-lg" before={{src:"./previews/fx-a.svg", label:"调整前"}} after={{src:"./previews/fx-b.svg", label:"调整后"}} />',
+  "mekai-highlighter-text": '<HighlighterText text="设计 让操作更清晰" highlight={["设计"]} className="text-2xl" />',
+  "mekai-logo-marquee": '<LogoMarquee items={["Mekai", "Yuanji", "Arc", "Peel", "Radiant"]} className="w-full text-2xl font-semibold" />',
+  "mekai-orbit": '<Orbit center="UI" rings={[{radius:82, speed:16, items:[{icon:"☼", label:"设计"}, {icon:"◈", label:"工程"}, {icon:"✦", label:"动效"}]}]} />',
+  "cue-tabs-pill": '<PillTabs tabs={["概览", "参数", "日志"]} />',
+  "crucible-semaphore": '<Semaphore segments={Array.from({length: 36}, (_, i) => ({status: i === 12 ? "incident" : i % 13 === 9 ? "degraded" : "operational"}))} />',
+  "crucible-placard": '<Placard content="源集 · 实时预览"><button className="rounded-xl border border-white/25 px-5 py-3">悬停查看提示</button></Placard>',
+  "crucible-telegraph": '<Telegraph title="~/yuanji" lines={[{kind:"command",content:"npm run build"}, {kind:"output",content:"构建完成"}, {kind:"output",content:"预览已经可以打开。"}]} className="w-full max-w-md" />',
+  "crucible-conduit": `<div ref={box} className="relative flex w-full max-w-md items-center justify-between p-5">
+        <span ref={from} className="rounded-lg border border-white/30 bg-black p-4">A</span>
+        <Conduit containerRef={box} fromRef={from} toRef={to} />
+        <span ref={to} className="rounded-lg border border-white/30 bg-black p-4">B</span>
+      </div>`,
+};
+
 function buildPropsExpr(sourceId, slug, sourceCode, compName) {
   if (sourceId === "voiceorbs") {
     return `state="listening" size={184}`;
@@ -414,9 +400,6 @@ for (const id of EXTRA_SOURCES) {
 
 // Write shims
 writeFileSync(join(root, "crucible-src/shims/utils.ts"), UTILS_SHIM);
-writeFileSync(join(root, "crucible-src/shims/use-reduced-motion.ts"), REDUCED_MOTION_SHIM);
-writeFileSync(join(root, "crucible-src/shims/use-visibility-pause.ts"), VISIBILITY_SHIM);
-writeFileSync(join(root, "crucible-src/shims/use-dpr-cap.ts"), DPR_CAP_SHIM);
 writeFileSync(join(root, "cuekit-src/shims/lenis.ts"), LENIS_SHIM);
 writeFileSync(join(root, "voiceorbs-src/shims/paper-shaders.tsx"), PAPER_SHADERS_SHIM);
 writeFileSync(join(root, "voiceorbs-src/shims/next-dynamic.tsx"), NEXT_DYNAMIC_SHIM);
@@ -444,9 +427,8 @@ for (const item of items) {
     code = code.replace(/(from\s+)(["'])@\/([^"']+)\2/g, (all, lead, quote, spec) => {
       const tail = spec.split("/").pop();
       if (tail === "utils" || tail === "cn") return `${lead}${quote}${relImport(relDest, "shims/utils")}${quote}`;
-      if (tail === "use-reduced-motion") return `${lead}${quote}${relImport(relDest, "shims/use-reduced-motion")}${quote}`;
-      if (tail === "use-visibility-pause") return `${lead}${quote}${relImport(relDest, "shims/use-visibility-pause")}${quote}`;
-      if (tail === "use-dpr-cap") return `${lead}${quote}${relImport(relDest, "shims/use-dpr-cap")}${quote}`;
+      // Resolve the real hooks from the registry too. useVisibilityPause
+      // supplies a ref and owns the animation loop, including offscreen pauses.
       if (crucibleCompMap.has(tail)) {
         const target = crucibleCompMap.get(tail).replace(/\.tsx?$/, "");
         return `${lead}${quote}${relImport(relDest, target)}${quote}`;
@@ -521,11 +503,14 @@ for (const item of items) {
       ? `<div className="relative h-[420px] w-full max-w-[680px] overflow-hidden rounded-2xl border border-white/10"><${exp.name}${propStr ? ` ${propStr}` : ""} className="h-full w-full" /></div>`
       : `<${exp.name}${propStr ? ` ${propStr}` : ""} />`;
 
+  const conduit = item.id === "crucible-conduit";
   const mountCode = `${importStmt}
+${conduit ? 'import { useRef } from "react";' : ""}
 export default function Mount() {
+  ${conduit ? "const box = useRef(null), from = useRef(null), to = useRef(null);" : ""}
   return (
     <div className="${isBg ? "stage-bg" : "stage"}">
-      ${inner}
+      ${previewBodies[item.id] ?? inner}
     </div>
   );
 }

@@ -1,15 +1,15 @@
 import type { Item } from "@/data/types";
-import { CATEGORY_EN } from "./i18n";
+import { CATEGORY_EN, categoryLabel, tagLabel } from "./i18n";
+import { hasLiveVisual } from "./preview-url";
+export { hasLiveVisual };
 
 interface SearchEntry {
-  item: Item;
   nameZh: string;
   name: string;
   source: string;
   tags: string;
   desc: string;
   meta: string;
-  all: string;
 }
 
 const indexCache = new WeakMap<Item[], SearchEntry[]>();
@@ -23,19 +23,17 @@ function getIndex(list: Item[]): SearchEntry[] {
     const nameZh = it.nameZh.toLowerCase();
     const name = it.name.toLowerCase();
     const source = it.sourceName.toLowerCase();
-    const tags = it.tags.join(" ").toLowerCase();
-    const desc = it.description.toLowerCase();
+    const tags = it.tags.map((t) => tagLabel(t, "en") === t ? t : `${t} ${tagLabel(t, "en")}`).join(" ").toLowerCase();
+    const desc = (it.description + " " + (it.descriptionEn ?? "")).toLowerCase();
     const catEn = CATEGORY_EN[it.category] ?? "";
-    const meta = `${it.category} ${catEn} ${it.author} ${it.license} ${it.id}`.toLowerCase();
+    const meta = `${it.category} ${categoryLabel(it.category, "zh")} ${catEn} ${it.author} ${it.license} ${it.id}`.toLowerCase();
     entries[i] = {
-      item: it,
       nameZh,
       name,
       source,
       tags,
       desc,
       meta,
-      all: `${nameZh} ${name} ${source} ${tags} ${desc} ${meta}`,
     };
   }
   indexCache.set(list, entries);
@@ -54,9 +52,11 @@ function isSubsequence(needle: string, haystack: string): boolean {
 
 export type PreviewModeFilter = "" | "live" | "stage" | "code";
 
-export function hasLiveVisual(item: Item): boolean {
-  return item.preview === "iframe" || item.preview === "react" || Boolean(item.stagePage);
-}
+// UI callers treat each catalog snapshot and its results as immutable. Keep the
+// last few searches for backspacing, filter toggles, and the command palette.
+// A new (fully loaded) snapshot cannot reuse partial results from the first page.
+const recent = new WeakMap<Item[], Map<string, Item[]>>();
+const MAX_RESULTS = 48;
 
 export function filterItems(
   list: Item[],
@@ -66,32 +66,35 @@ export function filterItems(
   license: string,
   previewMode: PreviewModeFilter = "",
 ): Item[] {
-  const query = q.trim().toLowerCase();
-  const hasFilters = Boolean(category || source || license || previewMode);
+  const query = q.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!query && !category && !source && !license && !previewMode) return list;
+  let cache = recent.get(list);
+  if (!cache) recent.set(list, cache = new Map());
+  const key = JSON.stringify([query, category, source, license, previewMode]);
+  const cached = cache.get(key);
+  if (cached) return cached;
 
-  if (!query) {
-    if (!hasFilters) return list;
-    const out: Item[] = [];
-    for (let i = 0; i < list.length; i++) {
-      const it = list[i];
-      if (category && it.category !== category) continue;
-      if (source && it.sourceId !== source) continue;
-      if (license && it.license !== license) continue;
-      if (previewMode === "live" && !hasLiveVisual(it)) continue;
-      if (previewMode === "stage" && !it.stagePage) continue;
-      if (previewMode === "code" && it.kind !== "code") continue;
-      out.push(it);
-    }
-    return out;
-  }
+  const results = search(list, query, category, source, license, previewMode);
+  if (cache.size >= MAX_RESULTS) cache.delete(cache.keys().next().value!);
+  cache.set(key, results);
+  return results;
+}
 
-  const entries = getIndex(list);
-  const tokens = query.split(/\s+/).filter(Boolean);
+function search(
+  list: Item[],
+  query: string,
+  category: string,
+  source: string,
+  license: string,
+  previewMode: PreviewModeFilter,
+): Item[] {
+  const out: Item[] = [];
+  const entries = query ? getIndex(list) : null;
+  const tokens = query.split(" ");
   const scored: Array<{ item: Item; score: number }> = [];
 
-  for (let i = 0; i < entries.length; i++) {
-    const e = entries[i];
-    const it = e.item;
+  for (let i = 0; i < list.length; i++) {
+    const it = list[i];
     if (category && it.category !== category) continue;
     if (source && it.sourceId !== source) continue;
     if (license && it.license !== license) continue;
@@ -99,6 +102,11 @@ export function filterItems(
     if (previewMode === "stage" && !it.stagePage) continue;
     if (previewMode === "code" && it.kind !== "code") continue;
 
+    if (!entries) {
+      out.push(it);
+      continue;
+    }
+    const e = entries[i];
     let score = 0;
     let matchedAll = true;
 
@@ -129,6 +137,7 @@ export function filterItems(
     }
   }
 
+  if (!entries) return out;
   scored.sort((a, b) => b.score - a.score);
   return scored.map((s) => s.item);
 }

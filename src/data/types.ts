@@ -23,6 +23,7 @@ export interface Item {
   category: string;
   tags: string[];
   description: string;
+  descriptionEn?: string;
   kind: ItemKind;
   preview: PreviewKind;
   iframeSrc: string;
@@ -43,6 +44,11 @@ export interface Item {
 export interface ItemSource {
   files: CodeFile[];
   prompt: string;
+  promptEn?: string;
+  promptZh?: string;
+  noticeEn?: string;
+  hintEn?: string;
+  examples?: Partial<Record<"zh" | "en", CodeFile[]>>;
   originalUrl?: string;
   install?: string;
   notice?: string;
@@ -88,6 +94,7 @@ export type CompactRow = [
   tags: string, // pipe-separated
   fileCount: number,
   stageIdx: number, // -1 if none, else index into stages[]
+  descriptionEn?: string,
 ];
 
 export interface CatalogStats {

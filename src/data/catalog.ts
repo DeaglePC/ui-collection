@@ -1,16 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import rawInitial from "./generated/meta-initial.json";
-import rawSources from "./sources.json";
-import { bundledFullCatalog, fetchFullCompactCatalog, isBundledFull } from "./load-catalog";
-import type { CatalogStats, CompactCatalog, Item, PreviewKind, SourceRecord } from "./types";
+import { hasLiveVisual } from "@/lib/preview-url";
+import { bundledFullCatalog, fetchFullCompactCatalog, isBundledFull } from "@/data/load-catalog";
+import type { CatalogStats, CompactCatalog, Item, PreviewKind } from "./types";
 
 const PREVIEW_KINDS: PreviewKind[] = ["iframe", "react", "code", "none"];
 
-function unpackCatalog(compact: CompactCatalog): Item[] {
+function unpackCatalog(compact: CompactCatalog, previous?: Map<string, Item>): Item[] {
   const { profiles, cats, stages, rows } = compact;
   const out = new Array<Item>(rows.length);
   for (let i = 0; i < rows.length; i++) {
     const r = rows[i];
+    const existing = previous?.get(r[0]);
+    if (existing) {
+      out[i] = existing;
+      continue;
+    }
     const p = profiles[r[3]];
     const flags = r[6];
     const stageIdx = r[13];
@@ -34,6 +39,7 @@ function unpackCatalog(compact: CompactCatalog): Item[] {
       copyright: p[7],
       category: cats[r[4]],
       description: r[5],
+      descriptionEn: r[14],
       kind: flags & 1 ? "link" : "code",
       hasPrompt: Boolean(flags & 2),
       heavy: Boolean(flags & 4),
@@ -54,8 +60,10 @@ function unpackCatalog(compact: CompactCatalog): Item[] {
 
 const initialCompact = (isBundledFull && bundledFullCatalog ? bundledFullCatalog : (rawInitial as unknown as CompactCatalog));
 
-export const sources = rawSources as SourceRecord[];
-export const catalogStats: CatalogStats = initialCompact.stats;
+const initialItems = unpackCatalog(initialCompact);
+export const catalogStats: CatalogStats = isBundledFull
+  ? { ...initialCompact.stats, liveCount: initialItems.filter(hasLiveVisual).length }
+  : initialCompact.stats;
 export const sourceOptions = catalogStats.sourceOptions;
 export const licenseOptions = catalogStats.licenseOptions;
 
@@ -76,69 +84,71 @@ export const categories = [
   "数据图表",
 ] as const;
 
-let currentItems: Item[] = unpackCatalog(initialCompact);
-let itemMap = new Map<string, Item>(currentItems.map((it) => [it.id, it]));
-let fullLoaded = isBundledFull;
+let snapshot = { items: initialItems, loaded: isBundledFull, failed: false };
+let itemMap = new Map(snapshot.items.map((it) => [it.id, it]));
 let loadingPromise: Promise<Item[]> | null = null;
 const listeners = new Set<() => void>();
 
-function notify() {
-  for (const fn of listeners) fn();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
 }
 
-/** Hydrate the full 2,196-item catalog asynchronously on HTTP; instant no-op in file:// mode. */
+function getSnapshot() {
+  return snapshot;
+}
+
+/** Deduplicate concurrent home, palette and deep-link requests, including StrictMode mounts. */
 export function ensureFullCatalog(): Promise<Item[]> {
-  if (fullLoaded) return Promise.resolve(currentItems);
+  if (snapshot.loaded) return Promise.resolve(snapshot.items);
   if (loadingPromise) return loadingPromise;
+  if (snapshot.failed) {
+    snapshot = { ...snapshot, failed: false };
+    listeners.forEach((fn) => fn());
+  }
   loadingPromise = fetchFullCompactCatalog().then((compact) => {
-    if (compact) {
-      currentItems = unpackCatalog(compact);
-      itemMap = new Map(currentItems.map((it) => [it.id, it]));
-      fullLoaded = true;
-      notify();
-    }
-    return currentItems;
+    if (!compact?.rows.length) throw new Error("Empty catalog");
+    // Keep first-page identities stable so hydration doesn't re-render or restart demos.
+    const items = unpackCatalog(compact, itemMap);
+    itemMap = new Map(items.map((it) => [it.id, it]));
+    snapshot = { items, loaded: true, failed: false };
+  }).catch(() => {
+    snapshot = { ...snapshot, failed: true };
+  }).then(() => {
+    loadingPromise = null;
+    listeners.forEach((fn) => fn());
+    return snapshot.items;
   });
   return loadingPromise;
 }
 
-export function getCatalogItems(): Item[] {
-  return currentItems;
+export function getCatalogItems() {
+  return snapshot.items;
 }
 
-export function isFullCatalogLoaded(): boolean {
-  return fullLoaded;
+export function isFullCatalogLoaded() {
+  return snapshot.loaded;
 }
 
-export function itemById(id: string): Item | undefined {
+export function itemById(id: string) {
   return itemMap.get(id);
 }
 
-/** React hook that returns the current catalog and seamlessly upgrades to the full list in the background. */
-export function useCatalog(): { items: Item[]; loaded: boolean } {
-  const [, setTick] = useState(0);
-  useEffect(() => {
-    if (fullLoaded) return;
-    const onChange = () => setTick((t) => t + 1);
-    listeners.add(onChange);
-    // Start background hydration immediately on idle/microtask
-    void ensureFullCatalog();
-    return () => {
-      listeners.delete(onChange);
-    };
-  }, []);
-  return { items: currentItems, loaded: fullLoaded };
+export function useCatalog() {
+  const state = useSyncExternalStore(subscribe, getSnapshot);
+  useEffect(() => { void ensureFullCatalog(); }, []);
+  return state;
 }
 
-/** Resolve an item by ID, hydrating full catalog on demand if deep-linked. */
-export function useItem(id: string | undefined): { item: Item | undefined; loading: boolean } {
-  const { loaded } = useCatalog();
+export function useItem(id: string | undefined) {
+  const { loaded, failed } = useCatalog();
   const item = id ? itemMap.get(id) : undefined;
-  return { item, loading: Boolean(id && !item && !loaded) };
+  return { item, loaded, failed, loading: Boolean(id && !item && !loaded && !failed) };
 }
 
 /** Related items from the same source or category (fast O(n) slice, max 6). */
 export function getRelatedItems(target: Item, limit = 6): Item[] {
+  const currentItems = snapshot.items;
   const sameSource: Item[] = [];
   const sameCat: Item[] = [];
   for (let i = 0; i < currentItems.length; i++) {
@@ -163,7 +173,3 @@ export function getRelatedItems(target: Item, limit = 6): Item[] {
   }
   return out;
 }
-
-// Backwards-compatible exports
-export const items = currentItems;
-export const listedItems = currentItems;

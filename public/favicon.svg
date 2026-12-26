@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0c0b09"/>
-  <text x="32" y="46" text-anchor="middle" font-family="serif" font-size="36" fill="#f2eee6">源</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <path d="M2.3 25.5a1.5 1.5 0 0 0 0 2.7l15.1 8a5.6 5.6 0 0 0 5.2 0l15.1-8a1.5 1.5 0 0 0 0-2.7l-4.5-2.3-10.6 5.6a5.6 5.6 0 0 1-5.2 0L6.8 23.2z" fill="#6571F8"/>
+  <path d="M2.3 17.6a1.5 1.5 0 0 0 0 2.7l15.1 8a5.6 5.6 0 0 0 5.2 0l15.1-8a1.5 1.5 0 0 0 0-2.7l-4.5-2.3-10.6 5.6a5.6 5.6 0 0 1-5.2 0L6.8 15.3z" fill="#9198FF"/>
+  <path fill-rule="evenodd" d="M2.3 10a1.5 1.5 0 0 0 0 2.7l15.1 8a5.6 5.6 0 0 0 5.2 0l15.1-8a1.5 1.5 0 0 0 0-2.7L22.6 2a5.6 5.6 0 0 0-5.2 0zm10.8 1.4 6.9 3.7 6.9-3.7L20 7.8z" fill="#C9CAFF"/>
 </svg>

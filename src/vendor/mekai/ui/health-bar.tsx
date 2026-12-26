@@ -84,7 +84,7 @@ export function HealthBar({
           aria-valuemin={0}
           aria-valuemax={top}
           aria-valuenow={hp}
-          aria-valuetext={`${hp} of ${top}`}
+          aria-valuetext={`${hp} / ${top}`}
         >
           {/* Chip: holds the old value for a beat after a hit, then drains down. */}
           <motion.div

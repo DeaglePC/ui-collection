@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import type { Item } from "@/data/types";
-import { licenseFullLabel, useT } from "@/lib/i18n";
+import { authorName, licenseFullLabel, useT } from "@/lib/i18n";
 
 export function SourceBlock({
   item,
@@ -35,7 +35,7 @@ export function SourceBlock({
       <h3 className="text-[17px] font-medium text-[var(--color-ink)] mb-3.5">{item.sourceName}</h3>
       <dl className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-2 text-[13px]">
         <dt className="text-[var(--color-dim)]">{t.author}</dt>
-        <dd className="text-[var(--color-ink-2)]">{item.author || "—"}</dd>
+        <dd className="text-[var(--color-ink-2)]">{authorName(item.author, lang) || "—"}</dd>
         <dt className="text-[var(--color-dim)]">{t.license}</dt>
         <dd>
           {item.licenseUrl ? (

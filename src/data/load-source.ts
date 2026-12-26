@@ -10,6 +10,9 @@ export function loadItemSource(id: string): Promise<ItemSource> {
   const req = fetch(`./payloads/${encodeURIComponent(id)}.json`)
     .then((res) => (res.ok ? (res.json() as Promise<ItemSource>) : empty))
     .catch(() => empty);
+  // Failed requests should be retryable. Bound memory after browsing many sources.
+  req.then((value) => { if (value === empty && cache.get(id) === req) cache.delete(id); });
+  if (cache.size >= 32) cache.delete(cache.keys().next().value!);
   cache.set(id, req);
   return req;
 }

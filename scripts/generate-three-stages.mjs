@@ -568,6 +568,11 @@ function generateSpimiStage() {
     for (const f of item.files || []) {
       if (!f.content) continue;
       let code = f.content.replace(/^["']use client["'];?\s*/m, "");
+      // A frame timestamp can predate the effect that initialized t0.
+      // Clamp preview progress so the first frame never renders "0-1 %".
+      if (f.path.endsWith("/route-preloader.tsx")) {
+        code = code.replace("const goal = Math.min(cap, target());", "const goal = clamp01(Math.min(cap, target()));");
+      }
       if (f.path.endsWith("/demo.tsx")) demoRel = f.path;
       const dest = join(dir, f.path);
       mkdirSync(dirname(dest), { recursive: true });
@@ -919,6 +924,8 @@ function OrbFallbackCanvas({
   );
 }
 
+const ORB_LABELS: Record<OrbState, string> = { idle: "idle", thinking: "thinking", speaking: "speaking" };
+
 export function OrbStage({ variant, orbIndex }: { variant: OrbVariant; orbIndex: number }) {
   const fit = new URLSearchParams(location.search).get("fit") === "1";
   const [state, setState] = useState<OrbState>("idle");
@@ -1028,10 +1035,11 @@ export function OrbStage({ variant, orbIndex }: { variant: OrbVariant; orbIndex:
             <button
               key={s}
               type="button"
+              aria-pressed={state === s}
               className={\`orb-btn \${state === s ? "is-active" : ""}\`}
               onClick={() => setState(s)}
             >
-              {s}
+              {ORB_LABELS[s]}
             </button>
           ))}
         </div>
@@ -1043,6 +1051,7 @@ export function OrbStage({ variant, orbIndex }: { variant: OrbVariant; orbIndex:
 
 const SHADERCN_STAGE_TSX = `import { Component, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
+import { enableStageEn } from "../src/lib/stage-i18n";
 import "./stage.css";
 
 const loaders = import.meta.glob("./mounts/*.tsx");
@@ -1061,6 +1070,7 @@ class Boundary extends Component<{ children: ReactNode }, { error: Error | null 
 async function boot() {
   const rootEl = document.getElementById("root");
   if (!rootEl) return;
+  enableStageEn(rootEl);
   const sp = new URLSearchParams(location.search);
   const name = sp.get("name") || "";
   const load = loaders[\`./mounts/\${name}.tsx\`];

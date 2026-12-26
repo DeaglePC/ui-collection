@@ -34,7 +34,10 @@
     <div id="root"></div>
     <script type="module">
       const params = new URLSearchParams(location.search);
+      document.documentElement.lang = params.get("lang") === "en" ? "en" : "zh-CN";
       const name = params.get("name") || "Aurora";
+      const label = params.get("label") || name;
+      document.title = label + " · Shaders";
       const isFit = params.get("fit") === "1";
       const root = document.getElementById("root");
 
@@ -86,7 +89,7 @@
         if (!isFit) {
           const tag = document.createElement("div");
           tag.className = "title-tag";
-          tag.textContent = shaderName;
+          tag.textContent = label;
           root.appendChild(tag);
         }
         if (showBadge && !isFit) {

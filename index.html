@@ -1,43 +1,31 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="源集：把许可明确的开源 UI 收在一起，分好类，能搜索，并注明来源。" />
+    <meta name="description" content="Explore open-source components, motion and shaders. Try live demos, check licenses and copy source files." />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>源集 · 开源 UI 美学档案馆</title>
+    <title>Yuanji · Open-source UI library</title>
     <script>
       (function () {
+        var l;
         try {
           var t = localStorage.getItem("yuanji-theme");
           if (t === "light" || t === "dark") {
             document.documentElement.dataset.theme = t;
             document.documentElement.style.colorScheme = t;
           }
-          var l = localStorage.getItem("yuanji-lang");
-          if (l !== "zh" && l !== "en") {
-            var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "zh").toLowerCase();
-            l = navLang.indexOf("zh") === 0 ? "zh" : "en";
-          }
-          document.documentElement.dataset.lang = l;
-          document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+          l = localStorage.getItem("yuanji-lang");
         } catch (e) {}
+        if (l !== "zh" && l !== "en") {
+          var primary = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+          l = /^zh(-|$)/i.test(primary) ? "zh" : "en";
+        }
+        if (l === "zh") document.title = "源集 · 开源 UI 组件库";
+        document.documentElement.dataset.lang = l;
+        document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
   </head>
   <body>
     <div id="root"></div>

@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n";
 import { useEffect, useState, type ReactElement } from "react";
 
 type PreviewFn = () => ReactElement;
@@ -17,35 +18,30 @@ function groupOf(id: string) {
   return key in groups ? key : "";
 }
 
-export function PreviewMap({ id }: { id: string; interactive: boolean }) {
+export function PreviewMap({ id, onFailure }: { id: string; onFailure: () => void }) {
+  const { t } = useT();
   const [Comp, setComp] = useState<PreviewFn | null>(null);
-  const [missing, setMissing] = useState(false);
 
   useEffect(() => {
     let cancel = false;
     const group = groupOf(id);
     setComp(null);
-    setMissing(false);
     if (!group) {
-      setMissing(true);
+      onFailure();
       return;
     }
     groups[group]().then((map) => {
       if (cancel) return;
       const next = map[id];
-      if (!next) setMissing(true);
+      if (!next) onFailure();
       else setComp(() => next);
-    });
+    }).catch(() => { if (!cancel) onFailure(); });
     return () => {
       cancel = true;
     };
-  }, [id]);
-
-  if (missing) {
-    return <div className="h-full grid place-items-center text-xs text-[#8f877c]">没有这项的预览（{id}）</div>;
-  }
+  }, [id, onFailure]);
   if (!Comp) {
-    return <div className="h-full grid place-items-center text-xs text-[#8f877c]">载入预览…</div>;
+    return <div className="h-full grid place-items-center text-xs text-[#8f877c]">{t.loadingPreview}</div>;
   }
   return <Comp />;
 }

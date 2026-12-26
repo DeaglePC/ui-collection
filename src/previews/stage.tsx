@@ -11,8 +11,10 @@ export function Stage({
 }) {
   return (
     <div
-      className={`h-full w-full flex items-center justify-center ${pad ? "p-6" : ""} ${className}`}
+      className={`h-full w-full flex items-center justify-center ${pad ? "demo-padding" : ""} ${className}`}
       style={{
+        color: "#f6f7f9",
+        colorScheme: "dark",
         background:
           "radial-gradient(80% 70% at 50% 0%, #14161c 0%, #060709 70%)",
       }}

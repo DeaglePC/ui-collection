@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router";
-import { getRelatedItems, useItem } from "@/data/catalog";
-import { loadItemSource } from "@/data/load-source";
-import type { ItemSource } from "@/data/types";
+import { previewUrl } from "@/lib/preview-url";
+import { ensureFullCatalog, getRelatedItems, useItem } from "@/data/catalog";
+import { useItemSource } from "@/data/use-item-source";
 import { categoryLabel, filterDisplayTags, itemDescription, itemNoticeText, itemTitle, licenseLabel, useT } from "@/lib/i18n";
-import { PreviewFrame } from "@/components/PreviewFrame";
+import { PreviewFrame, canPreview as hasPreview } from "@/components/PreviewFrame";
 import { CodeBlock } from "@/components/CodeBlock";
 import { SourceBlock } from "@/components/SourceBlock";
 import { CopyButton } from "@/components/CopyButton";
@@ -16,8 +16,8 @@ type BackdropMode = "dark" | "grid" | "light";
 export default function ItemPage() {
   const { lang, t } = useT();
   const { id } = useParams();
-  const { item, loading } = useItem(id);
-  const [source, setSource] = useState<ItemSource | null>(null);
+  const { item, loading, loaded, failed } = useItem(id);
+  const { source, files, allCode, prompt, payloadFailed, retry, hasExample, original, toggleOriginal } = useItemSource(item);
   const [viewport, setViewport] = useState<ViewportMode>("full");
   const [backdrop, setBackdrop] = useState<BackdropMode>("dark");
   const [reloadKey, setReloadKey] = useState(0);
@@ -27,18 +27,9 @@ export default function ItemPage() {
     setViewport("full");
     setBackdrop("dark");
     setReloadKey(0);
-    if (!id) return;
-    let cancel = false;
-    setSource(null);
-    loadItemSource(id).then((next) => {
-      if (!cancel) setSource(next);
-    });
-    return () => {
-      cancel = true;
-    };
   }, [id]);
 
-  const related = useMemo(() => (item ? getRelatedItems(item, 6) : []), [item]);
+  const related = useMemo(() => (item ? getRelatedItems(item, 6) : []), [item, loaded]);
 
   if (loading) {
     return (
@@ -51,7 +42,8 @@ export default function ItemPage() {
   if (!item) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-24 text-center">
-        <p className="text-[var(--color-mute)] mb-4">{t.notFoundItem}</p>
+        <p className="text-[var(--color-mute)] mb-4">{failed ? t.loadFailed : t.notFoundItem}</p>
+        {failed && <button className="dock-btn" onClick={() => void ensureFullCatalog()}>{t.retry}</button>}
         <Link to="/" className="load-more">
           {t.backGallery}
         </Link>
@@ -61,21 +53,15 @@ export default function ItemPage() {
 
   const { primary, secondary } = itemTitle(item, lang);
   const desc = itemDescription(item, lang);
-  const files = source?.files ?? [];
-  const prompt = source?.prompt ?? "";
   const originalUrl = source?.originalUrl || item.originalUrl || item.sourceUrl;
-  const install = source?.install || item.install;
-  const notice = itemNoticeText(source?.notice || item.notice, lang);
+  const rawInstall = source?.install || item.install;
+  const install = lang === "en" ? rawInstall.replace(/^仓库 /, "Repository: ").replace(" 与 ", " and ") : rawInstall;
+  const notice = (lang === "en" ? source?.noticeEn : undefined) ?? itemNoticeText(source?.notice || item.notice, lang);
   const displayTags = filterDisplayTags(item.tags, lang);
   const waiting = source === null && (item.fileCount > 0 || item.hasPrompt);
 
-  const canPreview = item.kind !== "link" && item.preview !== "none" && (item.preview !== "code" || Boolean(item.stagePage));
-  const standaloneHref =
-    item.stagePage && item.stageSlug
-      ? `./${item.stagePage}?name=${encodeURIComponent(item.stageSlug)}&lang=${lang}`
-      : item.preview === "iframe" && item.iframeSrc
-        ? `${item.iframeSrc.startsWith("/") ? `.${item.iframeSrc}` : item.iframeSrc}${item.iframeSrc.includes("?") ? "&" : "?"}lang=${lang}`
-        : "";
+  const canPreview = hasPreview(item);
+  const standaloneHref = canPreview ? previewUrl(item, lang) : "";
 
   const stageWidthClass =
     viewport === "mobile"
@@ -92,7 +78,7 @@ export default function ItemPage() {
         : "bg-[#060709]";
 
   return (
-    <div className="mx-auto max-w-[1340px] px-4 sm:px-6 py-8 pb-24" data-testid="item-detail">
+    <div className="shell studio py-8 pb-24" data-testid="item-detail">
       <nav className="flex flex-wrap items-center gap-1.5 text-[12.5px] text-[var(--color-mute)] mb-6">
         <Link to="/" className="hover:text-[var(--color-ink)] transition-colors">
           {t.navGallery}
@@ -134,8 +120,8 @@ export default function ItemPage() {
         <div className="flex flex-wrap items-center gap-2">
           {files.length ? (
             <CopyButton
-              text={files.map((file) => `/* ${file.path} */\n${file.content}`).join("\n\n")}
-              label={t.copyAllCode}
+              text={allCode}
+              label={files.length === 1 ? t.copyCode : t.copyAllCode}
             />
           ) : null}
           {prompt ? <CopyButton text={prompt} label={t.copyPrompt} /> : null}
@@ -150,7 +136,7 @@ export default function ItemPage() {
         </div>
       </div>
 
-      <p className="max-w-3xl text-[15px] leading-relaxed text-[var(--color-ink-2)] mb-7">{desc}</p>
+      <p className="max-w-3xl text-[15px] leading-relaxed text-[var(--color-ink-2)] mb-7">{lang === "en" && source?.hintEn ? source.hintEn : desc}</p>
 
       <section className="bevel-surface overflow-hidden rounded-2xl mb-10">
         {canPreview ? (
@@ -166,6 +152,7 @@ export default function ItemPage() {
                 <button
                   key={k}
                   type="button"
+                  aria-pressed={viewport === k}
                   onClick={() => setViewport(k)}
                   className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
                     viewport === k
@@ -178,8 +165,8 @@ export default function ItemPage() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2">
-              <div className="hidden sm:flex items-center gap-1 rounded-full border border-[var(--color-line)] bg-[var(--color-well)] p-0.5 text-[11.5px]">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1 rounded-full border border-[var(--color-line)] bg-[var(--color-well)] p-0.5 text-[11.5px]">
                 {(
                   [
                     ["dark", t.bgDark],
@@ -190,6 +177,7 @@ export default function ItemPage() {
                   <button
                     key={k}
                     type="button"
+                    aria-pressed={backdrop === k}
                     onClick={() => setBackdrop(k)}
                     className={`rounded-full px-2.5 py-1 transition-colors cursor-pointer ${
                       backdrop === k
@@ -210,7 +198,7 @@ export default function ItemPage() {
                 {t.replayFull}
               </button>
 
-              {standaloneHref && location.protocol !== "file:" ? (
+              {standaloneHref ? (
                 <a
                   href={standaloneHref}
                   target="_blank"
@@ -238,7 +226,7 @@ export default function ItemPage() {
       </section>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_21rem] gap-8">
-        <div className="order-1 lg:order-2">
+        <div className="order-1 lg:order-2 min-w-0">
           <div className="lg:sticky lg:top-20 space-y-4">
             <SourceBlock item={item} originalUrl={originalUrl} prominent />
             {displayTags.length ? (
@@ -263,6 +251,11 @@ export default function ItemPage() {
         </div>
 
         <div className="order-2 lg:order-1 min-w-0 space-y-7">
+          {payloadFailed ? (
+            <div role="alert" className="panel p-4">
+              {t.payloadFailed} <button className="dock-btn" onClick={retry}>{t.retry}</button>
+            </div>
+          ) : null}
           {install ? (
             <div>
               <div className="flex items-center justify-between mb-2">
@@ -275,7 +268,7 @@ export default function ItemPage() {
             </div>
           ) : null}
 
-          {item.hasPrompt ? (
+          {item.hasPrompt && !payloadFailed ? (
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h2 className="text-[12px] font-mono tracking-[0.14em] uppercase text-[var(--color-mute)]">{t.aiPrompt}</h2>
@@ -287,19 +280,22 @@ export default function ItemPage() {
             </div>
           ) : null}
 
-          {item.fileCount ? (
+          {item.fileCount && !payloadFailed ? (
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h2 className="text-[12px] font-mono tracking-[0.14em] uppercase text-[var(--color-mute)]">
-                  {t.fullSource(item.fileCount)}
+                  {hasExample ? (original ? t.originalFile : t.localExample) : t.fullSource(item.fileCount)}
                 </h2>
+                {hasExample && <button className="text-action" type="button" onClick={toggleOriginal}>
+                  {original ? t.showExample : t.showOriginal}
+                </button>}
               </div>
               {waiting || !files.length ? (
                 <div className="code-frame grid place-items-center h-36 text-sm font-mono text-[var(--color-mute)]">
                   {t.readingSource}
                 </div>
               ) : (
-                <CodeBlock files={files} />
+                <CodeBlock key={item.id} files={files} />
               )}
             </div>
           ) : null}
@@ -321,7 +317,7 @@ export default function ItemPage() {
               {t.browseAllFrom(item.sourceName)}
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="catalog-grid">
             {related.map((rel) => (
               <ItemCard key={rel.id} item={rel} />
             ))}

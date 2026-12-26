@@ -11,9 +11,9 @@ Third-party code copyright belongs to the respective authors. See [THIRD_PARTY_N
 ## Highlights
 
 - **2,173 Live Previews (94.4% coverage)** — Standalone HTML previews, React previews, 17 isolated interactive component stages (Peel UI, Liquid Glass UI, SPIMI UI, shadercn, Arc UI, ns-ui, CYBR//UI, Furin, affectUI, Eased UI, Keyframery, asciicn, Republic UI, Mekai UI, Crucible, Cue Kit, VoiceOrbs), and 200 Shaders with WebGPU + instant WebGL fallback.
-- **Ultra-Fast Performance** — Compact deduplicated catalog with async hydration (`~132 KiB` initial entry / `~41 KiB` gzip, `~70 KiB` CSS), pre-indexed `< 1 ms` instant fuzzy search across 2,303 exhibits, and a scroll-idle staggered preview scheduler that keeps rapid scrolling locked at 60 FPS.
-- **Dual Theme & Tactile Switch** — Features Peel UI's hardware rocker switch (`TactileThemeSwitch`) toggling between **Anodized Carbon + Lunar Indigo** (Dark) and **Editorial Alabaster + Solar Amber** (Light) with zero-flash persistence.
-- **Bilingual (Auto-Follows System Language)** — Automatically matches `navigator.languages` (English / Simplified Chinese) with an instant `中 / EN` toggle in the header.
+- **Responsive gallery** — The first 24 entries are bundled with the page. Scrolling through a large result set keeps only nearby rows mounted. A shared scheduler starts visible previews, and search reuses a bilingual index.
+- **Light and dark themes** — The tactile switch remembers your preference. The gallery works from compact phone widths to widescreen desktops and respects reduced motion.
+- **English and Simplified Chinese** — On the first visit the browser's primary language selects Chinese or defaults to English. The header switch updates the gallery, embedded demos, prompts, and example files. You can still view and copy the upstream source.
 - **Studio Inspector & Quick Peek** — Global `⌘K` / `Ctrl K` Command Palette, hover Quick Peek modal, and an interactive Studio detail page with Desktop / Tablet / Mobile viewport switching, backdrop switching, replay controls, and one-click code & prompt copying.
 - **Offline `file://` Support** — Works both on static hosts (GitHub Pages) and directly from disk via `dist/index.html` without needing a local server.
 
@@ -25,6 +25,7 @@ Requires **Node.js 22+**.
 npm install
 npm run dev      # http://127.0.0.1:5173
 npm run build    # Builds dist/ (GitHub Pages + offline file:// bundle)
+npm run verify   # Verify the built catalog, translations, preview routes and source files
 npm run preview  # Preview production build at http://127.0.0.1:4173
 ```
 
@@ -33,6 +34,10 @@ After running `npm run build`, you can also open `dist/index.html` (or double-cl
 `npm run build` outputs two runtime bundles:
 - **HTTP / GitHub Pages (`dist/assets/app.js`)**: Code-split ES modules with a tiny initial slice and background catalog hydration; per-item source payloads load on demand from `dist/payloads/*.json`.
 - **Offline `file://` (`dist/assets/app.file.js`)**: Single classic script with inline compact catalog and classic-script payloads (`dist/assets/payloads/*.js`), avoiding ES module / `fetch` restrictions on local files.
+
+The offline build includes all catalog entries, source files, standalone HTML demos and bundled React previews. The 17 ES module stages require HTTP. Run `npm run preview` to use them locally.
+
+See [verification and performance measurements](./docs/verification.md) for browser checks, test scope and a repeatable benchmark.
 
 ## Deployment
 
@@ -53,7 +58,7 @@ Enable Pages in repository settings: **Settings → Pages → Build and deployme
 - `src/data/sources.json` — Per-source license audit, inclusion, and exclusion notes
 - `src/vendor/` — Vendored third-party component sources for in-app React previews (with license headers)
 - `public/previews/` — Standalone HTML previews (Lucian, Radiant, Foundry44, Cue Kit) & dual-engine WebGPU/WebGL `shader-stage.html`
-- `scripts/` — Build-time catalog splitter (`split-catalog.mjs`) and isolated stage generators (`generate-stages.mjs`, `generate-extra-stages.mjs`, `generate-nsui.mjs`, `generate-cybr.mjs`)
+- `scripts/` — Build-time catalog splitter (`split-catalog.mjs`) and isolated stage generators (`generate-stages.mjs`, `generate-extra-stages.mjs`, `generate-three-stages.mjs`, `generate-nsui.mjs`, `generate-cybr.mjs`)
 - `LICENSES/` — Full license texts for every included source
 - `screenshots/` — Archive screenshots
 
@@ -61,4 +66,4 @@ To add new exhibits, add them following the same rules in `scripts/lib/build_all
 
 ## Screenshots
 
-See [`screenshots/`](./screenshots/).
+[English gallery](./screenshots/gallery-en.png) · [Chinese gallery](./screenshots/gallery-zh.png) · [Phone layout](./screenshots/gallery-mobile-zh.png) · [Interactive studio](./screenshots/studio-en.png)

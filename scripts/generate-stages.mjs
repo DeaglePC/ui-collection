@@ -299,6 +299,13 @@ const FACE =
   );
 
 function specialMount(sourceId, slug) {
+  if (sourceId === "furin" && slug === "lens-cursor") {
+    return `import { LensCursor } from "../components/lens-cursor/LensCursor";
+export default function Mount() {
+  return <div className="stage"><LensCursor scene sceneText="预览文字">源集 · 实时预览</LensCursor></div>
+}
+`;
+  }
   const key = `${sourceId}/${slug}`;
   const mounts = {
     "affect/agent-team": `import { AgentTeam } from "../components/agent-team";
@@ -485,6 +492,14 @@ export default function Mount() {
       <ToastRegion toaster={toaster} />
     </div>
   );
+}`,
+    "asciicn/ascii-countdown": `import { AsciiCountdown } from "../components/ascii-countdown";
+import { useState } from "react";
+export default function Mount() {
+  const [end] = useState(() => Date.now() + 93784000);
+  return <div className="stage" style={{ width: "min(640px, 100%)" }}>
+    <AsciiCountdown to={end} />
+  </div>;
 }`,
     "asciicn/ascii-marquee": `import { AsciiMarquee } from "../components/ascii-marquee";
 export default function Mount() {
@@ -739,7 +754,12 @@ const ARC_COMPONENT = {
     data: '{ id: "root", label: "全部", children: [{ id: "a", label: "产品", value: 40 }, { id: "b", label: "服务", value: 25 }, { id: "c", label: "其他", value: 15 }] }',
     label: '"收入"',
   },
+  JsonViewer: {
+    data: '{ name: "Yuanji", components: ["Button", "Card"], active: true, count: 2 }',
+  },
+  MetricCard: { value: "18420", label: '"访问"', context: '"本周"', change: '"+12.4%"' },
   WaffleChart: {
+    unit: '"MW"', rows: "10", columns: "10",
     data: '[{ key: "a", label: "水电", value: 40 }, { key: "b", label: "风电", value: 25 }, { key: "c", label: "其他", value: 10 }]',
     label: '"发电"',
   },
@@ -750,6 +770,7 @@ const ARC_COMPONENT = {
     endLabel: '"本月"',
   },
   ActivityHeatmap: {
+    unit: '{ one: "提交记录", other: "提交记录数" }',
     days: 'Array.from({ length: 84 }, (_, i) => ({ date: new Date(Date.UTC(2026, 8, 1 + i)).toISOString().slice(0, 10), count: ((i * 7 + 3) % 6) }))',
     label: '"提交"',
     period: '"2026"',
@@ -869,11 +890,18 @@ export default function Mount() {
   const names = destructure(source, component);
   const attrs = [];
   let kids = "";
+  // Alert forwards the title through a rest prop, so destructuring misses it.
+  if (component === "Alert") {
+    attrs.push('title="构建完成"');
+    kids = "预览已经可以打开。";
+  }
   for (const prop of names) {
     const expr = arcExpr(component, prop);
     if (!expr) continue;
     if (prop === "children") {
-      kids = component === "TextMorph" ? "{'预览文字'}" : '<button type="button">预览</button>';
+      kids = ["HoverCard", "Tooltip", "ContextMenu"].includes(component)
+        ? '<button type="button">预览</button>'
+        : ["TextMorph", "TextShimmer", "ExpandableText"].includes(component) ? "预览文字" : "预览";
       continue;
     }
     const attr = prop.includes("-") ? prop : prop;

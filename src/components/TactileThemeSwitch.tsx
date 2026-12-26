@@ -2,6 +2,7 @@
  * https://peel-ui.vercel.app/ · https://github.com/Killersumit/peel-ui
  * Implemented with pure CSS critically-damped springs to keep the homepage bundle featherweight.
  */
+import { useT } from "@/lib/i18n";
 import type { KeyboardEvent } from "react";
 import type { ThemeMode } from "@/lib/theme";
 
@@ -14,6 +15,7 @@ export function TactileThemeSwitch({
   onThemeChange: (next: ThemeMode) => void;
   compact?: boolean;
 }) {
+  const { t } = useT();
   const isDark = theme === "dark";
 
   const toggle = () => onThemeChange(isDark ? "light" : "dark");
@@ -35,7 +37,8 @@ export function TactileThemeSwitch({
     <div
       role="switch"
       tabIndex={0}
-      aria-label="切换浅色或深色主题"
+      aria-label={t.themeToggle}
+      title={isDark ? t.lightTheme : t.darkTheme}
       aria-checked={isDark}
       onKeyDown={handleKeyDown}
       onClick={toggle}
@@ -76,7 +79,7 @@ export function TactileThemeSwitch({
             </g>
           </svg>
         </span>
-        <span className="hidden sm:inline">Light</span>
+        <span className={compact ? "sr-only" : "hidden sm:inline"}>{t.lightTheme}</span>
       </button>
 
       {/* Detent 2: Dark */}
@@ -107,7 +110,7 @@ export function TactileThemeSwitch({
             />
           </svg>
         </span>
-        <span className="hidden sm:inline">Dark</span>
+        <span className={compact ? "sr-only" : "hidden sm:inline"}>{t.darkTheme}</span>
       </button>
     </div>
   );

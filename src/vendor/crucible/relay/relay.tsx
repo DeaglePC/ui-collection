@@ -23,6 +23,12 @@ const STATUS_WORD: Record<RelayStatus, string> = {
   success: "succeeded",
   error: "failed",
 };
+const STATUS_ZH: Record<RelayStatus, string> = {
+  pending: "等待中",
+  running: "运行中",
+  success: "已完成",
+  error: "失败",
+};
 
 export interface RelayProps
   extends Omit<React.ComponentPropsWithoutRef<"div">, "children"> {
@@ -361,10 +367,12 @@ export function Relay({
 
   // Announce transitions (not the initial state) via a polite live region.
   const [prevStatus, setPrevStatus] = React.useState(status);
-  const [announcement, setAnnouncement] = React.useState("");
+  const zh = props.lang === "zh";
+  const statusWord = (zh ? STATUS_ZH : STATUS_WORD)[status];
+  const [hasTransitioned, setHasTransitioned] = React.useState(false);
   if (prevStatus !== status) {
     setPrevStatus(status);
-    setAnnouncement(`${name} ${STATUS_WORD[status]}`);
+    setHasTransitioned(true);
   }
 
   const hasOutput = output !== undefined;
@@ -424,12 +432,12 @@ export function Relay({
           accent={accentColor}
           reducedMotion={reducedMotion}
         />
-        <span className="sr-only">{STATUS_WORD[status]}:</span>
+        <span className="sr-only">{statusWord} </span>
 
         <span
           className={cn(
             "shrink-0 font-mono text-[13px] transition-colors duration-300",
-            status === "pending" ? "text-neutral-500" : "text-neutral-100"
+            status === "pending" ? "text-neutral-400" : "text-neutral-100"
           )}
         >
           {name}
@@ -438,7 +446,7 @@ export function Relay({
         <span
           className={cn(
             "min-w-0 flex-1 truncate transition-colors duration-300",
-            status === "pending" ? "text-neutral-600" : "text-neutral-400"
+            status === "pending" ? "text-neutral-400" : "text-neutral-300"
           )}
         >
           {summary}
@@ -469,7 +477,7 @@ export function Relay({
       </button>
 
       <span role="status" className="sr-only">
-        {announcement}
+        {hasTransitioned && `${name} ${statusWord}`}
       </span>
 
       <div id={bodyId}>
@@ -484,9 +492,9 @@ export function Relay({
               className="overflow-hidden"
             >
               <div className="flex flex-col gap-3 border-t border-white/[0.06] px-3 pt-3 pb-3">
-                <Pane label="Input">
+                <Pane label={zh ? "输入" : "Input"}>
                   {input === undefined ? (
-                    <span className="text-neutral-600">No arguments</span>
+                    <span className="text-neutral-400">{zh ? "无参数" : "No arguments"}</span>
                   ) : (
                     <JsonTokens value={input} accent={accentColor} />
                   )}
@@ -508,7 +516,7 @@ export function Relay({
                       transition={settle}
                       className="overflow-hidden"
                     >
-                      <Pane label="Output" tone={isError ? "error" : undefined}>
+                      <Pane label={zh ? "输出" : "Output"} tone={isError ? "error" : undefined}>
                         {typeof output === "string" ? (
                           output
                         ) : (
@@ -526,10 +534,10 @@ export function Relay({
                       className="text-xs text-neutral-500"
                     >
                       {status === "running"
-                        ? "Waiting for output…"
+                        ? (zh ? "等待输出…" : "Waiting for output…")
                         : status === "pending"
-                          ? "Not started yet."
-                          : "No output."}
+                          ? (zh ? "尚未开始" : "Not started yet.")
+                          : (zh ? "无输出" : "No output.")}
                     </motion.p>
                   )}
                 </AnimatePresence>

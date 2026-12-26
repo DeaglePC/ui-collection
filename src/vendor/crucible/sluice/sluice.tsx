@@ -138,6 +138,7 @@ export function Sluice({
   onKeyDown,
   ...props
 }: SluiceProps) {
+  const zh = props.lang === "zh";
   const reducedMotion = useReducedMotion();
   const rootRef = React.useRef<HTMLDivElement>(null);
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
@@ -408,7 +409,7 @@ export function Sluice({
             <>
               <button
                 type="button"
-                aria-label="Attach files"
+                aria-label={zh ? "添加附件" : "Attach files"}
                 className={iconButton}
                 onClick={() => fileInputRef.current?.click()}
               >
@@ -442,7 +443,7 @@ export function Sluice({
 
           <ul
             role="list"
-            aria-label="Attachments"
+            aria-label={zh ? "附件" : "Attachments"}
             className="flex min-h-8 min-w-0 flex-1 flex-wrap items-center gap-y-1.5"
           >
             <AnimatePresence initial={false}>
@@ -495,7 +496,7 @@ export function Sluice({
                     )}
                     <button
                       type="button"
-                      aria-label={`Remove ${a.name}`}
+                      aria-label={zh ? `移除 ${a.name}` : `Remove ${a.name}`}
                       onClick={() => removeAttachment(a.id)}
                       className="flex size-5 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-white/10 hover:text-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--sluice-accent)"
                     >
@@ -520,7 +521,7 @@ export function Sluice({
           {models && models.length > 0 && (
             <div className="relative shrink-0">
               <select
-                aria-label="Model"
+                aria-label={zh ? "模型" : "Model"}
                 value={currentModel}
                 onChange={(e) => changeModel(e.target.value)}
                 className="h-8 cursor-pointer appearance-none rounded-full border border-white/10 bg-white/[0.03] pl-3 pr-7 text-xs text-neutral-300 transition-colors hover:border-white/20 hover:text-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--sluice-accent)"
@@ -549,7 +550,7 @@ export function Sluice({
           {/* Send ⇄ stop — one button that morphs disc → rounded square. */}
           <motion.button
             type="button"
-            aria-label={busy ? "Stop generating" : "Send message"}
+            aria-label={busy ? (zh ? "停止生成" : "Stop generating") : (zh ? "发送消息" : "Send message")}
             disabled={!busy && isEmpty}
             onClick={() => (busy ? onStop?.() : submit())}
             initial={false}
@@ -601,7 +602,7 @@ export function Sluice({
       </div>
 
       <span role="status" aria-live="polite" className="sr-only">
-        {busy ? "Assistant is responding. Press Escape to stop." : ""}
+        {busy && (zh ? "助手正在回复，按 Esc 停止。" : "Assistant is responding. Press Escape to stop.")}
       </span>
     </div>
   );

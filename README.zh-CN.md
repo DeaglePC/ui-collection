@@ -11,9 +11,9 @@
 ## 核心特性
 
 - **2,173 个实时交互预览（94.4% 覆盖率）** — 涵盖独立 HTML 预览、React 预览、17 套隔离交互舞台（Peel UI、Liquid Glass UI、SPIMI UI、shadercn、Arc UI、ns-ui、CYBR//UI、Furin、affectUI、Eased UI、Keyframery、asciicn、Republic UI、Mekai UI、Crucible、Cue Kit、VoiceOrbs）以及 200 个 Shaders（WebGPU 原生渲染 + 实时 WebGL 回退）。
-- **极致前端性能** — 紧凑去重目录 + 首屏分片异步水合（首屏入口仅 `~132 KiB` / gzip `~41 KiB`，样式 `~70 KiB`），预建索引 `< 1 ms` 模糊检索，搭配「滚动静默 + 错峰挂载」预览调度器保障列表页 60 FPS 流畅滚动。
-- **双色主题与实体拨动开关** — 集成 Peel UI 的实体感主题开关（`TactileThemeSwitch`），在**阳极氧化碳黑 + 月影靛蓝**（Dark）与**画廊暖石膏白 + 琥珀日辉**（Light）之间一键无闪屏切换。
-- **中 / 英双语（自动跟随系统语言）** — 自动识别系统语言并支持顶栏 `中 / EN` 一键切换与偏好记忆。
+- **长列表浏览** — 首屏内置前 24 个条目，滚动时只渲染视口附近的卡片，按可见范围分批启动预览。中英文搜索共用索引。
+- **深浅主题** — 拨动开关可切换并记住主题。布局适配手机到宽屏桌面，并响应系统的减少动态效果设置。
+- **中英双语** — 首次访问按浏览器首选语言显示，中文环境使用简体中文，其他环境默认英文。手动切换后会记住偏好，组件演示、提示词和示例文件随之切换。详情页可查看和复制原始源码。
 - **Studio 工作台与快览** — 全局 `⌘K` / `Ctrl K` 命令面板、卡片悬停快览浮层、详情页桌面/平板/移动视口切换、深幕/网格/浅底画布切换与一键复制代码/提示词。
 - **离线 `file://` 可用** — 支持 GitHub Pages 静态托管，也支持构建后直接双击本地 `dist/index.html` 离线浏览。
 
@@ -25,6 +25,7 @@
 npm install
 npm run dev      # http://127.0.0.1:5173
 npm run build    # 生成 dist/（同时产出 Pages 拆包版与离线 file:// 单文件版）
+npm run verify   # 核验构建后的目录、双语文案、预览路径和原始文件
 npm run preview  # 预览生产构建，http://127.0.0.1:4173
 ```
 
@@ -33,6 +34,10 @@ npm run preview  # 预览生产构建，http://127.0.0.1:4173
 `npm run build` 会产出两套脚本：
 - **HTTP / GitHub Pages（`dist/assets/app.js`）**：按需拆包，首屏仅内联首批目录，完整目录后台水合，源码按条目从 `dist/payloads/*.json` 惰性加载。
 - **离线 `file://`（`dist/assets/app.file.js`）**：单文件经典脚本 + 经典脚本载荷（`dist/assets/payloads/*.js`），无需本地服务器，也不在 `file://` 下发起 `fetch`。
+
+离线版包含完整目录和源码，可运行独立 HTML 演示及内置 React 预览。17 套基于 ES 模块的组件演示需要 HTTP 环境，可用 `npm run preview` 在本地查看。
+
+[验证与性能测试说明](./docs/verification.md)列出了浏览器检查范围和可复现的测试步骤。
 
 ## 部署
 
@@ -53,7 +58,7 @@ Pages 需要在仓库设置里打开：**Settings → Pages → Build and deploy
 - `src/data/sources.json` — 每个来源站的许可、收录与排除说明
 - `src/vendor/` — 用于站内预览的第三方源码副本（带许可证头）
 - `public/previews/` — 可独立运行的 HTML 预览（Lucian、Radiant、Foundry44、Cue Kit）及双引擎 `shader-stage.html`
-- `scripts/` — 目录拆包脚本（`split-catalog.mjs`）与 14 套独立舞台生成脚本
+- `scripts/` — 目录拆包脚本（`split-catalog.mjs`）与 17 套独立舞台生成脚本
 - `LICENSES/` — 各来源的许可全文
 - `screenshots/` — 首页、搜索结果、条目详情的截图
 
@@ -61,4 +66,4 @@ Pages 需要在仓库设置里打开：**Settings → Pages → Build and deploy
 
 ## 截图
 
-见 [`screenshots/`](./screenshots/)。
+[中文首页](./screenshots/gallery-zh.png) · [英文首页](./screenshots/gallery-en.png) · [手机布局](./screenshots/gallery-mobile-zh.png) · [交互预览](./screenshots/studio-en.png)

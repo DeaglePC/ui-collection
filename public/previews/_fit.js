@@ -1,97 +1,81 @@
-/* Card previews pass ?fit=1. Fit cleanly without scrollbars or clipped/blank scroll-reveal traps. */
+/* Fit read-only card demos to the available viewport. Studio keeps its native scroll. */
 (function () {
-  var sp = new URLSearchParams(location.search);
-  var fit = sp.get("fit") === "1";
-  var isEn = sp.get("lang") === "en";
-  if (isEn) {
-    document.documentElement.lang = "en";
-    var EN_HINTS = {
-      "进入画面后数字会翻滚到位。": "Numbers roll into place on view.",
-      "把指针放在标题上试试。": "Hover over the title to scramble.",
-      "向下滚动页面看视差效果。": "Scroll to preview parallax motion.",
-    };
-    var translateHints = function () {
-      var nodes = document.querySelectorAll("p, .hint");
-      for (var i = 0; i < nodes.length; i++) {
-        var t = (nodes[i].textContent || "").trim();
-        if (EN_HINTS[t]) nodes[i].textContent = EN_HINTS[t];
-      }
-    };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", translateHints);
-    else translateHints();
+  const params = new URLSearchParams(location.search);
+  const lang = params.get("lang") === "en" ? "en" : "zh";
+  if (params.has("lang")) document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+  const name = location.pathname.split("/").pop();
+  if (name === "radiant-navier-stokes.html" && params.get("lang") === "zh") {
+    document.querySelector("canvas")?.setAttribute("aria-label", "湍流射流。移动指针或拖动即可搅动流体。");
   }
-  var css = document.createElement("style");
-  css.textContent = fit
-    ? "html{color-scheme:dark;background:#060709}html,body{margin:0;width:100%;height:100%;overflow:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}body{box-sizing:border-box;padding:10px 14px!important;place-content:center}html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}"
-    : "html{color-scheme:dark}html,body{scrollbar-width:thin;scrollbar-color:#2a2d36 transparent}html::-webkit-scrollbar,body::-webkit-scrollbar{width:8px;height:8px}html::-webkit-scrollbar-thumb,body::-webkit-scrollbar-thumb{background:#2a2d36;border-radius:99px}html::-webkit-scrollbar-track,body::-webkit-scrollbar-track{background:transparent}";
-  document.documentElement.appendChild(css);
-  if (!fit) return;
+  if (name.startsWith("radiant-") && params.get("label")) {
+    const title = params.get("label");
+    document.title = title;
+    const label = document.querySelector(".label");
+    if (label) label.textContent = title;
+  }
+  // Keep previously shared links to the original static preview files working.
+  if (params.has("lang") && /^(lucian-|foundry-|cue-)/.test(name) && !location.pathname.includes("/previews/localized/")) {
+    location.replace("./localized/" + lang + "/" + name + location.search + location.hash);
+    return;
+  }
+  const fit = params.get("fit") === "1";
+  const style = document.createElement("style");
+  style.textContent = fit
+    ? "html,body{box-sizing:border-box;margin:0;width:100%;height:100%;overflow:hidden!important;scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}body{padding:0!important}"
+    : "html{color-scheme:dark}html,body{scrollbar-width:thin;scrollbar-color:#383942 transparent}";
+  // Only Radiant's decorative caption duplicates the card title. Other
+  // previews use .label for real controls, chart axes and table cells.
+  if (fit && name.startsWith("radiant-")) style.textContent += ".label{display:none!important}";
+  document.head.appendChild(style);
 
-  var MIN_ZOOM = 0.55;
+  const lucian = document.body.classList.contains("ux");
+  const foundry = name.startsWith("foundry-");
+  // Full-viewport canvases already track resize. Zooming their parents causes
+  // GPU reallocations and crops the right/bottom edges.
+  if (!lucian && !(fit && foundry)) return;
 
-  function focusNode() {
-    return (
-      document.querySelector("[data-f44], canvas, .scene, .hero, .btn-3d") ||
-      document.body.firstElementChild
-    );
+  const body = document.body;
+  const example = lucian ? body.querySelector(".ux") : body.querySelector("[data-f44]");
+  if (!example) return;
+  const fullScene = example.matches('[data-f44="sticky-header"],[data-f44="image-parallax"]');
+  if (fit) {
+    style.textContent += "body{display:grid!important;place-items:center;place-content:center;gap:8px}.hint{margin:0}";
+    if (fullScene) style.textContent += "body>*:not([data-f44]){display:none!important}.hdr{position:static!important}";
   }
 
+  let frame = 0;
   function apply() {
-    var doc = document.documentElement;
-    var body = document.body;
-    if (!body) return;
+    frame = 0;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
     body.style.zoom = "1";
-    doc.style.overflow = "visible";
-    body.style.overflow = "visible";
-    var vw = window.innerWidth || 1;
-    var vh = window.innerHeight || 1;
-    var sw = Math.max(body.scrollWidth, doc.scrollWidth, 1);
-    var sh = Math.max(body.scrollHeight, doc.scrollHeight, 1);
-    var scale = Math.min(1, vw / sw, vh / sh);
-    doc.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    if (scale >= MIN_ZOOM) {
-      body.style.zoom = String(scale);
-      doc.scrollTop = 0;
-      body.scrollTop = 0;
+    if (lucian) {
+      // scrollHeight alone misses overflow above a centered, oversized child.
+      const rect = example.getBoundingClientRect();
+      const w = Math.max(rect.width, example.offsetWidth);
+      const h = Math.max(rect.height, example.offsetHeight);
+      const scale = Math.min(1, (width - (fit ? 16 : 32)) / (w || 1), fit ? (height - 24) / (h || 1) : 1);
+      const zoom = Math.max(0.25, scale);
+      body.style.zoom = String(zoom);
+      if (!fit) body.style.minHeight = Math.floor(height / zoom) + "px";
       return;
     }
-    body.style.zoom = String(MIN_ZOOM);
-    var node = focusNode();
-    if (!node) return;
-    var top = 0;
-    var el = node;
-    while (el && el !== body) {
-      top += el.offsetTop || 0;
-      el = el.offsetParent;
-    }
-    var target = Math.max(0, top - Math.max(0, vh / MIN_ZOOM - (node.offsetHeight || 0)) / 2);
-    doc.scrollTop = target;
-    body.scrollTop = target;
+    const rect = example.getBoundingClientRect();
+    const scale = Math.min(1, (width - 20) / Math.max(rect.width, example.scrollWidth, 1),
+      (height - 20) / Math.max(rect.height, body.scrollHeight > height ? body.scrollHeight : 1, 1));
+    body.style.zoom = String(Math.max(0.35, scale));
   }
-
-  function ensureRevealed() {
-    // Foundry44 clip-reveal / line-reveal use -15% bottom rootMargin which can stall in short card iframes
-    var clip = document.querySelector('[data-f44="clip-reveal"]');
-    if (clip && clip.style.clipPath && clip.style.clipPath.indexOf("100%") !== -1) {
-      clip.style.transition = "clip-path 800ms cubic-bezier(0.23, 1, 0.32, 1)";
-      clip.style.clipPath = "inset(0 0 0 0)";
-      var media = clip.firstElementChild;
-      if (media && media.style) {
-        media.style.transition = "transform 800ms cubic-bezier(0.23, 1, 0.32, 1)";
-        media.style.transform = "none";
-      }
-    }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(apply);
   }
-
-  function kick() {
-    apply();
-    requestAnimationFrame(apply);
-    setTimeout(ensureRevealed, 220);
+  apply();
+  window.addEventListener("resize", schedule);
+  document.fonts?.ready.then(schedule);
+  if (fit && example.dataset.f44 === "clip-reveal") {
+    // The original observer's bottom margin can prevent reveals on short cards.
+    requestAnimationFrame(() => {
+      example.style.clipPath = "inset(0)";
+      if (example.firstElementChild) example.firstElementChild.style.transform = "none";
+    });
   }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", kick);
-  else kick();
-  window.addEventListener("load", kick);
-  window.addEventListener("resize", apply);
 })();

@@ -19,6 +19,7 @@ import { Stage } from "./stage";
 import { useLang } from "@/lib/i18n";
 
 function CyclingHealth() {
+  const [lang] = useLang();
   const [v, setV] = useState(100);
   useEffect(() => {
     const t = setInterval(() => {
@@ -32,13 +33,14 @@ function CyclingHealth() {
   return (
     <Stage>
       <div className="w-[280px]">
-        <HealthBar value={v} max={100} showNumbers label="HP" />
+        <HealthBar value={v} max={100} showNumbers label={lang === "zh" ? "生命值" : "HP"} />
       </div>
     </Stage>
   );
 }
 
 function CyclingXp() {
+  const [lang] = useLang();
   const [xp, setXp] = useState(40);
   useEffect(() => {
     const t = setInterval(() => setXp((x) => (x + 35) % 280), 1400);
@@ -47,7 +49,7 @@ function CyclingXp() {
   return (
     <Stage>
       <div className="w-[280px]">
-        <XpBar xp={xp} perLevel={100} />
+        <XpBar xp={xp} perLevel={100} lang={lang} />
       </div>
     </Stage>
   );
@@ -116,22 +118,28 @@ function FolderDemo() {
   );
 }
 
-export const mekaiPreviews: Record<string, () => ReactElement> = {
-  "mekai-split-text": () => <SplitTextDemo />,
-  "mekai-scramble-text": () => (
+function ScrambleDemo() {
+  const [lang] = useLang();
+  return (
     <Stage>
       <ScrambleText
-        text="Hover to decode"
+        key={lang}
+        text={lang === "zh" ? "悬停解码" : "Hover to decode"}
         className="text-3xl font-semibold tracking-tight text-[#f2eee6] pointer-events-auto"
       />
     </Stage>
-  ),
+  );
+}
+
+export const mekaiPreviews: Record<string, () => ReactElement> = {
+  "mekai-split-text": () => <SplitTextDemo />,
+  "mekai-scramble-text": ScrambleDemo,
   "mekai-blur-text": () => <BlurTextDemo />,
   "mekai-shiny-text": () => <ShinyTextDemo />,
   "mekai-pixel-button": () => (
     <Stage>
       <div className="pointer-events-auto">
-        <PixelButton>Start Game</PixelButton>
+        <PixelButton><T zh="开始游戏" en="Start Game" /></PixelButton>
       </div>
     </Stage>
   ),
@@ -167,7 +175,7 @@ export const mekaiPreviews: Record<string, () => ReactElement> = {
     <Stage>
       <div className="pointer-events-auto w-[240px]">
         <TiltCard className="rounded-xl border border-[#2a2620] bg-[#1c1a15] p-6">
-          <p className="text-lg font-medium">Tilt Card</p>
+          <p className="text-lg font-medium"><T zh="倾斜卡片" en="Tilt Card" /></p>
           <p className="mt-2 text-sm text-[#8f877c]">
             <T zh="把指针放上来，卡片会跟着倾斜。" en="Move cursor over the card to tilt in 3D." />
           </p>

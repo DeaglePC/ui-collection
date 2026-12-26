@@ -219,7 +219,9 @@ export function Quota({
     reducedMotion ? INSTANT : { ...SPRING, delay: staggerDone ? 0 : i * 0.08 };
   const edgeDelay = staggerDone ? 0 : Math.max(parts.length - 1, 0) * 0.08;
 
-  const valueText = `${Math.round(ratio * 100)} percent used, ${FULL.format(used)} of ${FULL.format(safeLimit)} ${unit}`;
+  const valueText = props.lang === "zh"
+    ? `已使用 ${Math.round(ratio * 100)}%，${FULL.format(used)} / ${FULL.format(safeLimit)} ${unit}`
+    : `${Math.round(ratio * 100)} percent used, ${FULL.format(used)} of ${FULL.format(safeLimit)} ${unit}`;
   const costText = cost === undefined ? null : typeof cost === "number" ? `$${cost.toFixed(2)} this session` : cost;
   const resetText = resetMs !== undefined && now !== null ? formatRemaining(resetMs - now) : null;
   const pulseOn = isWarn && armed && !reducedMotion && visible;
@@ -278,7 +280,7 @@ export function Quota({
           >
             <RollText text={fmt(shownUsed)} reducedMotion={reducedMotion} />
           </motion.span>
-          <span className="text-sm text-neutral-500">
+          <span className="text-sm text-neutral-400">
             / {fmt(safeLimit)} {unit}
           </span>
         </p>
@@ -291,7 +293,7 @@ export function Quota({
       <div className="relative mt-4">
         <div
           role="meter"
-          aria-label={`${label} usage`}
+          aria-label={props.lang === "zh" ? `${label}用量` : `${label} usage`}
           aria-valuemin={0}
           aria-valuemax={safeLimit}
           aria-valuenow={Math.min(used, safeLimit)}
@@ -356,7 +358,7 @@ export function Quota({
         {freeLabel !== null ? (
           <li className="flex items-center gap-2">
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-[3px] border border-white/15 bg-white/[0.06]" />
-            <span className="truncate text-neutral-500">{freeLabel}</span>
+            <span className="truncate text-neutral-400">{freeLabel}</span>
             <span className="ml-auto tabular-nums text-neutral-400">{fmt(free)}</span>
           </li>
         ) : null}

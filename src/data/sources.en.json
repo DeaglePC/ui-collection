@@ -1,0 +1,157 @@
+{
+  "lucian": [
+    "All 400 MIT HTML elements, with standalone previews and copyable code.",
+    "No MIT elements omitted.",
+    "The repository uses MIT. The examples keep the requested source and license credits."
+  ],
+  "radiant": [
+    "Every standalone HTML shader under static/, including the original eight.",
+    "The step-by-step lessons under learn/ are outside the component collection.",
+    "Repository LICENSE, MIT. Copyright © 2025 Paul Bakaus."
+  ],
+  "foundry44": [
+    "All nine free MIT components.",
+    "Pro components, which prohibit redistribution.",
+    "The license page covers the engine, styles, React versions, scripts and prompts. Sources come from /demos/*.js and /r/*.json. Copyright © 2026 Foundry44."
+  ],
+  "cuekit": [
+    "HTML and TSX files from foundations/ in cue-foundations.",
+    "Paid Cue+ components.",
+    "The repository LICENSE and llms.txt specify MIT, with no registration required. Copyright © 2026 Alok Srivastava (Cue)."
+  ],
+  "voiceorbs": [
+    "All orbs under registry/orbe, including six native CSS previews.",
+    "Extra WebGL contexts in the grid for orbs that need Three.js or external shaders. Some previews use a lightweight renderer.",
+    "Repository LICENSE, MIT. Copyright © 2026 Alexis Munoz."
+  ],
+  "mekai": [
+    "The free components under components/ui, including the original 13 local previews.",
+    "Paid components outside the public repository.",
+    "The README identifies 53 free components. Repository LICENSE, MIT. Copyright © 2026 Mekai Games."
+  ],
+  "libraries": [
+    "Seven npm package demos and MIT notes for voice-ring and magnetkit-web.",
+    "Pro Studio, Pro presets, model license files and the Swift distortion-waves package.",
+    "The repository and package licenses specify MIT. The author permits commercial projects and licenses Pro content separately. Copyright © 2026 Jakub Antalik."
+  ],
+  "crucible": [
+    "Free registry entries with available source files.",
+    "Pro components. Unavailable free entries are recorded in the import log.",
+    "The license page covers 114 free MIT components distributed through crucibleui.com/r/<name>.json. The public registry lists only free items. Copyright © 2026 Crucible."
+  ],
+  "ndekoui": [
+    "TSX files under components/core.",
+    "The site shell, icons and documentation.",
+    "Repository LICENCE.md, MIT. Copyright © 2024 ibelick and © 2024–present ndekocode."
+  ],
+  "uibrik": [
+    "A link to the original site.",
+    "Source code.",
+    "The published terms leave redistribution unclear."
+  ],
+  "ditherui": [
+    "Links to the original site.",
+    "Source code.",
+    "No standard open-source license was identified. The gallery links to the original pages."
+  ],
+  "motionprompts": [
+    "A link to the original site.",
+    "Source code and prompts.",
+    "The terms of service prohibit republication."
+  ],
+  "scrolltide": [
+    "Links to the published templates.",
+    "Template files and prompts.",
+    "The terms of service prohibit redistribution of the templates and prompts."
+  ],
+  "shaders": [
+    "200 free WebGPU components from the shaders npm package, with live previews and React or vanilla examples.",
+    "Paid shaders, visual editor exports and MCP from Shaders Pro.",
+    "The package shaders@4.0.7 specifies MIT. The free component list comes from llms-full.txt."
+  ],
+  "nsui": [
+    "Full source for all 542 free core and loud components, with author, repository and original page credits.",
+    "No free registry entries omitted. Source files load on demand.",
+    "Public registry at design.helpmarq.com/r/<name>.json. Repository LICENSE, MIT. Copyright © 2026 Nikolas Sapalidis."
+  ],
+  "soraui": [
+    "A single link to the original site.",
+    "All source files. The project distinguishes original MIT files from Animate UI derivatives under the Commons Clause without identifying the individual files.",
+    "Redistribution rights vary by file and could not be verified."
+  ],
+  "cybr": [
+    "38 components, tokens, effects, Acid Terminal, Ice Neon and use-reduced-motion. Install via npx shadcn@latest add @cybr/all.",
+    "No paid tier. Themes stay optional and separate from the gallery theme.",
+    "The public repository and cybr-ui.com/r/{name}.json provide the files under MIT. Copyright © 2026 JLTDigital and Jonathan Taft."
+  ],
+  "thinkingorbs": [
+    "The React orb, shapes.ts and renders.ts.",
+    "The standalone Swift package.",
+    "Source in apps/web/registry/orb. Repository LICENSE, MIT. Copyright © 2026 Yogesh."
+  ],
+  "dots": [
+    "The MIT npm build of dots-swarm@0.1.0-alpha.4, including shape transitions, single dots and navigation. Files are under src/vendor/dots-swarm.",
+    "@dots-swarm/pro, Pro shapes, paid Studio features and other paywalled content.",
+    "The public repository was unavailable at import. The npm package LICENSE was verified via jsDelivr and npm. Copyright © 2026 hamza-al."
+  ],
+  "furin": [
+    "All 92 free components in registry.json, with TSX and CSS.",
+    "Pro components outside the free registry.",
+    "Repository LICENSE, MIT. Copyright © 2026 Marcelo Treviño Velázquez."
+  ],
+  "affect": [
+    "Free components, blocks, motion, illustrations and skills/affectui. Clean variants are grouped with their originals.",
+    "Agent Graph, Agent Checkpoints, Agent Crew, Agent Tree and other paid interfaces and skills.",
+    "The README identifies the public repository as the free edition. Repository LICENSE, MIT. Copyright © 2026 Florian Höller (adfects)."
+  ],
+  "eased": [
+    "Free components, shared primitives and design tokens in src/registry/eased.",
+    "Pro and paid files outside the free repository.",
+    "The README, LICENSE and eased.dev/licence identify the free MIT edition. Copyright © 2026 Eased."
+  ],
+  "keyframery": [
+    "All MIT components in src/components/ui, shared primitives and speed helpers.",
+    "The site shell, documentation and template pages.",
+    "Repository LICENSE, MIT. Copyright © 2026 Briyan Hingrajiya."
+  ],
+  "asciicn": [
+    "The lib/ascii engine, skills/asciicn and free demos and backgrounds in components/asciicn.",
+    "The site shell. No separate Pro section was identified.",
+    "Repository LICENSE, MIT. Copyright © 2026 Leo and © 2026 Shadcn Labs (startercn)."
+  ],
+  "clayzo": [
+    "A single link to the original site.",
+    "Engine and package source. Outputs for other people require a separate license. Preview, render, package and export features require sign-in.",
+    "The site permits use in personal sites and apps. Redistribution rights remain unverified."
+  ],
+  "republic": [
+    "13 components under registry/republic and example photos from public/img.",
+    "The site shell.",
+    "Repository LICENSE, MIT. Copyright © 2026 Republic Marketing."
+  ],
+  "arc": [
+    "Free components and blocks, the foundation package and free skills.",
+    "Pro components, Pro blocks, templates and Pro skills.",
+    "Tiers follow uiarc.dev/r/catalog.json. Repository LICENSE, MIT. Copyright © 2026 Elia Kuratli."
+  ],
+  "liquidglass": [
+    "All 22 free liquid glass controls, the WebGL2 refraction engine and upstream examples.",
+    "The liquid-glass bundle is listed in the installation notes only. It contains the same controls.",
+    "MIT repository. Copyright (c) 2026 Bilal Abdullah Gürşen. Registry at https://liquidglass.onemorethink.dev/r/{name}.json."
+  ],
+  "spimi": [
+    "All 52 free controls, 3D effects, text treatments, backgrounds and loaders in the registry. Each includes the original demo.tsx.",
+    "The documentation site and its media are excluded as separate items.",
+    "MIT repository. Copyright (c) 2026 Spimi. Source files come from https://ui.spimi.me/r/{name}.json and the registry/ directory."
+  ],
+  "shadercn": [
+    "All 33 WebGPU orbs, orb-01 to orb-33, with the shared renderer, canvas and shader utilities. Each gpu.ts retains its original credits and usage notice.",
+    "The shared runtime is included with each orb. The documentation and marketing site are excluded.",
+    "The repository and runtime use MIT. Copyright (c) 2026 Shadcn Labs. The shaders are ported with permission from @XorDev. See each gpu.ts header for attribution and non-commercial use terms."
+  ],
+  "peel": [
+    "All 30 free entries, including the full note-button files, lib/utils.ts and the bevel-machined styles for slide-to-confirm. Example data comes from the public demos.",
+    "The documentation shell, sponsorship and legal pages. The public registry lists 30 components, superseding the older README count of 22.",
+    "Files come from peel-ui.vercel.app/r/{name}.json and src/registry/primitives/. Repository LICENSE, MIT. Copyright © 2026 Sumit Singh (@killersumit)."
+  ]
+}

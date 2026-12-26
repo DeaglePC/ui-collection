@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
+import { previewLocale } from "./scripts/preview-locale";
 import tailwindcss from "@tailwindcss/vite";
 import typegpuPlugin from "unplugin-typegpu/vite";
 import { fileURLToPath, URL } from "node:url";
@@ -89,6 +90,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: "./",
     plugins: [
+      previewLocale(),
       react(),
       tailwindcss(),
       ...(!file ? [typegpuPlugin({ include: [/shadercn-src\/.*\.ts$/] })] : []),

@@ -13,6 +13,47 @@ mkdirSync(components, { recursive: true });
 mkdirSync(mounts, { recursive: true });
 
 const special = {
+  "tag-input-pull": `import { BurrChip } from "../components/tag-input-pull";
+export default function Mount() {
+  return <div className="ns-stage"><BurrChip defaultValue={["React", "TypeScript"]} /></div>;
+}
+`,
+  "tag-input-backspace": `import { LooseThread } from "../components/tag-input-backspace";
+export default function Mount() {
+  return <div className="ns-stage"><LooseThread label="Tags" defaultValue={["CSS", "WebGL"]} /></div>;
+}
+`,
+  "night-store": `import { HeaterRack } from "../components/night-store";
+export default function Mount() {
+  const now = Date.now();
+  return <div className="ns-stage"><HeaterRack hitRatio={0.94} evictionsPerMin={3} entries={[
+    { id: "a", keyGroup: "assets", ttlMs: 600000, hitCount: 314, lastHitAt: now - 12000 },
+    { id: "b", keyGroup: "pages", ttlMs: 120000, hitCount: 82, lastHitAt: now - 42000 },
+    { id: "c", keyGroup: "search", ttlMs: 300000, hitCount: 190, lastHitAt: now - 30000 },
+  ]} /></div>;
+}
+`,
+  "streaming-retraction": `import { RetractInk } from "../components/streaming-retraction";
+export default function Mount() {
+  return <div className="ns-stage"><RetractInk streaming={false} ops={[
+    { type: "append", text: "React 18" }, { type: "retract", chars: 2 },
+    { type: "append", text: "19 + JavaScript" }, { type: "retract", chars: 10 },
+    { type: "append", text: "TypeScript" },
+  ]} /></div>;
+}
+`,
+  "button-glass": `import { GlassButton } from "../components/button-glass";
+export default function Mount() {
+  return <div className="ns-stage"><div className="grid place-items-center">
+    <GlassButton>预览</GlassButton>
+  </div></div>;
+}
+`,
+  "hero-chart-recorder": `import { PenLag } from "../components/hero-chart-recorder";
+export default function Mount() {
+  return <div className="ns-stage"><PenLag value={42} /></div>;
+}
+`,
   "badge-unread-tarnish": `import { PatinaPip } from "../components/badge-unread-tarnish";
 export default function Mount() {
   return <div className="ns-stage grid place-items-center"><PatinaPip count={4} newestTimestamp={Date.now()} id="demo" /></div>;
@@ -423,16 +464,43 @@ function interestingOptional(type) {
 }
 
 function propsLiteral(source, component) {
+  // A day must contain one status per half-hour. Let the component supply
+  // its matching duration choices and initial meeting length.
+  if (component === "ScheduleAsciiFreebusy") {
+    const slot = { F: "free", T: "tentative", B: "busy", O: "out" };
+    const attendees = [
+      ["Mina", "FFFBBFTFFFFBBBFFFO"],
+      ["Noah", "OOFFFTFBBFFFFFTFFO"],
+      ["Kai", "OFFBTFFFFBBFFFBFFO"],
+    ].map(([name, day]) => ({ id: name.toLowerCase(), name, day: [...day].map(key => slot[key]) }));
+    return JSON.stringify({ attendees });
+  }
   const { types, aliases } = extractTypes(source);
   const body = propsTypeBody(source, component, types);
   const fields = body ? parseFields(body) : [];
   const { defaults, required } = destructureDefaults(source, component);
   const byKey = new Map(fields.map((field) => [field.key, field]));
+  // Destructured properties are not necessarily required. If the demo has
+  // an uncontrolled API, let it handle edits instead of pinning its state
+  // to a constant with a no-op change handler.
+  const uncontrolled = new Set();
+  for (const [key, field] of byKey) {
+    if (!field.optional) continue;
+    const suffix = key[0].toUpperCase() + key.slice(1);
+    if (!byKey.has("default" + suffix)) continue;
+    uncontrolled.add(key);
+    uncontrolled.add("default" + suffix);
+    uncontrolled.add("on" + suffix + "Change");
+  }
   const keys = [...new Set([...byKey.keys(), ...required])];
-  const lines = [];
+  const lines = uncontrolled.has("open") ? ["    defaultOpen: true,"] : [];
   for (const key of keys) {
+    if (uncontrolled.has(key)) continue;
+    if (component === "SolderBridge" && key === "ratio") continue;
+    if (component === "VaporCountdown" && key === "targetDate") continue;
     if (key === "className" || key === "style" || key === "sx" || defaults.has(key)) continue;
     const field = byKey.get(key);
+    if (field?.optional && /^format/.test(key) && hasTopLevelArrow(field.type)) continue;
     const must = required.has(key) || (field && !field.optional);
     if (!must && field && !interestingOptional(field.type)) continue;
     if (!must && !field) continue;

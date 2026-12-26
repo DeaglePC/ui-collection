@@ -9,7 +9,8 @@
     "dev": "vite",
     "prebuild": "node scripts/generate-nsui.mjs && node scripts/generate-cybr.mjs && node scripts/generate-stages.mjs && node scripts/generate-extra-stages.mjs && node scripts/generate-three-stages.mjs && node scripts/split-catalog.mjs",
     "build": "tsc -b && vite build --mode pages && vite build --mode file && node scripts/assemble-dist.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 4173"
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "verify": "node scripts/verify-catalog.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -48,9 +48,11 @@ function RelayDemo() {
   }, []);
   return (
     <Stage>
-      <div className="w-[min(400px,90%)]">
+      <div className="w-full max-w-[400px]">
         <Relay
-          name="search_docs"
+          className="relay-demo"
+          lang={lang}
+          name={lang === "zh" ? "搜索文档" : "search_docs"}
           summary={lang === "en" ? "Checking license terms" : "查找许可条款"}
           status={sequence[i]}
         />
@@ -66,6 +68,8 @@ function SluiceDemo() {
     <Stage>
       <div className="w-[min(440px,94%)] pointer-events-auto">
         <Sluice
+          lang={lang}
+          label={lang === "zh" ? "消息" : "Message"}
           value={v}
           onValueChange={setV}
           placeholder={lang === "en" ? "Ask anything…" : "问任何事…"}
@@ -109,6 +113,33 @@ function GildDemo() {
   );
 }
 
+const zhCount = new Intl.NumberFormat("zh-CN", { notation: "compact", maximumFractionDigits: 1 });
+
+function QuotaDemo() {
+  const [lang] = useLang();
+  const zh = lang === "zh";
+  return (
+    <Stage>
+      <div className="w-full max-w-sm">
+        <Quota
+          lang={lang}
+          label={zh ? "上下文窗口" : "Context window"}
+          unit={zh ? "词元" : "tokens"}
+          format={zh ? zhCount.format : "compact"}
+          freeLabel={zh ? "剩余" : "Free"}
+          note={zh ? "即将压缩上下文" : "Compacting soon"}
+          limit={200000}
+          segments={[
+            { label: zh ? "系统" : "System", value: 12000, color: "#8b7cff" },
+            { label: zh ? "工具" : "Tools", value: 28000, color: "#e07a3d" },
+            { label: zh ? "消息" : "Messages", value: 64000, color: "#f0c37a" },
+          ]}
+        />
+      </div>
+    </Stage>
+  );
+}
+
 export const cruciblePreviews: Record<string, () => ReactElement> = {
   "crucible-anneal": () => <AnnealDemo />,
   "crucible-cipher": () => <CipherDemo />,
@@ -116,22 +147,7 @@ export const cruciblePreviews: Record<string, () => ReactElement> = {
   "crucible-murmur": () => <MurmurDemo />,
   "crucible-relay": () => <RelayDemo />,
   "crucible-sluice": () => <SluiceDemo />,
-  "crucible-quota": () => (
-    <Stage>
-      <div className="w-[min(400px,90%)]">
-        <Quota
-          label="Context window"
-          unit="tokens"
-          limit={200000}
-          segments={[
-            { label: "System", value: 12000, color: "#8b7cff" },
-            { label: "Tools", value: 28000, color: "#e07a3d" },
-            { label: "Messages", value: 64000, color: "#f0c37a" },
-          ]}
-        />
-      </div>
-    </Stage>
-  ),
+  "crucible-quota": QuotaDemo,
   "crucible-quench": () => (
     <Stage>
       <div className="pointer-events-auto">
@@ -148,25 +164,29 @@ export const cruciblePreviews: Record<string, () => ReactElement> = {
       </Sheen>
     </Stage>
   ),
-  "crucible-piston": () => (
-    <Stage>
-      <div className="pointer-events-auto">
-        <Piston
-          onClick={() => new Promise((r) => setTimeout(r, 900))}
-          className="px-6 py-3 text-sm"
-        >
-          <T zh="提交" en="Submit" />
-        </Piston>
-      </div>
-    </Stage>
-  ),
-  "crucible-flywheel": () => (
-    <Stage>
-      <div className="flex items-center gap-8">
-        <Flywheel variant="ring" size={56} />
-        <Flywheel variant="dots-orbit" size={56} />
-        <Flywheel variant="dual-ring" size={56} />
-      </div>
-    </Stage>
-  ),
+  "crucible-piston": function PistonDemo() {
+    const [lang] = useLang();
+    return (
+      <Stage>
+        <div className="pointer-events-auto">
+          <Piston lang={lang} onClick={() => new Promise((r) => setTimeout(r, 900))} className="px-6 py-3 text-sm">
+            {lang === "zh" ? "提交" : "Submit"}
+          </Piston>
+        </div>
+      </Stage>
+    );
+  },
+  "crucible-flywheel": function FlywheelDemo() {
+    const [lang] = useLang();
+    const label = lang === "zh" ? "加载中" : "Loading";
+    return (
+      <Stage>
+        <div className="flex items-center gap-8">
+          <Flywheel label={label} variant="ring" size={56} />
+          <Flywheel label={label} variant="dots-orbit" size={56} />
+          <Flywheel label={label} variant="dual-ring" size={56} />
+        </div>
+      </Stage>
+    );
+  },
 };

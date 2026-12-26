@@ -11,9 +11,7 @@ const LicensesPage = lazy(() => import("@/pages/LicensesPage"));
 export default function App() {
   const { t } = useT();
   return (
-    <div className="relative min-h-full flex flex-col">
-      <div className="ambient-canvas" aria-hidden="true" />
-      <div className="ambient-grid" aria-hidden="true" />
+    <div className="relative min-h-dvh flex flex-col">
       <CommandPalette />
       <Header />
       <main className="relative flex-1">
@@ -31,8 +29,8 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-      <footer className="relative border-t border-[var(--color-line)] bg-[var(--color-footer-bg)] px-4 sm:px-6 py-8 text-[12.5px] text-[var(--color-mute)]">
-        <div className="mx-auto max-w-[1340px] flex flex-wrap gap-x-8 gap-y-2.5 items-center justify-between">
+      <footer className="relative border-t border-[var(--color-line)] bg-[var(--color-footer-bg)] py-8 text-[12.5px] text-[var(--color-mute)]">
+        <div className="shell flex flex-wrap gap-x-8 gap-y-2.5 items-center justify-between">
           <p>
             <span className="display text-[16px] text-[var(--color-ink)] mr-2">{t.brand}</span>
             {t.footerLead}

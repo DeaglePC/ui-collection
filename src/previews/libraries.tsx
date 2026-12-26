@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
-import { useEffect, useState } from "react"
-// types;
+import { useEffect, useState } from "react";
 import { BorderBeam } from "border-beam";
 import { ThinkingOrb } from "thinking-orbs";
 import { MetalFx } from "metal-fx";
@@ -24,17 +23,19 @@ const ORB_STATES = [
 ] as const;
 
 function ThinkingDemo() {
+  const [lang] = useLang();
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % ORB_STATES.length), 2000);
     return () => clearInterval(t);
   }, []);
   const state = ORB_STATES[i];
+  const caption = lang === "en" ? state : ["搜索", "运行", "求解", "聆听", "连接", "编织", "创作", "呼吸", "塑形"][i];
   return (
     <Stage>
       <div className="flex flex-col items-center gap-3">
-        <ThinkingOrb state={state} size={64} theme="dark" />
-        <p className="text-xs text-[#8f877c]">{state}</p>
+        <ThinkingOrb state={state} size={64} theme="dark" aria-label={lang === "zh" ? caption : undefined} />
+        <p className="text-xs text-[#8f877c]">{caption}</p>
       </div>
     </Stage>
   );
@@ -80,7 +81,7 @@ function VoiceDemo() {
             borderRadius: 24,
             background: "#1d1b16",
             border: "1px solid #2a2620",
-            minWidth: 260,
+            minWidth: "min(260px, 90cqw)",
             color: "#f2eee6",
             textAlign: "center",
           }}
@@ -93,6 +94,7 @@ function VoiceDemo() {
 }
 
 function BotDemo() {
+  const [lang] = useLang();
   const [busy, setBusy] = useState(true);
   useEffect(() => {
     const t = setInterval(() => setBusy((b) => !b), 2200);
@@ -101,9 +103,10 @@ function BotDemo() {
   return (
     <Stage>
       <div className="flex items-end gap-4">
-        <BotAvatar type="clover" state={busy ? "working" : "default"} />
-        <BotAvatar type="droid" state={busy ? "working" : "default"} />
-        <BotAvatar type="cat" state={busy ? "working" : "default"} />
+        {(["clover", "droid", "cat"] as const).map((type, i) => (
+          <BotAvatar key={type} type={type} state={busy ? "working" : "default"}
+            aria-label={lang === "zh" ? `${["三叶草", "机械", "猫咪"][i]}机器人，${busy ? "工作中" : "待机中"}` : undefined} />
+        ))}
       </div>
     </Stage>
   );
@@ -116,14 +119,14 @@ function BorderBeamDemo() {
       <BorderBeam size="md">
         <div
           style={{
-            padding: "36px 40px",
+            padding: "36px clamp(16px, 7cqw, 40px)",
             borderRadius: 18,
             background: "#14161c",
-            minWidth: 240,
+            minWidth: "min(240px, 90cqw)",
             textAlign: "center",
           }}
         >
-          <p className="text-lg font-medium">Border Beam</p>
+          <p className="text-lg font-medium">{lang === "en" ? "Border Beam" : "边框流光"}</p>
           <p className="mt-1 text-sm text-[#8f95a3]">
             {lang === "en" ? "Animated light tracing the border" : "光沿边框走一圈"}
           </p>
@@ -133,10 +136,9 @@ function BorderBeamDemo() {
   );
 }
 
-export const librariesPreviews: Record<string, () => ReactElement> = {
-  "libraries-border-beam": () => <BorderBeamDemo />,
-  "libraries-thinking-orbs": () => <ThinkingDemo />,
-  "libraries-metal-fx": () => (
+function MetalDemo() {
+  const [lang] = useLang();
+  return (
     <Stage>
       <MetalFx variant="button" preset="chromatic" theme="dark">
         <button
@@ -144,11 +146,17 @@ export const librariesPreviews: Record<string, () => ReactElement> = {
           className="pointer-events-auto rounded-full px-6 py-2.5 text-sm font-medium text-white"
           style={{ background: "#161410" }}
         >
-          Upgrade
+          {lang === "zh" ? "升级" : "Upgrade"}
         </button>
       </MetalFx>
     </Stage>
-  ),
+  );
+}
+
+export const librariesPreviews: Record<string, () => ReactElement> = {
+  "libraries-border-beam": () => <BorderBeamDemo />,
+  "libraries-thinking-orbs": () => <ThinkingDemo />,
+  "libraries-metal-fx": MetalDemo,
   "libraries-liquid-gooey": () => <GooeyDemo />,
   "libraries-voice-glow": () => <VoiceDemo />,
   "libraries-bot-avatars": () => <BotDemo />,

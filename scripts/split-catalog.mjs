@@ -1,3 +1,6 @@
+import { localizeTitle, refineMetadata } from "./locales/metadata.mjs";
+import { generatePreviewPages } from "./locales/preview-pages.mjs";
+import { localizedExamples, noticeInEnglish, promptInEnglish } from "./locales/payload.mjs";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -96,7 +99,10 @@ function sourceRank(id) {
 // Pre-compute stage availability & sort once at build time (0ms runtime sort!)
 const enriched = rawItems.map((item) => {
   const stageSrc = stageSourceFor(item);
-  return { item, stageSrc };
+  localizeTitle(item);
+  const preview = generatePreviewPages(root, item);
+  refineMetadata(item, preview);
+  return { item, stageSrc, preview };
 });
 
 function previewRank({ item, stageSrc }) {
@@ -109,7 +115,18 @@ function previewRank({ item, stageSrc }) {
   return 4;
 }
 
+// A cross-section of the collection, all live. Keep featured IDs in the
+// initial slice as well, so the spotlight and cards don't jump on hydration.
+const picks = new Map([
+  "lucian-001", "radiant-event-horizon", "lucian-021",
+  "lucian-100", "radiant-silk-cascade", "foundry-text-scramble",
+  "lucian-116", "lucian-055", "foundry-clip-reveal",
+  "radiant-aurora-curtain", "thinkingorbs-orb", "foundry-spotlight-card",
+].map((id, index) => [id, index]));
+
 enriched.sort((a, b) => {
+  const featured = (picks.get(a.item.id) ?? picks.size) - (picks.get(b.item.id) ?? picks.size);
+  if (featured) return featured;
   const pr = previewRank(a) - previewRank(b);
   if (pr) return pr;
   const sr = sourceRank(a.item.sourceId) - sourceRank(b.item.sourceId);
@@ -185,7 +202,7 @@ const sourceNameMap = new Map();
 const categoryCounts = {};
 const licenseSet = new Set();
 
-for (const { item, stageSrc } of enriched) {
+for (const { item, stageSrc, preview } of enriched) {
   const files = item.files || [];
   const prompt = String(item.prompt || "");
   const hasPrompt = Boolean(prompt.trim());
@@ -225,15 +242,24 @@ for (const { item, stageSrc } of enriched) {
     (item.tags || []).join("|"),
     files.length,
     sIdx,
+    ...(item.descriptionEn ? [item.descriptionEn] : []),
   ]);
 
   const payload = {
+    promptEn: promptInEnglish(item, preview),
+    promptZh: preview?.zh ? `${prompt.split("--- 代码开始")[0]}--- 组件代码（中文示例，MIT License） ---\n${preview.zh}` : undefined,
+    noticeEn: noticeInEnglish(item),
+    hintEn: preview?.hint,
+    examples: localizedExamples(item, preview),
     files,
     prompt,
     originalUrl: item.originalUrl || "",
     install: item.install || "",
     notice: item.notice || "",
   };
+  for (const text of [payload.promptEn ?? prompt, payload.noticeEn ?? payload.notice, payload.hintEn]) {
+    if (/[\p{Script=Han}\p{Script=Hangul}]/u.test(text)) throw new Error(`Missing English payload for ${item.id}`);
+  }
   const json = JSON.stringify(payload);
   writeFileSync(join(publicPayloadDir, `${item.id}.json`), json);
   writeFileSync(
@@ -263,7 +289,7 @@ const stats = {
 const fullCatalog = { profiles, cats, stages, rows, stats };
 const fullJson = JSON.stringify(fullCatalog);
 
-const INITIAL_SLICE = 48;
+const INITIAL_SLICE = 24;
 const initialCatalog = {
   profiles,
   cats,

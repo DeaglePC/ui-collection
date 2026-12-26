@@ -1,44 +1,63 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, CircleAlert } from "lucide-react";
 import { useT } from "@/lib/i18n";
 
-export function CopyButton({
-  text,
-  label,
-  className = "",
-}: {
+async function copyText(text: string, button: HTMLButtonElement) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Also support non-secure LAN previews and local file browsers.
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = "position:fixed;inset:0;opacity:0;pointer-events:none";
+    (button.closest("dialog") ?? document.body).append(field);
+    field.select();
+    try {
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      button.focus({ preventScroll: true });
+    }
+  }
+}
+
+export function CopyButton({ text, label, className = "" }: {
   text: string;
   label?: string;
   className?: string;
 }) {
   const { t } = useT();
-  const [done, setDone] = useState(false);
+  const [status, setStatus] = useState<"done" | "error" | null>(null);
+  const generation = useRef(0);
+  const timer = useRef(0);
+  useEffect(() => {
+    setStatus(null);
+    return () => {
+      generation.current++;
+      window.clearTimeout(timer.current);
+    };
+  }, [text]);
   if (!text) return null;
-  const shownLabel = label ?? t.copyCode;
+  const Icon = status === "done" ? Check : status === "error" ? CircleAlert : Copy;
   return (
     <button
       type="button"
-      className={`dock-btn !h-8 !px-3 text-[12px] ${done ? "!border-[var(--color-emerald)]/60 !text-[var(--color-emerald)]" : ""} ${className}`}
-      onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text);
-          setDone(true);
-          window.setTimeout(() => setDone(false), 1600);
-        } catch {
-          setDone(false);
-        }
+      className={`dock-btn h-8 px-3 text-[12px] ${status === "done" ? "text-[var(--color-emerald)]" : ""} ${className}`}
+      onClick={async (event) => {
+        const attempt = ++generation.current;
+        window.clearTimeout(timer.current);
+        const ok = await copyText(text, event.currentTarget);
+        if (attempt !== generation.current) return;
+        setStatus(ok ? "done" : "error");
+        timer.current = window.setTimeout(() => setStatus(null), ok ? 1600 : 3200);
       }}
     >
-      {done ? (
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M3.5 8.5 6.5 11.5 12.8 4.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ) : (
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="opacity-75">
-          <rect x="5.5" y="5.5" width="7.5" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M3.5 10.5H3a1.5 1.5 0 0 1-1.5-1.5V3.5A1.5 1.5 0 0 1 3 2h5.5A1.5 1.5 0 0 1 10 3.5V4" stroke="currentColor" strokeWidth="1.4" />
-        </svg>
-      )}
-      <span>{done ? t.copied : shownLabel}</span>
+      <Icon size={14} aria-hidden />
+      <span aria-live="polite">{status === "done" ? t.copied : status === "error" ? t.copyError : label ?? t.copyCode}</span>
     </button>
   );
 }
