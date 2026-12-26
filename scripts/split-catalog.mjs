@@ -29,6 +29,9 @@ const STAGE_SOURCES = [
   "crucible",
   "cuekit",
   "voiceorbs",
+  "liquidglass",
+  "spimi",
+  "shadercn",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -61,6 +64,9 @@ const SOURCE_ORDER = [
   "crucible",
   "cuekit",
   "peel",
+  "liquidglass",
+  "spimi",
+  "shadercn",
   "republic",
   "arc",
   "cybr",

@@ -2,7 +2,7 @@
 
 # 源集 · 开源 UI 美学档案馆
 
-把许可明确、可以再分发的 **2,196** 个开源 UI 组件、动效引擎与 GPU 着色器（来自 **28** 个独立开源设计源）收在一起：分好类、毫秒级检索、支持实时交互预览，并在每条下完整注明来源与协议。
+把许可明确、可以再分发的 **2,303** 个开源 UI 组件、动效引擎与 GPU 着色器（来自 **31** 个独立开源设计源）收在一起：分好类、毫秒级检索、支持实时交互预览，并在每条下完整注明来源与协议。
 
 **线上地址：** <https://deaglepc.github.io/ui-collection/>
 
@@ -10,8 +10,8 @@
 
 ## 核心特性
 
-- **2,066 个实时交互预览（94.1% 覆盖率）** — 涵盖独立 HTML 预览、React 预览、14 套隔离交互舞台（Peel UI、Arc UI、ns-ui、CYBR//UI、Furin、affectUI、Eased UI、Keyframery、asciicn、Republic UI、Mekai UI、Crucible、Cue Kit、VoiceOrbs）以及 200 个 Shaders（WebGPU 原生渲染 + 实时 WebGL 回退）。
-- **极致前端性能** — 紧凑去重目录 + 首屏分片异步水合（首屏入口仅 `~126 KiB` / gzip `~40 KiB`，样式 `~70 KiB`），预建索引 `< 1 ms` 模糊检索，搭配「滚动静默 + 错峰挂载」预览调度器保障列表页 60 FPS 流畅滚动。
+- **2,173 个实时交互预览（94.4% 覆盖率）** — 涵盖独立 HTML 预览、React 预览、17 套隔离交互舞台（Peel UI、Liquid Glass UI、SPIMI UI、shadercn、Arc UI、ns-ui、CYBR//UI、Furin、affectUI、Eased UI、Keyframery、asciicn、Republic UI、Mekai UI、Crucible、Cue Kit、VoiceOrbs）以及 200 个 Shaders（WebGPU 原生渲染 + 实时 WebGL 回退）。
+- **极致前端性能** — 紧凑去重目录 + 首屏分片异步水合（首屏入口仅 `~132 KiB` / gzip `~41 KiB`，样式 `~70 KiB`），预建索引 `< 1 ms` 模糊检索，搭配「滚动静默 + 错峰挂载」预览调度器保障列表页 60 FPS 流畅滚动。
 - **双色主题与实体拨动开关** — 集成 Peel UI 的实体感主题开关（`TactileThemeSwitch`），在**阳极氧化碳黑 + 月影靛蓝**（Dark）与**画廊暖石膏白 + 琥珀日辉**（Light）之间一键无闪屏切换。
 - **中 / 英双语（自动跟随系统语言）** — 自动识别系统语言并支持顶栏 `中 / EN` 一键切换与偏好记忆。
 - **Studio 工作台与快览** — 全局 `⌘K` / `Ctrl K` 命令面板、卡片悬停快览浮层、详情页桌面/平板/移动视口切换、深幕/网格/浅底画布切换与一键复制代码/提示词。

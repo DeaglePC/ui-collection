@@ -153,6 +153,9 @@ const SOURCE_EN_DESC: Record<string, (item: Item, catEn: string) => string> = {
   libraries: (i, c) => `Standalone MIT npm ${c} package "${i.name}" from Libraries.dev with live interactive preview.`,
   cuekit: (i, c) => `Design-engineered ${c} foundation "${i.name}" from Cue Kit with copyable source and motion prompts.`,
   ndekoui: (i, c) => `AI-native ${c} component "${i.name}" from ndekoui built with React and Motion.`,
+  liquidglass: (i, c) => `WebGL2 refractive liquid-glass ${c} component "${i.name}" from Liquid Glass UI under MIT license.`,
+  spimi: (i, c) => `Interactive ${c} component "${i.name}" from SPIMI UI with live canvas/motion demo under MIT license.`,
+  shadercn: (i) => `WebGPU shader orb "${i.name}" from shadercn (vgpu + TypeGPU runtime, shader ported from @XorDev with permission).`,
 };
 
 export function itemDescription(item: Item, lang: Lang): string {
@@ -221,7 +224,7 @@ export const MESSAGES = {
     all: "全部",
     sources: "来源",
     allSources: "全部来源",
-    filterSourcesPlaceholder: "过滤 28 个开源设计源…",
+    filterSourcesPlaceholder: "过滤 31 个开源设计源…",
     liveOnly: "可预览",
     liveOnlyTip: "只看支持实时预览的组件",
     allLicenses: "全部许可",
@@ -249,7 +252,7 @@ export const MESSAGES = {
     codePromptBadge: "源码 · 提示词",
     codeOnlyBadge: "仅源码",
 
-    palettePlaceholder: "搜索 2,196 个组件、动效、着色器、设计源…",
+    palettePlaceholder: "搜索 2,303 个组件、动效、着色器、设计源…",
     paletteQuick: "直达分类与精选源",
     paletteEmpty: (q: string) => `没有匹配「${q}」的组件`,
     paletteHint: "↑↓ 选择 · Enter 打开详情",
@@ -336,7 +339,7 @@ export const MESSAGES = {
     all: "All",
     sources: "Sources",
     allSources: "All Sources",
-    filterSourcesPlaceholder: "Filter 28 open-source libraries…",
+    filterSourcesPlaceholder: "Filter 31 open-source libraries…",
     liveOnly: "Live",
     liveOnlyTip: "Show only components with live previews",
     allLicenses: "All Licenses",
@@ -364,7 +367,7 @@ export const MESSAGES = {
     codePromptBadge: "Source · Prompt",
     codeOnlyBadge: "Source Only",
 
-    palettePlaceholder: "Search 2,196 components, motion, shaders, sources…",
+    palettePlaceholder: "Search 2,303 components, motion, shaders, sources…",
     paletteQuick: "Quick Jump",
     paletteEmpty: (q: string) => `No components matching "${q}"`,
     paletteHint: "↑↓ Navigate · Enter Open Studio",

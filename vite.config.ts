@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import typegpuPlugin from "unplugin-typegpu/vite";
 import { fileURLToPath, URL } from "node:url";
 
 /** Vite's preload helper keeps `import.meta.url` even after inlining. Classic scripts cannot parse it. */
@@ -90,6 +91,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      ...(!file ? [typegpuPlugin({ include: [/shadercn-src\/.*\.ts$/] })] : []),
       ...(file ? [plainScriptForFileProtocol(), stripImportMetaUrl()] : [pagesBootstrap()]),
     ],
     resolve: {
@@ -137,11 +139,14 @@ export default defineConfig(({ mode }) => {
               crucible: fileURLToPath(new URL("./crucible-stage.html", import.meta.url)),
               cuekit: fileURLToPath(new URL("./cuekit-stage.html", import.meta.url)),
               voiceorbs: fileURLToPath(new URL("./voiceorbs-stage.html", import.meta.url)),
+              liquidglass: fileURLToPath(new URL("./liquidglass-stage.html", import.meta.url)),
+              spimi: fileURLToPath(new URL("./spimi-stage.html", import.meta.url)),
+              shadercn: fileURLToPath(new URL("./shadercn-stage.html", import.meta.url)),
             },
         output: {
           inlineDynamicImports: file,
           entryFileNames(chunk) {
-            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel" || chunk.name === "mekai" || chunk.name === "crucible" || chunk.name === "cuekit" || chunk.name === "voiceorbs") {
+            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel" || chunk.name === "mekai" || chunk.name === "crucible" || chunk.name === "cuekit" || chunk.name === "voiceorbs" || chunk.name === "liquidglass" || chunk.name === "spimi" || chunk.name === "shadercn") {
               return `assets/${chunk.name}.js`;
             }
             return file ? "assets/app.file.js" : "assets/app.js";

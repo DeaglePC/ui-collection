@@ -282,3 +282,34 @@
 - 收录：注册表全部 30 个免费组件（https://peel-ui.vercel.app/r/registry.json），含 note-button 的完整文件、lib/utils.ts，以及 src/index.css 里的 bevel-machined。每条记录原页面、仓库和安装命令。
 - 未收录：没有 Pro 档。文档站外壳没有收录。README 写的「22 interactive primitives」已过时，没有按那个数字少收。
 - 依据：LICENSE 为 MIT，Copyright (c) 2026 Sumit Singh (@killersumit)。源码在 src/registry/primitives/。
+
+## Liquid Glass UI
+- 站点：https://liquidglass.onemorethink.dev/（镜像：https://liquid-glass-interface.pages.dev/）
+- 仓库：https://github.com/bilalgursen/liquid-glass
+- 许可：MIT
+- 许可原文：https://github.com/bilalgursen/liquid-glass/blob/main/LICENSE（本地副本：`LICENSES/Liquid-Glass-UI-MIT.txt`）
+- 作者：Bilal Abdullah Gürşen
+- 收录：注册表 https://liquidglass.onemorethink.dev/r/registry.json 中的全部 22 个免费 MIT 液态玻璃组件（`button`、`action-button`、`tabs`、`tab-bar`、`badge`、`slide-to-confirm`、`card`、`button-group`、`slider`、`switch`、`checkbox`、`select`、`dropdown-menu`、`popover`、`menu`、`search`、`input`、`dialog`、`accordion`、`toast`、`date-reel`、`sweep`），含 WebGL2 折射引擎与上游演示文件。
+- 未收录：无 Pro 档。聚合包 `liquid-glass` 仅在安装说明中标注，不重复计数。
+- 依据：LICENSE 为 MIT，Copyright (c) 2026 Bilal Abdullah Gürşen。
+
+## SPIMI UI
+- 站点：https://ui.spimi.me/
+- 仓库：https://github.com/spimi1/spimi-ui
+- 许可：MIT
+- 许可原文：https://github.com/spimi1/spimi-ui/blob/main/LICENSE（本地副本：`LICENSES/SPIMI-UI-MIT.txt`）
+- 作者：Spimi
+- 收录：注册表 https://ui.spimi.me/r/registry.json 中的全部 52 个免费 MIT 交互、3D、文字、背景与加载组件（`agent-face` 至 `xray-lens`），每个条目附带上游 `demo.tsx`。
+- 未收录：无 Pro 档。站点外壳未收录。
+- 依据：LICENSE 为 MIT，Copyright (c) 2026 Spimi。
+
+## shadercn
+- 站点：https://www.shadercn.run/
+- 仓库：https://github.com/shadcn-labs/shadercn
+- 许可：MIT（仓库与 WebGPU 运行时）；各光球着色器源码基于 [@XorDev](https://x.com/XorDev) 原作并获作者授权移植
+- 许可原文：https://github.com/shadcn-labs/shadercn/blob/main/LICENSE（本地副本：`LICENSES/shadercn-MIT.txt`）
+- 作者：Shadcn Labs；着色器原作者 @XorDev（详见上游 `CREDITS.md`）
+- 收录：注册表 https://www.shadercn.run/r/registry.json 中的全部 33 个光球组件（`orb-01` Dispersion 至 `orb-33` Abyss），随条目附带 MIT 核心 WebGPU 运行时 `orb`（`renderer.ts`、`canvas.tsx`、`lib/shader.ts`）。每个复制的 `gpu.ts` 文件均原样保留 XorDev 署名与非商业使用声明头：
+  > `Shader by XorDev (https://x.com/XorDev), ported for Orbkit with the author's permission. Non-commercial use only, with attribution to XorDev; keep this notice with the file. shadercn's runtime (renderer.ts) is MIT-licensed.`
+- 未收录：无 Pro 档。文档站外壳未收录。
+- 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Shadcn Labs；并遵循 `CREDITS.md` 与各 `gpu.ts` 内的 XorDev 署名要求。

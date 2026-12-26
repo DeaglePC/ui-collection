@@ -334,5 +334,41 @@
     "included": "注册表 https://peel-ui.vercel.app/r/registry.json 里的全部 30 个免费组件，含 note-button 的完整文件集、组件用到的 lib/utils.ts，以及 slide-to-confirm 用到的 src/index.css（bevel-machined）。官方 demos 用来提供可运行的示例数据。",
     "excluded": "没有 Pro 档。文档站外壳、赞助页和法律页没有当组件收录。README 里的「22」已过时，以注册表的 30 项为准。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Sumit Singh (@killersumit)。组件从公开注册表 https://peel-ui.vercel.app/r/{name}.json 取得，源码目录是 src/registry/primitives/。"
+  },
+  {
+    "id": "liquidglass",
+    "name": "Liquid Glass UI",
+    "url": "https://liquidglass.onemorethink.dev/",
+    "repo": "https://github.com/bilalgursen/liquid-glass",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/bilalgursen/liquid-glass/blob/main/LICENSE",
+    "author": "Bilal Abdullah Gürşen",
+    "included": "全部 22 个免费 MIT 液态玻璃交互组件及其 WebGL2 折射引擎（engine.ts、dom-snapshot.ts、glass-adapt.ts 等）和上游演示文件。",
+    "excluded": "没有 Pro 档。聚合整包项 liquid-glass 仅在安装说明中标注，不作为重复的第 23 个组件。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Bilal Abdullah Gürşen。组件从公开注册表 https://liquidglass.onemorethink.dev/r/{name}.json 取得。"
+  },
+  {
+    "id": "spimi",
+    "name": "SPIMI UI",
+    "url": "https://ui.spimi.me/",
+    "repo": "https://github.com/spimi1/spimi-ui",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/spimi1/spimi-ui/blob/main/LICENSE",
+    "author": "Spimi",
+    "included": "注册表 https://ui.spimi.me/r/registry.json 中的全部 52 个免费 MIT 交互、3D、文字、背景与加载组件，均附带上游 demo.tsx。",
+    "excluded": "没有 Pro 档。文档站外壳和静态媒体未作为独立组件收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Spimi。组件从公开注册表 https://ui.spimi.me/r/{name}.json 与仓库 registry/ 目录取得。"
+  },
+  {
+    "id": "shadercn",
+    "name": "shadercn",
+    "url": "https://www.shadercn.run/",
+    "repo": "https://github.com/shadcn-labs/shadercn",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/shadcn-labs/shadercn/blob/main/LICENSE",
+    "author": "Shadcn Labs（33 个光球着色器基于 @XorDev 原作并获作者授权移植）",
+    "included": "全部 33 个 WebGPU 光球着色器组件（orb-01 至 orb-33），并随条目附带 MIT 核心 WebGPU 渲染器 orb（renderer.ts、canvas.tsx、lib/shader.ts）；保留每个 gpu.ts 文件头的 XorDev 署名与使用声明。",
+    "excluded": "没有 Pro 档。文档站与营销页外壳未作为组件收录；核心运行时 orb 合并为共享运行时随各光球提供，不单独占卡片。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Shadcn Labs。各 gpu.ts 着色器文件保留原作者 @XorDev 授权移植与非商业署名声明。"
   }
 ]

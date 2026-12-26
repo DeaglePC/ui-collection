@@ -2,7 +2,7 @@
 
 # Yuanji (源集) · Open-Source UI Archive
 
-A curated archive of **2,196** license-verified, redistributable open-source UI components, motion primitives, and GPU shaders from **28** independent libraries — categorized, searchable in milliseconds, live-previewable, and fully attributed to their original creators.
+A curated archive of **2,303** license-verified, redistributable open-source UI components, motion primitives, and GPU shaders from **31** independent libraries — categorized, searchable in milliseconds, live-previewable, and fully attributed to their original creators.
 
 **Live Demo:** <https://deaglepc.github.io/ui-collection/>
 
@@ -10,8 +10,8 @@ Third-party code copyright belongs to the respective authors. See [THIRD_PARTY_N
 
 ## Highlights
 
-- **2,066 Live Previews (94.1% coverage)** — Standalone HTML previews, React previews, 14 isolated interactive component stages (Peel UI, Arc UI, ns-ui, CYBR//UI, Furin, affectUI, Eased UI, Keyframery, asciicn, Republic UI, Mekai UI, Crucible, Cue Kit, VoiceOrbs), and 200 Shaders with WebGPU + instant WebGL fallback.
-- **Ultra-Fast Performance** — Compact deduplicated catalog with async hydration (`~126 KiB` initial entry / `~40 KiB` gzip, `~70 KiB` CSS), pre-indexed `< 1 ms` instant fuzzy search across 2,196 exhibits, and a scroll-idle staggered preview scheduler that keeps rapid scrolling locked at 60 FPS.
+- **2,173 Live Previews (94.4% coverage)** — Standalone HTML previews, React previews, 17 isolated interactive component stages (Peel UI, Liquid Glass UI, SPIMI UI, shadercn, Arc UI, ns-ui, CYBR//UI, Furin, affectUI, Eased UI, Keyframery, asciicn, Republic UI, Mekai UI, Crucible, Cue Kit, VoiceOrbs), and 200 Shaders with WebGPU + instant WebGL fallback.
+- **Ultra-Fast Performance** — Compact deduplicated catalog with async hydration (`~132 KiB` initial entry / `~41 KiB` gzip, `~70 KiB` CSS), pre-indexed `< 1 ms` instant fuzzy search across 2,303 exhibits, and a scroll-idle staggered preview scheduler that keeps rapid scrolling locked at 60 FPS.
 - **Dual Theme & Tactile Switch** — Features Peel UI's hardware rocker switch (`TactileThemeSwitch`) toggling between **Anodized Carbon + Lunar Indigo** (Dark) and **Editorial Alabaster + Solar Amber** (Light) with zero-flash persistence.
 - **Bilingual (Auto-Follows System Language)** — Automatically matches `navigator.languages` (English / Simplified Chinese) with an instant `中 / EN` toggle in the header.
 - **Studio Inspector & Quick Peek** — Global `⌘K` / `Ctrl K` Command Palette, hover Quick Peek modal, and an interactive Studio detail page with Desktop / Tablet / Mobile viewport switching, backdrop switching, replay controls, and one-click code & prompt copying.

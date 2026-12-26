@@ -39,6 +39,9 @@ mekai-src
 crucible-src
 cuekit-src
 voiceorbs-src
+liquidglass-src
+spimi-src
+shadercn-src
 
 .DS_Store
 *.local
