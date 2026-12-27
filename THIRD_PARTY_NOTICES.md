@@ -313,3 +313,33 @@
   > `Shader by XorDev (https://x.com/XorDev), ported for Orbkit with the author's permission. Non-commercial use only, with attribution to XorDev; keep this notice with the file. shadercn's runtime (renderer.ts) is MIT-licensed.`
 - 未收录：无 Pro 档。文档站外壳未收录。
 - 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Shadcn Labs；并遵循 `CREDITS.md` 与各 `gpu.ts` 内的 XorDev 署名要求。
+
+## islandcn
+- 站点：https://islandcn.dev/
+- 仓库：https://github.com/opencoredev/islandcn
+- 许可：MIT
+- 许可原文：https://github.com/opencoredev/islandcn/blob/main/LICENSE（本地副本：`LICENSES/islandcn-MIT.txt`）
+- 作者：Leo
+- 收录：注册表 https://islandcn.dev/r/registry.json 中的全部 25 个免费 MIT 灵动岛内容原语、实时活动组件与分屏演示模块（`island-content` 至 `split-demo`），并随条目提供零动效库依赖的弹簧物理引擎 `island-core` 与上游活动演示。Agent 技能项 `islandcn-skill` 已在来源说明中注明，不单独占用组件卡片。
+- 未收录：无 Pro 档。文档站与营销页外壳未收录。
+- 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Leo。
+
+## Fabric Kit
+- 站点：https://fabrickit.org/
+- 仓库：https://github.com/inkspireadi/fabric-kit
+- 许可：MIT
+- 许可原文：https://github.com/inkspireadi/fabric-kit/blob/main/LICENSE（本地副本：`LICENSES/Fabric-Kit-MIT.txt`）
+- 作者：Aditya Sur
+- 收录：注册表 https://fabrickit.org/r/registry.json 中的全部 49 个免费 MIT 织物与触感材质界面组件（`accordion` 至 `zipper`），随条目附带所需共享材质引擎与主题样式（`theme`、`mount`、`cloth-drop`、`dither`、`goo-slide`、`skeleton-engine`、`avatar-engine`、`snapshot`、`goo`、`cloth-sheet`）及上游演示。
+- 未收录：无 Pro 档。文档站外壳未收录；10 个共享引擎与主题随依赖组件一并附上，不重复计为独立卡片。
+- 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Aditya Sur。
+
+## SynthKit
+- 站点：https://synthkit.dev/
+- 仓库：https://github.com/synthkit/synthkit
+- 许可：MIT（代码与样式；README 注明 SynthKit 名称与标志商标不在 MIT 许可范围内）
+- 许可原文：https://github.com/synthkit/synthkit/blob/main/LICENSE（本地副本：`LICENSES/SynthKit-MIT.txt`）
+- 作者：Cory Williams
+- 收录：注册表 https://synthkit.dev/r/registry.json 中的全部 30 个免费 MIT 硬件合成器交互控件与口袋合成器区块（`button` 至 `disc-player` 及 `in-5`），随条目附带共享核心模块 `synthkit`、零依赖 Web Audio 合成引擎 `sounds`、`shadcn-theme` 令牌与组件样式表。
+- 未收录：无 Pro 档。文档站外壳与 SynthKit 品牌标志未收录。
+- 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Cory Williams；遵循上游 README 对 SynthKit 名称与商标的保留说明。

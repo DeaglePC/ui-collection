@@ -2,7 +2,7 @@
 
 # 源集 · 开源 UI 美学档案馆
 
-把许可明确、可以再分发的 **2,303** 个开源 UI 组件、动效引擎与 GPU 着色器（来自 **31** 个独立开源设计源）收在一起：分好类、毫秒级检索、支持实时交互预览，并在每条下完整注明来源与协议。
+把许可明确、可以再分发的 **2,407** 个开源 UI 组件、动效引擎与 GPU 着色器（来自 **34** 个独立开源设计源）收在一起：分好类、毫秒级检索、支持实时交互预览，并在每条下完整注明来源与协议。
 
 **线上地址：** <https://deaglepc.github.io/ui-collection/>
 
@@ -10,7 +10,7 @@
 
 ## 核心特性
 
-- **2,173 个实时交互预览（94.4% 覆盖率）** — 涵盖独立 HTML 预览、React 预览、17 套隔离交互舞台（Peel UI、Liquid Glass UI、SPIMI UI、shadercn、Arc UI、ns-ui、CYBR//UI、Furin、affectUI、Eased UI、Keyframery、asciicn、Republic UI、Mekai UI、Crucible、Cue Kit、VoiceOrbs）以及 200 个 Shaders（WebGPU 原生渲染 + 实时 WebGL 回退）。
+- **2,277 个实时交互预览（94.6% 覆盖率）** — 涵盖独立 HTML 预览、React 预览、20 套隔离交互舞台（islandcn、Fabric Kit、SynthKit、Peel UI、Liquid Glass UI、SPIMI UI、shadercn、Arc UI、ns-ui、CYBR//UI、Furin、affectUI、Eased UI、Keyframery、asciicn、Republic UI、Mekai UI、Crucible、Cue Kit、VoiceOrbs）以及 200 个 Shaders（WebGPU 原生渲染 + 实时 WebGL 回退）。
 - **长列表浏览** — 首屏内置前 24 个条目，滚动时只渲染视口附近的卡片，按可见范围分批启动预览。中英文搜索共用索引。
 - **深浅主题** — 拨动开关可切换并记住主题。布局适配手机到宽屏桌面，并响应系统的减少动态效果设置。
 - **中英双语** — 首次访问按浏览器首选语言显示，中文环境使用简体中文，其他环境默认英文。手动切换后会记住偏好，组件演示、提示词和示例文件随之切换。详情页可查看和复制原始源码。
@@ -35,7 +35,7 @@ npm run preview  # 预览生产构建，http://127.0.0.1:4173
 - **HTTP / GitHub Pages（`dist/assets/app.js`）**：按需拆包，首屏仅内联首批目录，完整目录后台水合，源码按条目从 `dist/payloads/*.json` 惰性加载。
 - **离线 `file://`（`dist/assets/app.file.js`）**：单文件经典脚本 + 经典脚本载荷（`dist/assets/payloads/*.js`），无需本地服务器，也不在 `file://` 下发起 `fetch`。
 
-离线版包含完整目录和源码，可运行独立 HTML 演示及内置 React 预览。17 套基于 ES 模块的组件演示需要 HTTP 环境，可用 `npm run preview` 在本地查看。
+离线版包含完整目录和源码，可运行独立 HTML 演示及内置 React 预览。20 套基于 ES 模块的组件演示需要 HTTP 环境，可用 `npm run preview` 在本地查看。
 
 [验证与性能测试说明](./docs/verification.md)列出了浏览器检查范围和可复现的测试步骤。
 
@@ -58,7 +58,7 @@ Pages 需要在仓库设置里打开：**Settings → Pages → Build and deploy
 - `src/data/sources.json` — 每个来源站的许可、收录与排除说明
 - `src/vendor/` — 用于站内预览的第三方源码副本（带许可证头）
 - `public/previews/` — 可独立运行的 HTML 预览（Lucian、Radiant、Foundry44、Cue Kit）及双引擎 `shader-stage.html`
-- `scripts/` — 目录拆包脚本（`split-catalog.mjs`）与 17 套独立舞台生成脚本
+- `scripts/` — 目录拆包脚本（`split-catalog.mjs`）与 20 套独立舞台生成脚本
 - `LICENSES/` — 各来源的许可全文
 - `screenshots/` — 首页、搜索结果、条目详情的截图
 

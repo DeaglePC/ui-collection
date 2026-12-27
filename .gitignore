@@ -42,6 +42,9 @@ voiceorbs-src
 liquidglass-src
 spimi-src
 shadercn-src
+islandcn-src
+fabrickit-src
+synthkit-src
 
 .DS_Store
 *.local

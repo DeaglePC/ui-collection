@@ -71,6 +71,18 @@ export function noticeInEnglish(item) {
       `Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. ` +
       "The /r/orb.json runtime is included. Requires vgpu, typegpu and unplugin-typegpu to compile 'use gpu' shaders.";
   }
+  if (sourceId === "islandcn") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT, Copyright (c) 2026 Leo. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes the zero-dependency spring physics core island-core. The registry also ships islandcn-skill.`;
+  }
+  if (sourceId === "fabrickit") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT, Copyright (c) 2026 Aditya Sur. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes the required shared Fabric Kit material engines, styles and upstream demo.`;
+  }
+  if (sourceId === "synthkit") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT (code and stylesheets; SynthKit name and logo excluded per README), Copyright (c) 2026 Cory Williams. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes the shared synthkit core, sounds Web Audio engine and part CSS.`;
+  }
   if (notes[sourceId]) return notes[sourceId];
   // The other notices share a provenance template. Keep per-item URLs and dependencies.
   return notice

@@ -141,5 +141,13 @@
   "免费": "free",
   "着色器": "shader",
   "免费核心": "free core",
-  "仅源码": "source only"
+  "仅源码": "source only",
+  "实时活动": "live activity",
+  "硬件": "hardware",
+  "合成器": "synthesizer",
+  "音频": "audio",
+  "材质": "material",
+  "抖动": "dither",
+  "织物": "cloth",
+  "旋钮": "knob"
 }

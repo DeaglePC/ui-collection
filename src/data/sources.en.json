@@ -153,5 +153,20 @@
     "All 30 free entries, including the full note-button files, lib/utils.ts and the bevel-machined styles for slide-to-confirm. Example data comes from the public demos.",
     "The documentation shell, sponsorship and legal pages. The public registry lists 30 components, superseding the older README count of 22.",
     "Files come from peel-ui.vercel.app/r/{name}.json and src/registry/primitives/. Repository LICENSE, MIT. Copyright © 2026 Sumit Singh (@killersumit)."
+  ],
+  "islandcn": [
+    "All 25 free MIT Dynamic Island primitives, live activity components and split-pill block (island-content through split-demo), bundled with the zero-dependency spring engine island-core and upstream activity demos. The registry also ships islandcn-skill.",
+    "No paid tier. The documentation site shell, shared island-core engine and islandcn-skill metadata are not listed as separate cards.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Leo. Source files come from https://islandcn.dev/r/{name}.json."
+  ],
+  "fabrickit": [
+    "All 49 free MIT cloth, dither and goo UI components (accordion through zipper), bundled with the shared material engines and theme (theme, mount, cloth-drop, dither, goo-slide, skeleton-engine, avatar-engine, snapshot, goo, cloth-sheet) and upstream demos.",
+    "No paid tier. The documentation shell is excluded, and the 10 shared engines and theme ship alongside dependent components.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Aditya Sur. Source files come from https://fabrickit.org/r/{name}.json and demos/."
+  ],
+  "synthkit": [
+    "All 30 free MIT hardware synthesizer controls and the IN-5 Rubber Synth pocket block (button through disc-player and in-5), bundled with the shared synthkit runtime, zero-dependency Web Audio sounds engine, shadcn-theme tokens and part stylesheets.",
+    "No paid tier. The documentation site shell and SynthKit name/logo trademark (excluded from MIT per README) are omitted.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Cory Williams (trademarks excluded per README). Source files come from https://synthkit.dev/r/{name}.json."
   ]
 }

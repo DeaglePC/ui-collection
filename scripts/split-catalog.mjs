@@ -35,6 +35,9 @@ const STAGE_SOURCES = [
   "liquidglass",
   "spimi",
   "shadercn",
+  "islandcn",
+  "fabrickit",
+  "synthkit",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -70,6 +73,9 @@ const SOURCE_ORDER = [
   "liquidglass",
   "spimi",
   "shadercn",
+  "islandcn",
+  "fabrickit",
+  "synthkit",
   "republic",
   "arc",
   "cybr",

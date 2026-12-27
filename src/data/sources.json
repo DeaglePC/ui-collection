@@ -370,5 +370,41 @@
     "included": "全部 33 个 WebGPU 光球着色器组件（orb-01 至 orb-33），并随条目附带 MIT 核心 WebGPU 渲染器 orb（renderer.ts、canvas.tsx、lib/shader.ts）；保留每个 gpu.ts 文件头的 XorDev 署名与使用声明。",
     "excluded": "没有 Pro 档。文档站与营销页外壳未作为组件收录；核心运行时 orb 合并为共享运行时随各光球提供，不单独占卡片。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Shadcn Labs。各 gpu.ts 着色器文件保留原作者 @XorDev 授权移植与非商业署名声明。"
+  },
+  {
+    "id": "islandcn",
+    "name": "islandcn",
+    "url": "https://islandcn.dev/",
+    "repo": "https://github.com/opencoredev/islandcn",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/opencoredev/islandcn/blob/main/LICENSE",
+    "author": "Leo",
+    "included": "注册表 https://islandcn.dev/r/registry.json 中的全部 25 个免费 MIT 灵动岛原语、实时活动组件与分屏演示（island-content 至 split-demo），随条目附带零动效库依赖的弹簧物理引擎 island-core 与上游活动演示。注册表另提供 Agent 技能 islandcn-skill。",
+    "excluded": "没有 Pro 档。文档站外壳与营销页未作为组件收录；island-core 共享引擎与 islandcn-skill 技能说明不单独占用组件卡片。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Leo。组件从公开注册表 https://islandcn.dev/r/{name}.json 取得。"
+  },
+  {
+    "id": "fabrickit",
+    "name": "Fabric Kit",
+    "url": "https://fabrickit.org/",
+    "repo": "https://github.com/inkspireadi/fabric-kit",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/inkspireadi/fabric-kit/blob/main/LICENSE",
+    "author": "Aditya Sur",
+    "included": "注册表 https://fabrickit.org/r/registry.json 中的全部 49 个免费 MIT 织物与触感材质界面组件（accordion 至 zipper），随条目附带共享材质引擎与主题样式（theme、mount、cloth-drop、dither、goo-slide、skeleton-engine、avatar-engine、snapshot、goo、cloth-sheet）及上游演示。",
+    "excluded": "没有 Pro 档。文档站外壳未收录；10 个共享材质引擎与主题随依赖组件提供，不单独重复计数。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Aditya Sur。组件从公开注册表 https://fabrickit.org/r/{name}.json 与仓库 demos/ 取得。"
+  },
+  {
+    "id": "synthkit",
+    "name": "SynthKit",
+    "url": "https://synthkit.dev/",
+    "repo": "https://github.com/synthkit/synthkit",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/synthkit/synthkit/blob/main/LICENSE",
+    "author": "Cory Williams",
+    "included": "注册表 https://synthkit.dev/r/registry.json 中的全部 30 个免费 MIT 硬件合成器控件与口袋合成器区块（button 至 disc-player 及 in-5），随条目附带共享基础模块 synthkit、零依赖 Web Audio 合成引擎 sounds、shadcn-theme 令牌与官方样式表。",
+    "excluded": "没有 Pro 档。文档站外壳与 SynthKit 名称及标志商标不在 MIT 许可范围内，未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Cory Williams（README 注明 SynthKit 名称与标志除外）。组件从公开注册表 https://synthkit.dev/r/{name}.json 取得。"
   }
 ]
