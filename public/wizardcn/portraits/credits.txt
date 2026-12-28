@@ -1,0 +1,10 @@
+Demo portraits
+
+The names in the demos are fictional and the people are models in stock photos,
+cropped for the avatar slot.
+
+Forest portrait: Marina Nazina, https://unsplash.com/photos/jl9ZXrQFrUw
+Hooded forest portrait: Dhruv vishwakarma, https://unsplash.com/photos/uKP2TW9hJn0
+Costume portrait: Niccolo' Candelise, https://unsplash.com/photos/P5pgO3C7yns
+
+License: https://unsplash.com/license

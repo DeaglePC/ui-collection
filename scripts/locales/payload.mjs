@@ -83,6 +83,17 @@ export function noticeInEnglish(item) {
     const registry = item.install.split(" ").at(-1);
     return `MIT (code and stylesheets; SynthKit name and logo excluded per README), Copyright (c) 2026 Cory Williams. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes the shared synthkit core, sounds Web Audio engine and part CSS.`;
   }
+  if (sourceId === "gallium") {
+    return `MIT, Copyright (c) 2026 The Gallium authors. Original: ${item.originalUrl}. Repository: ${item.repo}. Includes the shared single-context WebGL2 liquid-metal renderer, GalliumProvider and prefixed CSS tokens.`;
+  }
+  if (sourceId === "clackables") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT (143 free components only; paid items excluded), Copyright (c) 2026 Clackables. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes the shared 8-module Three.js and Web Audio engine.`;
+  }
+  if (sourceId === "wizardcn") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT, Copyright (c) 2026 Eduardo Calvo. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes the shared Wizardcn tokens, spellwork cores and foundations (embedded Cinzel and Italianno fonts retain their OFL notices).`;
+  }
   if (notes[sourceId]) return notes[sourceId];
   // The other notices share a provenance template. Keep per-item URLs and dependencies.
   return notice

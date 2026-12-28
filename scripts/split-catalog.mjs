@@ -38,6 +38,9 @@ const STAGE_SOURCES = [
   "islandcn",
   "fabrickit",
   "synthkit",
+  "gallium",
+  "clackables",
+  "wizardcn",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -76,6 +79,9 @@ const SOURCE_ORDER = [
   "islandcn",
   "fabrickit",
   "synthkit",
+  "gallium",
+  "clackables",
+  "wizardcn",
   "republic",
   "arc",
   "cybr",

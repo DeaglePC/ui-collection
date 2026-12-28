@@ -168,5 +168,20 @@
     "All 30 free MIT hardware synthesizer controls and the IN-5 Rubber Synth pocket block (button through disc-player and in-5), bundled with the shared synthkit runtime, zero-dependency Web Audio sounds engine, shadcn-theme tokens and part stylesheets.",
     "No paid tier. The documentation site shell and SynthKit name/logo trademark (excluded from MIT per README) are omitted.",
     "Repository LICENSE, MIT. Copyright (c) 2026 Cory Williams (trademarks excluded per README). Source files come from https://synthkit.dev/r/{name}.json."
+  ],
+  "gallium": [
+    "All 42 exported free MIT liquid-metal React components from src/index.ts (Button through EmptyState), bundled with the shared single-context WebGL2 renderer (src/renderer/), GalliumProvider, types and prefixed CSS tokens.",
+    "No paid tier. The documentation and marketing site shell are excluded.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 The Gallium authors."
+  ],
+  "clackables": [
+    "All 143 free MIT 3D interactive toy components from components/clackables/ and https://clackables.com/r/registry.json (laptop through clock-tower), bundled with the shared 8-module Three.js and Web Audio engine (components/clackables/engine/).",
+    "Any paid or Pro items on clackables.com are strictly excluded; only the 143 free MIT items from the public repository are included.",
+    "Public repository LICENSE, MIT. Copyright (c) 2026 Clackables."
+  ],
+  "wizardcn": [
+    "All 82 free MIT components, blocks and visual UI pieces from https://wizardcn.educalvolopez.com/r/registry.json and registry/default/ (owl-post, sealed-letter, ink-map, potion-meter, 68 spellwork-* controls, 5 blocks and 5 UI/FX pieces), bundled with the 7 shared tokens, cores and foundations.",
+    "No paid tier. The documentation site shell is excluded, and the 7 shared core/token/style registry items ship alongside dependent components.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Eduardo Calvo (embedded Cinzel and Italianno fonts retain their OFL notices)."
   ]
 }

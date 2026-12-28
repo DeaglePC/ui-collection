@@ -343,3 +343,33 @@
 - 收录：注册表 https://synthkit.dev/r/registry.json 中的全部 30 个免费 MIT 硬件合成器交互控件与口袋合成器区块（`button` 至 `disc-player` 及 `in-5`），随条目附带共享核心模块 `synthkit`、零依赖 Web Audio 合成引擎 `sounds`、`shadcn-theme` 令牌与组件样式表。
 - 未收录：无 Pro 档。文档站外壳与 SynthKit 品牌标志未收录。
 - 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Cory Williams；遵循上游 README 对 SynthKit 名称与商标的保留说明。
+
+## Gallium
+- 站点：https://galliumui.dev/
+- 仓库：https://github.com/Sheikh566/gallium
+- 许可：MIT
+- 许可原文：https://github.com/Sheikh566/gallium/blob/main/LICENSE（本地副本：`LICENSES/Gallium-MIT.txt`）
+- 作者：The Gallium authors
+- 收录：仓库 `src/index.ts` 导出的全部 42 个免费 MIT React 液态金属 UI 组件（`Button` 至 `EmptyState`），随条目附带共享单上下文 WebGL2 渲染引擎（`src/renderer/`）、`GalliumProvider`、类型定义与前缀化令牌样式表（`tokens.prefixed.css`、`gallium.css`、`looks.prefixed.css`）。
+- 未收录：无 Pro 档。文档站与营销页外壳未收录。
+- 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 The Gallium authors。
+
+## Clackables
+- 站点：https://clackables.com/
+- 仓库：https://github.com/snplmntn/clackables
+- 许可：MIT（仅公开仓库与公开注册表的 143 个免费 MIT 组件）
+- 许可原文：https://github.com/snplmntn/clackables/blob/main/LICENSE（本地副本：`LICENSES/Clackables-MIT.txt`）
+- 作者：Clackables
+- 收录：公开仓库 `components/clackables/` 与注册表 https://clackables.com/r/registry.json 中的全部 143 个免费 MIT 3D 交互玩具组件（`laptop` 至 `clock-tower`），随条目附带共享 8 模块 Three.js / Web Audio 物理引擎 `components/clackables/engine/`（`clips.ts`、`geo.ts`、`ink.ts`、`motion.ts`、`particles.ts`、`print.ts`、`sfx.ts`、`toy.tsx`）。
+- 未收录：clackables.com 的任何付费 / Pro 组件均未收录。
+- 依据：公开仓库 LICENSE 为 MIT，Copyright (c) 2026 Clackables。
+
+## Wizardcn
+- 站点：https://wizardcn.educalvolopez.com/
+- 仓库：https://github.com/educlopez/wizardcn
+- 许可：MIT（代码与样式；内嵌字体 Cinzel 与 Italianno 保留各自 OFL 许可文本，演示头像保留 Unsplash 署名 `public/wizardcn/portraits/credits.txt`）
+- 许可原文：https://github.com/educlopez/wizardcn/blob/main/LICENSE（本地副本：`LICENSES/Wizardcn-MIT.txt`）
+- 作者：Eduardo Calvo
+- 收录：注册表 https://wizardcn.educalvolopez.com/r/registry.json 与仓库 `registry/default/` 中的全部 82 个免费 MIT 组件、区块与视觉特效控件（含招牌组件 `owl-post`、`sealed-letter`、`ink-map`、`potion-meter`，68 个 `spellwork-*` 控件，5 个页面区块与 5 个扩展 UI/特效组件 `spellwork-chart-suite`、`spellwork-beam`、`spellwork-voice`、`spellwork-veil`、`spellwork-familiar`），并随依赖条目一并收录 7 个共享核心与设计令牌模块（`tokens`、`spellwork-core`、`spellwork-field-core`、`spellwork-panel-core`、`spellwork-picker-core`、`spellwork-foundations`、`spellwork-fx-core`）。
+- 未收录：无 Pro 档。文档站外壳未收录；7 个共享令牌/核心模块随依赖组件提供，不重复计为独立卡片。
+- 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Eduardo Calvo。

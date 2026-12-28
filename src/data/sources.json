@@ -406,5 +406,41 @@
     "included": "注册表 https://synthkit.dev/r/registry.json 中的全部 30 个免费 MIT 硬件合成器控件与口袋合成器区块（button 至 disc-player 及 in-5），随条目附带共享基础模块 synthkit、零依赖 Web Audio 合成引擎 sounds、shadcn-theme 令牌与官方样式表。",
     "excluded": "没有 Pro 档。文档站外壳与 SynthKit 名称及标志商标不在 MIT 许可范围内，未收录。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Cory Williams（README 注明 SynthKit 名称与标志除外）。组件从公开注册表 https://synthkit.dev/r/{name}.json 取得。"
+  },
+  {
+    "id": "gallium",
+    "name": "Gallium",
+    "url": "https://galliumui.dev/",
+    "repo": "https://github.com/Sheikh566/gallium",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Sheikh566/gallium/blob/main/LICENSE",
+    "author": "The Gallium authors",
+    "included": "仓库 src/index.ts 导出的全部 42 个免费 MIT 液态金属 React 组件（Button 至 EmptyState），随条目附带共享单上下文 WebGL2 渲染器（src/renderer/）、GalliumProvider 与前缀化令牌样式表。",
+    "excluded": "没有 Pro 档。文档站与营销页外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 The Gallium authors。所有组件源码与样式均取自公开 MIT 仓库。"
+  },
+  {
+    "id": "clackables",
+    "name": "Clackables",
+    "url": "https://clackables.com/",
+    "repo": "https://github.com/snplmntn/clackables",
+    "license": "MIT（143 个免费组件）",
+    "licenseUrl": "https://github.com/snplmntn/clackables/blob/main/LICENSE",
+    "author": "Clackables",
+    "included": "公开仓库 components/clackables/ 与注册表 https://clackables.com/r/registry.json 中的全部 143 个免费 MIT 3D 交互玩具组件（laptop 至 clock-tower），随条目附带共享 8 模块 Three.js / Web Audio 引擎 components/clackables/engine/。",
+    "excluded": "付费 / Pro 组件均未收录，仅收录公开 MIT 仓库中的 143 个免费组件。",
+    "why": "公开仓库 LICENSE 为 MIT，Copyright (c) 2026 Clackables。"
+  },
+  {
+    "id": "wizardcn",
+    "name": "Wizardcn",
+    "url": "https://wizardcn.educalvolopez.com/",
+    "repo": "https://github.com/educlopez/wizardcn",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/educlopez/wizardcn/blob/main/LICENSE",
+    "author": "Eduardo Calvo",
+    "included": "注册表 https://wizardcn.educalvolopez.com/r/registry.json 与仓库 registry/default/ 中的全部 82 个免费 MIT 组件、区块与特效控件（含 owl-post、sealed-letter、ink-map、potion-meter、68 个 spellwork-* 控件、5 个区块与 5 个扩展 UI/特效组件），随条目附带 7 个共享核心与设计令牌模块。",
+    "excluded": "没有 Pro 档。文档站外壳未收录；7 个共享核心/令牌模块随依赖组件提供，不单独重复计数。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Eduardo Calvo（内嵌 Cinzel/Italianno 字体保留 OFL 许可）。"
   }
 ]

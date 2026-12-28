@@ -45,6 +45,9 @@ shadercn-src
 islandcn-src
 fabrickit-src
 synthkit-src
+gallium-src
+clackables-src
+wizardcn-src
 
 .DS_Store
 *.local

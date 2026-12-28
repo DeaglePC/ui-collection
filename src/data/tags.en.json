@@ -149,5 +149,11 @@
   "材质": "material",
   "抖动": "dither",
   "织物": "cloth",
-  "旋钮": "knob"
+  "旋钮": "knob",
+  "液态金属": "liquid metal",
+  "触感": "tactile",
+  "玩具": "toy",
+  "手绘纸感": "parchment",
+  "法术交互": "spellwork",
+  "区块": "block"
 }
