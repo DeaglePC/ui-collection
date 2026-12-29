@@ -442,5 +442,41 @@
     "included": "注册表 https://wizardcn.educalvolopez.com/r/registry.json 与仓库 registry/default/ 中的全部 82 个免费 MIT 组件、区块与特效控件（含 owl-post、sealed-letter、ink-map、potion-meter、68 个 spellwork-* 控件、5 个区块与 5 个扩展 UI/特效组件），随条目附带 7 个共享核心与设计令牌模块。",
     "excluded": "没有 Pro 档。文档站外壳未收录；7 个共享核心/令牌模块随依赖组件提供，不单独重复计数。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Eduardo Calvo（内嵌 Cinzel/Italianno 字体保留 OFL 许可）。"
+  },
+  {
+    "id": "threeui",
+    "name": "ThreeUI Community",
+    "url": "https://threeui.com/",
+    "repo": "https://github.com/MengTo/threeui",
+    "license": "MIT（43 个免费社区组件）",
+    "licenseUrl": "https://github.com/MengTo/threeui/blob/main/LICENSE",
+    "author": "Meng To",
+    "included": "公开仓库 MengTo/threeui（@designcodeio/threeui）中全部 43 个免费 MIT Community 父组件及其社区变体源码与配套轻量纹理/场景资产（含 Three.js 着色器背景、按钮、文字动效、3D 场景与着陆页）。",
+    "excluded": "threeui.com/pricing 的全部 108 个 Pro 父组件与 23 个 Beta 父组件均严禁且未收录；超大内嵌音视频媒体已做轻量化裁剪以保障列表流畅加载。",
+    "why": "公开仓库 LICENSE 为 MIT，Copyright (c) 2026 Meng To；ASSET-LICENSES.md 明确 Community 配套原创纹理、图片、场景与内置 Three.js 运行时均为 MIT，附带字体为 SIL OFL 1.1。"
+  },
+  {
+    "id": "interior",
+    "name": "interior.dev",
+    "url": "https://www.interior.dev/",
+    "repo": "https://github.com/ddoemonn/interior",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/ddoemonn/interior/blob/main/LICENSE",
+    "author": "ozzy",
+    "included": "公开仓库 components/interior/ 下的全部 63 个单文件 MIT React 微交互组件（每个文件导出零 className 的无样式行为 Hook useX 与样式组件 X）及官方交互演示与设计令牌；支持官方 AI MCP（https://www.interior.dev/api/mcp）。",
+    "excluded": "独立商业子域 pro.interior.dev 的任何付费块与商业内容均未收录。",
+    "why": "公开仓库 LICENSE 为 MIT，Copyright (c) 2026 ozzy。"
+  },
+  {
+    "id": "fluidui",
+    "name": "Fluid",
+    "url": "https://fluidui.willradoux.com/",
+    "repo": "https://github.com/useFluid/fluidui",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/useFluid/fluidui/blob/main/LICENSE",
+    "author": "Willian Figueiredo",
+    "included": "registry/ 中的全部 32 个 100% 免费开源组件（Metamorph 7 项、Characters 3 项、Controls 5 项、Data 10 项、Text/Transitions/Splash 7 项），随条目附带零依赖引擎 @usefluid/motion（packages/motion/src/ 闭式弹簧与 Metamorph SVG 轮廓形变引擎）、默认品牌路径与 --fluid-* 主题变量；仓库另含 7 个官方 Agent Skills。",
+    "excluded": "无 Pro 档。文档站外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Willian Figueiredo。"
   }
 ]

@@ -183,5 +183,20 @@
     "All 82 free MIT components, blocks and visual UI pieces from https://wizardcn.educalvolopez.com/r/registry.json and registry/default/ (owl-post, sealed-letter, ink-map, potion-meter, 68 spellwork-* controls, 5 blocks and 5 UI/FX pieces), bundled with the 7 shared tokens, cores and foundations.",
     "No paid tier. The documentation site shell is excluded, and the 7 shared core/token/style registry items ship alongside dependent components.",
     "Repository LICENSE, MIT. Copyright (c) 2026 Eduardo Calvo (embedded Cinzel and Italianno fonts retain their OFL notices)."
+  ],
+  "threeui": [
+    "All 43 free MIT Community parent components from MengTo/threeui (@designcodeio/threeui), spanning WebGL/Three.js shader backgrounds, buttons, kinetic typography, 3D scenes and landing pages, with their community variants and lightweight MIT textures.",
+    "All 108 Pro parents and 23 Beta parents on threeui.com/pricing are strictly excluded. Oversized inline audio/video media in full-page scenes are trimmed for fast gallery playback.",
+    "Public repository LICENSE, MIT. Copyright (c) 2026 Meng To. Per ASSET-LICENSES.md, ThreeUI-authored scene assets and bundled Three.js runtime are MIT, and bundled fonts use SIL OFL 1.1."
+  ],
+  "interior": [
+    "All 63 single-file MIT React micro-interaction components under components/interior/ (each exporting both a headless useX behavior hook and styled X component) plus upstream demos and theme tokens. Official AI MCP at https://www.interior.dev/api/mcp.",
+    "All commercial blocks and content from pro.interior.dev are strictly excluded.",
+    "Public repository LICENSE, MIT. Copyright (c) 2026 ozzy."
+  ],
+  "fluidui": [
+    "All 32 free open-source components in registry/ (7 Metamorph, 3 Characters, 5 Controls, 10 Data, and 7 Text/Transitions/Splash), bundled with the zero-dependency @usefluid/motion closed-form spring and Metamorph SVG contour engine, brand paths, and --fluid-* theme variables. Repository also ships 7 official Agent Skills.",
+    "No paid tier. The documentation site shell is excluded.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Willian Figueiredo."
   ]
 }

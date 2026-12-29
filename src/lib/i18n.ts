@@ -124,6 +124,7 @@ const licenseDetails: Record<string, string> = {
   "MIT（库代码）": "MIT (library code)",
   "MIT（114 个免费组件）": "MIT (114 free components)",
   "MIT（143 个免费组件）": "MIT (143 free components)",
+  "MIT（43 个免费社区组件）": "MIT (43 free community components)",
   "MIT（免费核心 dots-swarm）": "MIT (free dots-swarm core)",
   "MIT（仅免费项）": "MIT (free items only)",
   "专有条款（免费可用，非标准开源许可）": "Proprietary terms (free use, nonstandard license)",

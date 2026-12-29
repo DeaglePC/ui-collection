@@ -41,6 +41,9 @@ const STAGE_SOURCES = [
   "gallium",
   "clackables",
   "wizardcn",
+  "threeui",
+  "interior",
+  "fluidui",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -82,6 +85,9 @@ const SOURCE_ORDER = [
   "gallium",
   "clackables",
   "wizardcn",
+  "threeui",
+  "interior",
+  "fluidui",
   "republic",
   "arc",
   "cybr",

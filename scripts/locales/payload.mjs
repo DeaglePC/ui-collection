@@ -94,6 +94,15 @@ export function noticeInEnglish(item) {
     const registry = item.install.split(" ").at(-1);
     return `MIT, Copyright (c) 2026 Eduardo Calvo. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes the shared Wizardcn tokens, spellwork cores and foundations (embedded Cinzel and Italianno fonts retain their OFL notices).`;
   }
+  if (sourceId === "threeui") {
+    return `MIT (43 free Community components only; all Pro and Beta items excluded), Copyright (c) 2026 Meng To. Original: ${item.originalUrl}. Repository: ${item.repo}. Per ASSET-LICENSES.md, ThreeUI-authored scene assets and bundled Three.js runtime are MIT and bundled fonts use SIL OFL 1.1.`;
+  }
+  if (sourceId === "interior") {
+    return `MIT (all 63 open-source components; pro.interior.dev excluded), Copyright (c) 2026 ozzy. Original: ${item.originalUrl}. Repository: ${item.repo}. AI MCP: https://www.interior.dev/api/mcp. Dependency: motion.`;
+  }
+  if (sourceId === "fluidui") {
+    return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 Willian Figueiredo. Original: ${item.originalUrl}. Repository: ${item.repo}. Includes the zero-dependency @usefluid/motion spring and Metamorph SVG contour engine and --fluid-* theme variables (repository also includes 7 official Agent Skills).`;
+  }
   if (notes[sourceId]) return notes[sourceId];
   // The other notices share a provenance template. Keep per-item URLs and dependencies.
   return notice
@@ -132,6 +141,13 @@ const sampleReplacements = {
   "affect-date-picker": [['"9日"', '"9th"']],
   "affect-time-picker": [['"下午3:30", "오후 3:30"', '"PM 3:30", "3:30 PM"'], ['"下午3:30"', '"3:30 PM"']],
   "crucible-rigging": [['label: "日本語"', 'label: "Japanese"']],
+  "threeui-elements": [
+    ["水", "Water"],
+    ["雷", "Lightning"],
+    ["炎", "Fire"],
+    ["触れてみて", "Touch to interact"],
+  ],
+  "threeui-gallery-heading": [["毎週の音楽", "Weekly Music"]],
 };
 
 export function localizedExamples(item, preview) {

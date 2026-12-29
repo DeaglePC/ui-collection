@@ -150,11 +150,14 @@ export default defineConfig(({ mode }) => {
               gallium: fileURLToPath(new URL("./gallium-stage.html", import.meta.url)),
               clackables: fileURLToPath(new URL("./clackables-stage.html", import.meta.url)),
               wizardcn: fileURLToPath(new URL("./wizardcn-stage.html", import.meta.url)),
+              threeui: fileURLToPath(new URL("./threeui-stage.html", import.meta.url)),
+              interior: fileURLToPath(new URL("./interior-stage.html", import.meta.url)),
+              fluidui: fileURLToPath(new URL("./fluidui-stage.html", import.meta.url)),
             },
         output: {
           inlineDynamicImports: file,
           entryFileNames(chunk) {
-            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel" || chunk.name === "mekai" || chunk.name === "crucible" || chunk.name === "cuekit" || chunk.name === "voiceorbs" || chunk.name === "liquidglass" || chunk.name === "spimi" || chunk.name === "shadercn" || chunk.name === "islandcn" || chunk.name === "fabrickit" || chunk.name === "synthkit" || chunk.name === "gallium" || chunk.name === "clackables" || chunk.name === "wizardcn") {
+            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel" || chunk.name === "mekai" || chunk.name === "crucible" || chunk.name === "cuekit" || chunk.name === "voiceorbs" || chunk.name === "liquidglass" || chunk.name === "spimi" || chunk.name === "shadercn" || chunk.name === "islandcn" || chunk.name === "fabrickit" || chunk.name === "synthkit" || chunk.name === "gallium" || chunk.name === "clackables" || chunk.name === "wizardcn" || chunk.name === "threeui" || chunk.name === "interior" || chunk.name === "fluidui") {
               return `assets/${chunk.name}.js`;
             }
             return file ? "assets/app.file.js" : "assets/app.js";

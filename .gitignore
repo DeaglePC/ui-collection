@@ -48,6 +48,9 @@ synthkit-src
 gallium-src
 clackables-src
 wizardcn-src
+threeui-src
+interior-src
+fluidui-src
 
 .DS_Store
 *.local

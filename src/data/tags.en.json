@@ -155,5 +155,8 @@
   "玩具": "toy",
   "手绘纸感": "parchment",
   "法术交互": "spellwork",
-  "区块": "block"
+  "区块": "block",
+  "微交互": "micro-interaction",
+  "无样式": "headless",
+  "形变": "morph"
 }

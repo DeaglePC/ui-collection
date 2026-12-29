@@ -373,3 +373,33 @@
 - 收录：注册表 https://wizardcn.educalvolopez.com/r/registry.json 与仓库 `registry/default/` 中的全部 82 个免费 MIT 组件、区块与视觉特效控件（含招牌组件 `owl-post`、`sealed-letter`、`ink-map`、`potion-meter`，68 个 `spellwork-*` 控件，5 个页面区块与 5 个扩展 UI/特效组件 `spellwork-chart-suite`、`spellwork-beam`、`spellwork-voice`、`spellwork-veil`、`spellwork-familiar`），并随依赖条目一并收录 7 个共享核心与设计令牌模块（`tokens`、`spellwork-core`、`spellwork-field-core`、`spellwork-panel-core`、`spellwork-picker-core`、`spellwork-foundations`、`spellwork-fx-core`）。
 - 未收录：无 Pro 档。文档站外壳未收录；7 个共享令牌/核心模块随依赖组件提供，不重复计为独立卡片。
 - 依据：仓库 LICENSE 为 MIT，Copyright (c) 2026 Eduardo Calvo。
+
+## ThreeUI Community
+- 站点：https://threeui.com/
+- 仓库：https://github.com/MengTo/threeui（npm `@designcodeio/threeui`，参考 commit `68802d5428`）
+- 许可：MIT（仅 Community 开源部分；按 `ASSET-LICENSES.md`，Community 配套 ThreeUI 原创纹理/图片/场景资源与内置 Three.js 运行时均为 MIT，附带字体 Fragment Mono / Instrument Serif / Newsreader / Lexend / Onest 为 SIL OFL 1.1）
+- 许可原文：https://github.com/MengTo/threeui/blob/main/LICENSE（本地副本：`LICENSES/ThreeUI-MIT.txt`）
+- 作者：Meng To
+- 收录：公开仓库 `MengTo/threeui` 中全部 43 个免费 MIT Community 父组件及其社区变体源码与配套轻量 MIT 纹理/场景资产（涵盖着色器背景、按钮、文字动效、3D 场景与着陆页）。
+- 未收录：`threeui.com/pricing` 的全部 108 个 Pro 父组件与 23 个 Beta 父组件均严禁且未收录；超大内嵌音视频媒体已在隔离预览中轻量化裁剪以保证列表流畅与体积可控。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Meng To`，`ASSET-LICENSES.md` 明确限定 MIT 资产与免费边界。
+
+## interior.dev
+- 站点：https://www.interior.dev/（AI MCP：https://www.interior.dev/api/mcp）
+- 仓库：https://github.com/ddoemonn/interior（参考 commit `a353ed1cf5`）
+- 许可：MIT
+- 许可原文：https://github.com/ddoemonn/interior/blob/main/LICENSE（本地副本：`LICENSES/interior-MIT.txt`）
+- 作者：ozzy
+- 收录：公开仓库 `components/interior/` 下的全部 63 个单文件 MIT React 微交互组件（每个文件导出零 className 的无样式行为 Hook `useX` 与样式组件 `X`，依赖 `motion`）及官方演示文件与设计令牌。
+- 未收录：独立商业子域 `pro.interior.dev` 的任何商业内容均未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 ozzy`。
+
+## Fluid
+- 站点：https://fluidui.willradoux.com/（组件页：https://fluidui.willradoux.com/components）
+- 仓库：https://github.com/useFluid/fluidui（npm `@usefluid/motion` / `@usefluid/cli`，参考 commit `94b2f91a0b`）
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/useFluid/fluidui/blob/main/LICENSE（本地副本：`LICENSES/Fluid-MIT.txt`）
+- 作者：Willian Figueiredo
+- 收录：`registry/` 中的全部 32 个免费开源组件（Metamorph 7 项、Characters 3 项、Controls 5 项、Data 10 项、Text/Transitions/Splash 7 项），随条目附带零依赖共享引擎 `@usefluid/motion`（`packages/motion/src/` 闭式弹簧与 Metamorph SVG 轮廓形变引擎）、默认品牌 SVG 路径与 `--fluid-*` 主题变量；仓库另含 7 个官方 Agent Skills。
+- 未收录：无 Pro 档。文档站外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Willian Figueiredo`。
