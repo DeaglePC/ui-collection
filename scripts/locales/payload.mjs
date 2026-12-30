@@ -103,6 +103,17 @@ export function noticeInEnglish(item) {
   if (sourceId === "fluidui") {
     return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 Willian Figueiredo. Original: ${item.originalUrl}. Repository: ${item.repo}. Includes the zero-dependency @usefluid/motion spring and Metamorph SVG contour engine and --fluid-* theme variables (repository also includes 7 official Agent Skills).`;
   }
+  if (sourceId === "sakugavfx") {
+    const slug = item.id.slice("sakugavfx-".length);
+    return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 Justin Finkelman. Original: ${item.originalUrl}. Repository: ${item.repo}. Standalone zero-dependency single-file Web Component (<sakuga-${slug}>) with tree-shaken core.js and 38 Potrace vector onomatopoeia paths.`;
+  }
+  if (sourceId === "liquidesign") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 Fan Li. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Uses Base UI and the zero-WebGL @liqui-design/glass refraction kernel (Canvas-baked displacement maps + SVG feDisplacementMap).`;
+  }
+  if (sourceId === "wobnimo") {
+    return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 Pourya Akhbari. Original: ${item.originalUrl}. Repository: ${item.repo}. Powered by the zero-dependency ~25 KB @wobnimo/engine SDF-to-GLSL WebGL2 raymarching engine with 10 built-in AI Agent states.`;
+  }
   if (notes[sourceId]) return notes[sourceId];
   // The other notices share a provenance template. Keep per-item URLs and dependencies.
   return notice
@@ -152,6 +163,14 @@ const sampleReplacements = {
 
 export function localizedExamples(item, preview) {
   if (preview?.examples) return preview.examples;
+  if (item.sourceId === "sakugavfx") {
+    return {
+      en: item.files.map((file) => ({
+        ...file,
+        content: file.content.replaceAll("集中線", "shuchuusen"),
+      })),
+    };
+  }
   const pairs = sampleReplacements[item.id];
   if (!pairs) return;
   return {

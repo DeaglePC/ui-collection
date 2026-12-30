@@ -51,6 +51,10 @@ wizardcn-src
 threeui-src
 interior-src
 fluidui-src
+sakugavfx-src
+liquidesign-src
+wobnimo-src
+public/sakugavfx
 
 .DS_Store
 *.local

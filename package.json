@@ -5,15 +5,15 @@
   "type": "module",
   "description": "源集：开源、可查看来源的 UI 组件集合站",
   "scripts": {
-    "predev": "node scripts/generate-nsui.mjs && node scripts/generate-cybr.mjs && node scripts/generate-stages.mjs && node scripts/generate-extra-stages.mjs && node scripts/generate-three-stages.mjs && node scripts/generate-dec27-stages.mjs && node scripts/generate-dec28-stages.mjs && node scripts/generate-dec29-stages.mjs && node scripts/split-catalog.mjs",
+    "predev": "node scripts/generate-nsui.mjs && node scripts/generate-cybr.mjs && node scripts/generate-stages.mjs && node scripts/generate-extra-stages.mjs && node scripts/generate-three-stages.mjs && node scripts/generate-dec27-stages.mjs && node scripts/generate-dec28-stages.mjs && node scripts/generate-dec29-stages.mjs && node scripts/generate-dec30-stages.mjs && node scripts/split-catalog.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/generate-nsui.mjs && node scripts/generate-cybr.mjs && node scripts/generate-stages.mjs && node scripts/generate-extra-stages.mjs && node scripts/generate-three-stages.mjs && node scripts/generate-dec27-stages.mjs && node scripts/generate-dec28-stages.mjs && node scripts/generate-dec29-stages.mjs && node scripts/split-catalog.mjs",
+    "prebuild": "node scripts/generate-nsui.mjs && node scripts/generate-cybr.mjs && node scripts/generate-stages.mjs && node scripts/generate-extra-stages.mjs && node scripts/generate-three-stages.mjs && node scripts/generate-dec27-stages.mjs && node scripts/generate-dec28-stages.mjs && node scripts/generate-dec29-stages.mjs && node scripts/generate-dec30-stages.mjs && node scripts/split-catalog.mjs",
     "build": "tsc -b && vite build --mode pages && vite build --mode file && node scripts/assemble-dist.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "verify": "node scripts/verify-catalog.mjs"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@floating-ui/dom": "^1.8.1",
     "@gsap/react": "^2.1.2",
     "@hugeicons/core-free-icons": "^4.5.1",
@@ -41,6 +41,7 @@
     "@ui-sdk/react": "^0.1.0-beta.13",
     "border-beam": "^1.4.1",
     "bot-avatars": "^0.2.2",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "d3-scale": "^4.0.3",

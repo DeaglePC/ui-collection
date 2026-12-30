@@ -4556,5 +4556,18 @@
   "Save preset": "保存预设",
   "Tap tempo": "测速节拍",
   "Output level": "输出电平",
-  "Export progress": "导出进度"
+  "Export progress": "导出进度",
+  "Thinking": "思考",
+  "Speaking": "回复",
+  "Working": "执行",
+  "Surprised": "惊讶",
+  "Celebrating": "庆祝",
+  "Sad": "低落",
+  "Sleeping": "休眠",
+  "Move cursor · Click to poke": "移动光标追踪 · 点击戳一戳",
+  "WebGL2 is required for 3D SDF raymarching.": "需要 WebGL2 以实时光线步进渲染 3D 角色。",
+  "AI Agent states": "AI Agent 状态切换",
+  "Drag optical lens": "拖拽光学透镜",
+  "Zero WebGL": "零 WebGL",
+  "Lens": "透镜"
 }

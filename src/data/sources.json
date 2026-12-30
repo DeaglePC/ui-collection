@@ -478,5 +478,41 @@
     "included": "registry/ 中的全部 32 个 100% 免费开源组件（Metamorph 7 项、Characters 3 项、Controls 5 项、Data 10 项、Text/Transitions/Splash 7 项），随条目附带零依赖引擎 @usefluid/motion（packages/motion/src/ 闭式弹簧与 Metamorph SVG 轮廓形变引擎）、默认品牌路径与 --fluid-* 主题变量；仓库另含 7 个官方 Agent Skills。",
     "excluded": "无 Pro 档。文档站外壳未收录。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Willian Figueiredo。"
+  },
+  {
+    "id": "sakugavfx",
+    "name": "Sakuga VFX",
+    "url": "https://sakuga-vfx.vercel.app/",
+    "repo": "https://github.com/finktheartist/sakuga-vfx",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/finktheartist/sakuga-vfx/blob/main/LICENSE",
+    "author": "Justin Finkelman",
+    "included": "registry.json 中的全部 30 个零依赖单文件日式作画特效 Web Components（button 至 dial，各含裁剪后 core.js 与 38 组 Potrace 矢量拟声词路径）及共享核心 core.js 与上游示例。",
+    "excluded": "无 Pro 档。画廊站与制作笔记页面未作为独立组件收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Justin Finkelman。"
+  },
+  {
+    "id": "liquidesign",
+    "name": "Liqui Design",
+    "url": "https://liqui.design/",
+    "repo": "https://github.com/leefanv/liqui-design",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/leefanv/liqui-design/blob/main/LICENSE",
+    "author": "Fan Li",
+    "included": "apps/www/registry.json 中的全部 42 个核心免费开源组件与模块（40 个 registry:ui Base UI 液态玻璃组件、lens 光学折射内核与 7 文件 media-player 区块），随条目附带零 WebGL 光学折射核心 @liqui-design/glass、utils.ts、设计令牌与官方演示。",
+    "excluded": "无 Pro 档。文档站外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Fan Li。"
+  },
+  {
+    "id": "wobnimo",
+    "name": "Wobnimo",
+    "url": "https://pouryaak.github.io/wobnimo/",
+    "repo": "https://github.com/Pouryaak/wobnimo",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Pouryaak/wobnimo/blob/main/LICENSE",
+    "author": "Pourya Akhbari",
+    "included": "packages/characters/src/ 中的全部 20 个 3D 活体吉祥物角色（bao 至 volt），随条目附带零依赖 ~25 KB 的 SDF→GLSL WebGL2 核心引擎 @wobnimo/engine 及 React 与 <wobnimo-mascot> 封装，详情页支持切换 10 种 AI Agent 状态。",
+    "excluded": "无 Pro 档。Playground 演示站外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Pourya Akhbari。"
   }
 ]

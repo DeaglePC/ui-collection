@@ -44,6 +44,9 @@ const STAGE_SOURCES = [
   "threeui",
   "interior",
   "fluidui",
+  "sakugavfx",
+  "liquidesign",
+  "wobnimo",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -88,6 +91,9 @@ const SOURCE_ORDER = [
   "threeui",
   "interior",
   "fluidui",
+  "sakugavfx",
+  "liquidesign",
+  "wobnimo",
   "republic",
   "arc",
   "cybr",

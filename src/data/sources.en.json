@@ -198,5 +198,20 @@
     "All 32 free open-source components in registry/ (7 Metamorph, 3 Characters, 5 Controls, 10 Data, and 7 Text/Transitions/Splash), bundled with the zero-dependency @usefluid/motion closed-form spring and Metamorph SVG contour engine, brand paths, and --fluid-* theme variables. Repository also ships 7 official Agent Skills.",
     "No paid tier. The documentation site shell is excluded.",
     "Repository LICENSE, MIT. Copyright (c) 2026 Willian Figueiredo."
+  ],
+  "sakugavfx": [
+    "All 30 zero-dependency single-file anime VFX Web Components from registry.json (button through dial, each bundling tree-shaken core.js and 38 Potrace vector onomatopoeia paths), plus the full shared core.js reference and upstream demos.",
+    "No paid tier. The gallery shell and making-of notes are excluded.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Justin Finkelman."
+  ],
+  "liquidesign": [
+    "All 42 free open-source registry entries from apps/www/registry.json (40 registry:ui Base UI liquid glass components, the lens optical refraction kernel, and the 7-file media-player block), bundled with the zero-WebGL @liqui-design/glass refraction core, tokens, utils.ts and upstream demos.",
+    "No paid tier. The documentation site shell is excluded.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Fan Li."
+  ],
+  "wobnimo": [
+    "All 20 living 3D mascot characters under packages/characters/src/ (bao through volt), bundled with the zero-dependency ~25 KB SDF-to-GLSL WebGL2 raymarching engine @wobnimo/engine and React / <wobnimo-mascot> wrappers supporting all 10 AI Agent states.",
+    "No paid tier. The playground site shell is excluded.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Pourya Akhbari."
   ]
 }

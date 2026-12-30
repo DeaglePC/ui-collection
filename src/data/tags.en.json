@@ -158,5 +158,11 @@
   "区块": "block",
   "微交互": "micro-interaction",
   "无样式": "headless",
-  "形变": "morph"
+  "形变": "morph",
+  "作画特效": "sakuga VFX",
+  "漫画": "anime",
+  "液态玻璃": "liquid glass",
+  "零 WebGL": "zero WebGL",
+  "3D 吉祥物": "3D mascot",
+  "光线步进": "raymarching"
 }

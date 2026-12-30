@@ -119,6 +119,7 @@ export default defineConfig(({ mode }) => {
       outDir: file ? "dist-file" : "dist",
       emptyOutDir: true,
       sourcemap: false,
+      reportCompressedSize: false,
       chunkSizeWarningLimit: 1600,
       cssCodeSplit: !file,
       modulePreload: false,
@@ -153,11 +154,14 @@ export default defineConfig(({ mode }) => {
               threeui: fileURLToPath(new URL("./threeui-stage.html", import.meta.url)),
               interior: fileURLToPath(new URL("./interior-stage.html", import.meta.url)),
               fluidui: fileURLToPath(new URL("./fluidui-stage.html", import.meta.url)),
+              sakugavfx: fileURLToPath(new URL("./sakugavfx-stage.html", import.meta.url)),
+              liquidesign: fileURLToPath(new URL("./liquidesign-stage.html", import.meta.url)),
+              wobnimo: fileURLToPath(new URL("./wobnimo-stage.html", import.meta.url)),
             },
         output: {
           inlineDynamicImports: file,
           entryFileNames(chunk) {
-            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel" || chunk.name === "mekai" || chunk.name === "crucible" || chunk.name === "cuekit" || chunk.name === "voiceorbs" || chunk.name === "liquidglass" || chunk.name === "spimi" || chunk.name === "shadercn" || chunk.name === "islandcn" || chunk.name === "fabrickit" || chunk.name === "synthkit" || chunk.name === "gallium" || chunk.name === "clackables" || chunk.name === "wizardcn" || chunk.name === "threeui" || chunk.name === "interior" || chunk.name === "fluidui") {
+            if (chunk.name === "nsui" || chunk.name === "cybr" || chunk.name === "furin" || chunk.name === "affect" || chunk.name === "eased" || chunk.name === "keyframery" || chunk.name === "asciicn" || chunk.name === "republic" || chunk.name === "arc" || chunk.name === "peel" || chunk.name === "mekai" || chunk.name === "crucible" || chunk.name === "cuekit" || chunk.name === "voiceorbs" || chunk.name === "liquidglass" || chunk.name === "spimi" || chunk.name === "shadercn" || chunk.name === "islandcn" || chunk.name === "fabrickit" || chunk.name === "synthkit" || chunk.name === "gallium" || chunk.name === "clackables" || chunk.name === "wizardcn" || chunk.name === "threeui" || chunk.name === "interior" || chunk.name === "fluidui" || chunk.name === "sakugavfx" || chunk.name === "liquidesign" || chunk.name === "wobnimo") {
               return `assets/${chunk.name}.js`;
             }
             return file ? "assets/app.file.js" : "assets/app.js";

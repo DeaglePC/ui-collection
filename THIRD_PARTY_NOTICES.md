@@ -403,3 +403,33 @@
 - 收录：`registry/` 中的全部 32 个免费开源组件（Metamorph 7 项、Characters 3 项、Controls 5 项、Data 10 项、Text/Transitions/Splash 7 项），随条目附带零依赖共享引擎 `@usefluid/motion`（`packages/motion/src/` 闭式弹簧与 Metamorph SVG 轮廓形变引擎）、默认品牌 SVG 路径与 `--fluid-*` 主题变量；仓库另含 7 个官方 Agent Skills。
 - 未收录：无 Pro 档。文档站外壳未收录。
 - 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Willian Figueiredo`。
+
+## Sakuga VFX
+- 站点：https://sakuga-vfx.vercel.app/
+- 仓库：https://github.com/finktheartist/sakuga-vfx
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/finktheartist/sakuga-vfx/blob/main/LICENSE（本地副本：`LICENSES/SakugaVFX-MIT.txt`）
+- 作者：Justin Finkelman
+- 收录：`registry.json` 中的全部 30 个零依赖单文件日式作画特效 Web Components（`button` 至 `dial`，各文件自带裁剪后 `core.js` 与 38 组 Potrace 矢量拟声词路径及上游交互演示），并附带完整共享核心 `core.js`。
+- 未收录：无 Pro 档。画廊站与制作笔记页面未作为独立组件收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Justin Finkelman`。
+
+## Liqui Design
+- 站点：https://liqui.design/
+- 仓库：https://github.com/leefanv/liqui-design
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/leefanv/liqui-design/blob/main/LICENSE（本地副本：`LICENSES/LiquiDesign-MIT.txt`）
+- 作者：Fan Li
+- 收录：`apps/www/registry.json` 中的全部 42 个免费开源组件与模块（40 个 `registry:ui` Base UI 液态玻璃组件、`lens` 光学放大镜内核与 7 文件 `media-player` 媒体播放器），随条目附带零 WebGL 光学折射核心 `@liqui-design/glass`（`packages/glass/src/`：Canvas 离线烘焙置换贴图 + SVG `<feDisplacementMap>` 滤镜与设计令牌）、`utils.ts` 及全部上游示例。
+- 未收录：无 Pro 档。文档站外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Fan Li`。
+
+## Wobnimo
+- 站点：https://pouryaak.github.io/wobnimo/
+- 仓库：https://github.com/Pouryaak/wobnimo
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/Pouryaak/wobnimo/blob/main/LICENSE（本地副本：`LICENSES/Wobnimo-MIT.txt`）
+- 作者：Pourya Akhbari
+- 收录：`packages/characters/src/` 中的全部 20 个 3D 活体吉祥物角色（`bao` 至 `volt`），随条目附带零依赖 ~25 KB 的 SDF→GLSL WebGL2 光线步进核心引擎 `@wobnimo/engine`（`packages/engine/src/`）与 React / `<wobnimo-mascot>` 自定义元素封装（`packages/wobnimo/src/`）。
+- 未收录：无 Pro 档。Playground 演示站外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Pourya Akhbari`。
