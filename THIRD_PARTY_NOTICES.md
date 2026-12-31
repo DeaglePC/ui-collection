@@ -433,3 +433,33 @@
 - 收录：`packages/characters/src/` 中的全部 20 个 3D 活体吉祥物角色（`bao` 至 `volt`），随条目附带零依赖 ~25 KB 的 SDF→GLSL WebGL2 光线步进核心引擎 `@wobnimo/engine`（`packages/engine/src/`）与 React / `<wobnimo-mascot>` 自定义元素封装（`packages/wobnimo/src/`）。
 - 未收录：无 Pro 档。Playground 演示站外壳未收录。
 - 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Pourya Akhbari`。
+
+## Jelly UI
+- 站点：https://jelly-ui.com/
+- 仓库：https://github.com/jelly-org/jelly-ui
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/jelly-org/jelly-ui/blob/main/LICENSE（本地副本：`LICENSES/JellyUI-MIT.txt`）
+- 作者：bmson（Baldvin Mar Smarason）
+- 收录：`src/components/` 与 `docs/showcase/playgrounds.js` 中的全部 36 个独立交互软体膜 Web Components（`jelly-theme` 至 `jelly-drawer`，其中子元素 `jelly-option` 与 `jelly-segment` 随父组件 `jelly-select`、`jelly-segmented` 合并收录），并随条目附带共享软体物理核心 `src/core/`（`body.ts`、`engine.ts`、`config.ts`）、`src/element/`、`src/anchor/`、`src/theme/`、`src/styles/`、`src/utilities/` 与内联 MIT Fluent 图标集 `src/icons/`。
+- 未收录：无 Pro 档。文档与营销站外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 bmson`。
+
+## PlopUI
+- 站点：https://plopui.com/
+- 仓库：https://github.com/Snorlark/plop-ui
+- 许可：组件与设计令牌为 MIT；配套手写体 `@plop-ui/fonts`（Sketchpop）为 SIL OFL 1.1（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/Snorlark/plop-ui/blob/main/LICENSE（本地副本：`LICENSES/PlopUI-MIT.txt`）及 https://github.com/Snorlark/plop-ui/blob/main/packages/fonts/OFL.txt（本地副本：`LICENSES/PlopUI-Sketchpop-OFL-1.1.txt`）
+- 作者：Lark Sigmuond Babao
+- 收录：官方注册表 `https://plopui.com/r/registry.json` 与 `packages/react/src/` 中的全部 33 个免费开源组件与区块（30 个 `registry:component` + 3 个 `registry:block`；基础设施 `plop-setup` 合并附带于 `PlopProvider` 条目，覆盖注册表全部 34 项能力），随条目附带共享 `@plop-ui/react` 核心（`PlopFilters` 三帧 SVG 沸腾墨线滤镜、`useInkBurst`、`internal/`、`hooks/`、`styles/`）、`@plop-ui/tokens` 及本地托管的 Sketchpop 手写字体（`public/plopui/fonts/`）。
+- 未收录：无 Pro 档。文档站与 Storybook 外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Lark Sigmuond Babao`；`packages/fonts/OFL.txt` 为 SIL Open Font License 1.1。
+
+## Monohud
+- 站点：https://jshguo-labs.github.io/monohud/
+- 仓库：https://github.com/jshguo-labs/monohud
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/jshguo-labs/monohud/blob/main/LICENSE（本地副本：`LICENSES/Monohud-MIT.txt`）
+- 作者：Joshua Guo
+- 收录：`packages/react/src/` 中的全部 38 个核心科幻 HUD / 驾驶舱组件（Controls 10 项含 `RadioGroup`+`Radio`、Overlays & Provider 7 项含 `Toast`/`useToast` 与 `MonohudProvider`、HUD 11 项、Scene 5 项含 WebGL2 `Starfield`、`Cockpit`+`Wing`、`TacticalVolume`、`Hologram`、`Tape`、Detail Primitives 5 项），随条目附带共享底层 `@monohud/fx`（`space.ts`、`scene.ts`、`distortion.ts`、`decode.ts`、`waveform.ts`、`frame.ts`、`bleeps.ts`、`motion.ts`、`observe.ts`）、`@monohud/css` 与 `@monohud/tokens`。
+- 未收录：无 Pro 档。演示应用外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Joshua Guo`。

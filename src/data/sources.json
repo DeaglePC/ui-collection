@@ -514,5 +514,41 @@
     "included": "packages/characters/src/ 中的全部 20 个 3D 活体吉祥物角色（bao 至 volt），随条目附带零依赖 ~25 KB 的 SDF→GLSL WebGL2 核心引擎 @wobnimo/engine 及 React 与 <wobnimo-mascot> 封装，详情页支持切换 10 种 AI Agent 状态。",
     "excluded": "无 Pro 档。Playground 演示站外壳未收录。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Pourya Akhbari。"
+  },
+  {
+    "id": "jellyui",
+    "name": "Jelly UI",
+    "url": "https://jelly-ui.com/",
+    "repo": "https://github.com/jelly-org/jelly-ui",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jelly-org/jelly-ui/blob/main/LICENSE",
+    "author": "bmson",
+    "included": "src/components/ 与 docs/showcase/playgrounds.js 中的全部 36 个独立交互软体膜 Web Components（jelly-theme 至 jelly-drawer；子元素 jelly-option 与 jelly-segment 合并附带于 jelly-select、jelly-segmented），并随条目附带零依赖软体物理核心 src/core/、src/element/、src/anchor/、src/theme/、src/styles/、src/utilities/ 与内联 MIT Fluent 图标集。",
+    "excluded": "无 Pro 档。文档与营销站外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 bmson。"
+  },
+  {
+    "id": "plopui",
+    "name": "PlopUI",
+    "url": "https://plopui.com/",
+    "repo": "https://github.com/Snorlark/plop-ui",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Snorlark/plop-ui/blob/main/LICENSE",
+    "author": "Lark Sigmuond Babao",
+    "included": "官方注册表 https://plopui.com/r/registry.json 与 packages/react/src/ 中的全部 33 个免费开源组件与区块（30 个 registry:component + 3 个 registry:block；基础设施 plop-setup 合并附带于 PlopProvider 条目，完整覆盖注册表全部 34 项），随条目附带共享 @plop-ui/react 核心（PlopFilters 三帧沸腾墨线滤镜、useInkBurst）、@plop-ui/tokens 与 SIL OFL 1.1 许可的 Sketchpop 手写字体。",
+    "excluded": "无 Pro 档。文档站与 Storybook 外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Lark Sigmuond Babao；附带字体 Sketchpop 采用 SIL OFL 1.1（LICENSES/PlopUI-Sketchpop-OFL-1.1.txt）。"
+  },
+  {
+    "id": "monohud",
+    "name": "Monohud",
+    "url": "https://jshguo-labs.github.io/monohud/",
+    "repo": "https://github.com/jshguo-labs/monohud",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jshguo-labs/monohud/blob/main/LICENSE",
+    "author": "Joshua Guo",
+    "included": "packages/react/src/ 中的全部 38 个科幻 HUD 与驾驶舱组件（Controls 10 项含 RadioGroup+Radio、Overlays & Provider 7 项、HUD 11 项、Scene 5 项含 WebGL2 Starfield/Cockpit+Wing/TacticalVolume/Hologram/Tape、Detail Primitives 5 项），随条目附带共享底层 @monohud/fx、@monohud/css 与 @monohud/tokens。",
+    "excluded": "无 Pro 档。演示应用外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Joshua Guo。"
   }
 ]

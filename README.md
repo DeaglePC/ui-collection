@@ -2,7 +2,7 @@
 
 # Yuanji (源集) · Open-Source UI Archive
 
-A curated archive of **2,904** license-verified, redistributable open-source UI components, motion primitives, and GPU shaders from **43** independent libraries — categorized, searchable in milliseconds, live-previewable, and fully attributed to their original creators.
+A curated archive of **3,011** license-verified, redistributable open-source UI components, motion primitives, and GPU shaders from **46** independent libraries — categorized, searchable in milliseconds, live-previewable, and fully attributed to their original creators.
 
 **Live Demo:** <https://deaglepc.github.io/ui-collection/>
 
@@ -10,7 +10,7 @@ Third-party code copyright belongs to the respective authors. See [THIRD_PARTY_N
 
 ## Highlights
 
-- **2,774 Live Previews (95.5% coverage)** — Standalone HTML previews, React previews, 29 isolated interactive component stages (Sakuga VFX, Liqui Design, Wobnimo, ThreeUI Community, interior.dev, Fluid, Gallium, Clackables, Wizardcn, islandcn, Fabric Kit, SynthKit, Peel UI, Liquid Glass UI, SPIMI UI, shadercn, Arc UI, ns-ui, CYBR//UI, Furin, affectUI, Eased UI, Keyframery, asciicn, Republic UI, Mekai UI, Crucible, Cue Kit, VoiceOrbs), and 200 Shaders with WebGPU + instant WebGL fallback.
+- **2,881 Live Previews (95.7% coverage)** — Standalone HTML previews, React previews, 32 isolated interactive component stages (Jelly UI, PlopUI, Monohud, Sakuga VFX, Liqui Design, Wobnimo, ThreeUI Community, interior.dev, Fluid, Gallium, Clackables, Wizardcn, islandcn, Fabric Kit, SynthKit, Peel UI, Liquid Glass UI, SPIMI UI, shadercn, Arc UI, ns-ui, CYBR//UI, Furin, affectUI, Eased UI, Keyframery, asciicn, Republic UI, Mekai UI, Crucible, Cue Kit, VoiceOrbs), and 200 Shaders with WebGPU + instant WebGL fallback.
 - **Responsive gallery** — The first 24 entries are bundled with the page. Scrolling through a large result set keeps only nearby rows mounted. A shared scheduler starts visible previews, and search reuses a bilingual index.
 - **Light and dark themes** — The tactile switch remembers your preference. The gallery works from compact phone widths to widescreen desktops and respects reduced motion.
 - **English and Simplified Chinese** — On the first visit the browser's primary language selects Chinese or defaults to English. The header switch updates the gallery, embedded demos, prompts, and example files. You can still view and copy the upstream source.
@@ -35,7 +35,7 @@ After running `npm run build`, you can also open `dist/index.html` (or double-cl
 - **HTTP / GitHub Pages (`dist/assets/app.js`)**: Code-split ES modules with a tiny initial slice and background catalog hydration; per-item source payloads load on demand from `dist/payloads/*.json`.
 - **Offline `file://` (`dist/assets/app.file.js`)**: Single classic script with inline compact catalog and classic-script payloads (`dist/assets/payloads/*.js`), avoiding ES module / `fetch` restrictions on local files.
 
-The offline build includes all catalog entries, source files, standalone HTML demos and bundled React previews. The 29 ES module stages require HTTP. Run `npm run preview` to use them locally.
+The offline build includes all catalog entries, source files, standalone HTML demos and bundled React previews. The 32 ES module stages require HTTP. Run `npm run preview` to use them locally.
 
 See [verification and performance measurements](./docs/verification.md) for browser checks, test scope and a repeatable benchmark.
 

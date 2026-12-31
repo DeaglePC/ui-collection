@@ -114,6 +114,18 @@ export function noticeInEnglish(item) {
   if (sourceId === "wobnimo") {
     return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 Pourya Akhbari. Original: ${item.originalUrl}. Repository: ${item.repo}. Powered by the zero-dependency ~25 KB @wobnimo/engine SDF-to-GLSL WebGL2 raymarching engine with 10 built-in AI Agent states.`;
   }
+  if (sourceId === "jellyui") {
+    const slug = item.id.slice("jellyui-".length);
+    const tag = slug === "toast" ? "jelly-toaster" : `jelly-${slug}`;
+    return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 bmson. Original: ${item.originalUrl}. Repository: ${item.repo}. Zero-dependency soft-body physics Web Component (<${tag}>) bundled with src/core/, src/element/, src/anchor/, and src/theme/.`;
+  }
+  if (sourceId === "plopui") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT (components & tokens, Copyright (c) 2026 Lark Sigmuond Babao) + SIL OFL 1.1 (Sketchpop font); 100% free open-source, no Pro tier. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Includes @plop-ui/react source, PlopFilters 3-frame boiling-ink SVG filter, and @plop-ui/tokens.`;
+  }
+  if (sourceId === "monohud") {
+    return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 Joshua Guo. Original: ${item.originalUrl}. Repository: ${item.repo}. Built on Base UI with shared @monohud/fx (WebGL2 starfield, 3D wireframe scene, distortion, decode, waveform, bleeps), @monohud/css, and @monohud/tokens.`;
+  }
   if (notes[sourceId]) return notes[sourceId];
   // The other notices share a provenance template. Keep per-item URLs and dependencies.
   return notice

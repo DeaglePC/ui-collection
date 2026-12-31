@@ -47,6 +47,9 @@ const STAGE_SOURCES = [
   "sakugavfx",
   "liquidesign",
   "wobnimo",
+  "jellyui",
+  "plopui",
+  "monohud",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -94,6 +97,9 @@ const SOURCE_ORDER = [
   "sakugavfx",
   "liquidesign",
   "wobnimo",
+  "jellyui",
+  "plopui",
+  "monohud",
   "republic",
   "arc",
   "cybr",
