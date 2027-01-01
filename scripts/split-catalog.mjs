@@ -50,6 +50,9 @@ const STAGE_SOURCES = [
   "jellyui",
   "plopui",
   "monohud",
+  "auraclash",
+  "mose",
+  "firstpouf",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -100,6 +103,9 @@ const SOURCE_ORDER = [
   "jellyui",
   "plopui",
   "monohud",
+  "auraclash",
+  "mose",
+  "firstpouf",
   "republic",
   "arc",
   "cybr",

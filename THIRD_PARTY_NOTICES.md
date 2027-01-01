@@ -463,3 +463,33 @@
 - 收录：`packages/react/src/` 中的全部 38 个核心科幻 HUD / 驾驶舱组件（Controls 10 项含 `RadioGroup`+`Radio`、Overlays & Provider 7 项含 `Toast`/`useToast` 与 `MonohudProvider`、HUD 11 项、Scene 5 项含 WebGL2 `Starfield`、`Cockpit`+`Wing`、`TacticalVolume`、`Hologram`、`Tape`、Detail Primitives 5 项），随条目附带共享底层 `@monohud/fx`（`space.ts`、`scene.ts`、`distortion.ts`、`decode.ts`、`waveform.ts`、`frame.ts`、`bleeps.ts`、`motion.ts`、`observe.ts`）、`@monohud/css` 与 `@monohud/tokens`。
 - 未收录：无 Pro 档。演示应用外壳未收录。
 - 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Joshua Guo`。
+
+## Aura Clash UI
+- 站点：https://aura-clash-ui.vercel.app/
+- 仓库：https://github.com/finktheartist/aura-clash-ui
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/finktheartist/aura-clash-ui/blob/main/LICENSE（本地副本：`LICENSES/AuraClashUI-MIT.txt`）
+- 作者：Justin Finkelman
+- 收录：`registry.json` 中的全部 12 个零依赖格斗作画特效 Web Components（`button` 至 `copy`，定义 `<aura-button>` 至 `<aura-copy>`），随条目附带模块化共享运行时 `src/runtime.js`、`src/styles.css`、`src/all.js` 与 8 模块 WebGL2/Canvas2D 渲染及程序化 Web Audio 合成引擎 `src/engine/`；预览舞台默认使用内建零延迟 Web Audio 合成音效回退，不引入 9 MB 外置 WAV 采样包。
+- 未收录：无 Pro 档。聚合包 `all` 与外置 WAV 采样集 `sounds` 在安装说明中注明，不单独重复计数；画廊外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Justin Finkelman`。
+
+## Mose
+- 站点：https://mose.lol/
+- 仓库：https://github.com/hemoouren/Mose
+- 许可：MIT（100% 免费开源，无 Pro 档）；内嵌素材与图标保留上游 `NOTICES.txt` 声明（CC0 1.0 Wikimedia/Unsplash 摄影、SIL OFL 1.1 Inter Tight 字体、Lucide ISC、Simple Icons CC0 1.0、Lobe Icons MIT、Kubai Icons MIT、Feather Icons MIT、JSZip MIT）
+- 许可原文：https://github.com/hemoouren/Mose/blob/main/LICENSE（本地副本：`LICENSES/Mose-MIT.txt`）及 https://github.com/hemoouren/Mose/blob/main/NOTICES.txt（本地副本：`LICENSES/Mose-NOTICES.txt`）
+- 作者：Motion Kit contributors
+- 收录：`components/*.js` 与 `web/catalog.json` / `web/catalog.en.json` 同步的全部 95 个零依赖开放式 Shadow DOM Web Components（`<motion-*>`），保留官方中英双语标题、描述、交互提示与完整 AI 复刻提示词，随条目附带共享表面修饰脚本 `finish.js` 及本地托管的 36 项配套轻量媒体/字体资源（`public/mose/media/`）。
+- 未收录：无 Pro 档。文档站与 Cloudflare Worker 外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Motion Kit contributors`；第三方摄影、字体与图标署名完整保留于 `LICENSES/Mose-NOTICES.txt`。
+
+## 1st-Pouf
+- 站点：https://1st-pouf.worksonmy.dev/
+- 仓库：https://github.com/moji2002/1st-pouf
+- 许可：MIT（100% 免费开源，无 Pro 档；视觉语言改编自 MIT 许可的 `novusgfx/retro-design-system` `39-claymorphism` 样式并统一采用墨色高对比度文字）
+- 许可原文：https://github.com/moji2002/1st-pouf/blob/main/LICENSE（本地副本：`LICENSES/1st-Pouf-MIT.txt`）
+- 作者：Mojtaba Beheshti
+- 收录：`registry.json` 中的全部 71 个免费开源 shadcn 注册表条目（1 个 `registry:style` 粉彩黏土主题 `pouf.css`、2 个 `registry:lib` 工具模块 `tone` 与 `numberinput-math`、40 个基于 Radix UI + CVA + Recharts 的 `registry:ui` 组件与 28 个完整 `registry:block` 页面与工作台区块），随条目附带官方 `demos/` 演示代码与共享主题样式。
+- 未收录：无 Pro 档。文档站 `www/` 与画廊测试外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Mojtaba Beheshti`。

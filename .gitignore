@@ -57,7 +57,11 @@ wobnimo-src
 jellyui-src
 plopui-src
 monohud-src
+auraclash-src
+mose-src
+firstpouf-src
 public/sakugavfx
+public/mose/components
 
 .DS_Store
 *.local

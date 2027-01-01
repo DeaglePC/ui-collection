@@ -550,5 +550,41 @@
     "included": "packages/react/src/ 中的全部 38 个科幻 HUD 与驾驶舱组件（Controls 10 项含 RadioGroup+Radio、Overlays & Provider 7 项、HUD 11 项、Scene 5 项含 WebGL2 Starfield/Cockpit+Wing/TacticalVolume/Hologram/Tape、Detail Primitives 5 项），随条目附带共享底层 @monohud/fx、@monohud/css 与 @monohud/tokens。",
     "excluded": "无 Pro 档。演示应用外壳未收录。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Joshua Guo。"
+  },
+  {
+    "id": "auraclash",
+    "name": "Aura Clash UI",
+    "url": "https://aura-clash-ui.vercel.app/",
+    "repo": "https://github.com/finktheartist/aura-clash-ui",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/finktheartist/aura-clash-ui/blob/main/LICENSE",
+    "author": "Justin Finkelman",
+    "included": "registry.json 中的全部 12 个零依赖格斗作画特效 Web Components（<aura-button> 至 <aura-copy>），随条目附带模块化共享运行时 src/runtime.js、src/styles.css、src/all.js 与 8 模块 WebGL2/Canvas2D 及程序化 Web Audio 引擎 src/engine/。",
+    "excluded": "无 Pro 档。聚合项 all 与 9 MB 外置 WAV 采样包 sounds 不单独重复计数，预览舞台采用零外链的程序化 Web Audio 合成音效回退。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Justin Finkelman。"
+  },
+  {
+    "id": "mose",
+    "name": "Mose",
+    "url": "https://mose.lol/",
+    "repo": "https://github.com/hemoouren/Mose",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/hemoouren/Mose/blob/main/LICENSE",
+    "author": "Motion Kit contributors",
+    "included": "components/*.js 与 web/catalog.json 同步的全部 95 个零依赖 Shadow DOM 动效 Web Components（<motion-*>），完整保留官方中英双语标题、描述、交互提示与 AI 提示词，随条目附带共享表面脚本 finish.js 与本地托管的配套轻量媒体/字体资源。",
+    "excluded": "无 Pro 档。文档站与 Worker 外壳未收录；第三方素材署名保留于 LICENSES/Mose-NOTICES.txt。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Motion Kit contributors；NOTICES.txt 完整记录了 CC0 1.0 摄影、SIL OFL 1.1 Inter Tight 字体及 Lucide ISC / Simple Icons CC0 / Lobe Icons MIT / Kubai Icons MIT 归属。"
+  },
+  {
+    "id": "firstpouf",
+    "name": "1st-Pouf",
+    "url": "https://1st-pouf.worksonmy.dev/",
+    "repo": "https://github.com/moji2002/1st-pouf",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/moji2002/1st-pouf/blob/main/LICENSE",
+    "author": "Mojtaba Beheshti",
+    "included": "registry.json 中的全部 71 个免费开源粉彩黏土风 shadcn 注册表条目（1 个 registry:style pouf.css、2 个 registry:lib tone 与 numberinput-math、40 个 Radix UI + CVA + Recharts 组件、28 个完整业务区块与页面模板）。",
+    "excluded": "无 Pro 档。文档站 www/ 与测试画廊外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Mojtaba Beheshti；视觉语言改编自 MIT 许可的 novusgfx/retro-design-system（39-claymorphism）。"
   }
 ]

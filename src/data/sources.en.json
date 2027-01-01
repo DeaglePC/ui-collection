@@ -228,5 +228,20 @@
     "All 38 sci-fi HUD and cockpit components from packages/react/src/ (10 Controls including RadioGroup/Radio, 7 Overlays & Provider including Toast and MonohudProvider, 11 HUD displays, 5 Space/Scene components including WebGL2 Starfield, Cockpit/Wing, TacticalVolume, Hologram, and Tape, plus 5 Detail Primitives), bundled with @monohud/fx, @monohud/css, and @monohud/tokens.",
     "No paid tier. The demo app shell is excluded.",
     "Repository LICENSE, MIT. Copyright (c) 2026 Joshua Guo."
+  ],
+  "auraclash": [
+    "All 12 zero-dependency anime aura-clash Web Components from registry.json (<aura-button> through <aura-copy>), shipped alongside the modular shared runtime src/runtime.js, src/styles.css, src/all.js, and the 8-module WebGL2/Canvas2D + procedural Web Audio engine in src/engine/.",
+    "No paid tier. The aggregate all bundle and 9 MB external WAV sounds pack are documented in notices rather than duplicated as separate cards; live previews use the built-in procedural Web Audio synthesis fallback.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Justin Finkelman."
+  ],
+  "mose": [
+    "All 95 standalone open Shadow DOM Web Components from components/*.js synced with web/catalog.json and web/catalog.en.json (<motion-*>), preserving bilingual titles, descriptions, interaction hints, and full AI build prompts, bundled with the shared finish.js surface script and locally hosted lightweight media/font assets.",
+    "No paid tier. The docs shell and Cloudflare Worker wrapper are excluded; third-party photography, font, and icon attributions are preserved verbatim in LICENSES/Mose-NOTICES.txt.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Motion Kit contributors. NOTICES.txt documents CC0 1.0 Wikimedia/Unsplash photos, SIL OFL 1.1 Inter Tight, Lucide (ISC), Simple Icons (CC0 1.0), Lobe Icons (MIT), Kubai Icons (MIT), Feather Icons (MIT), and JSZip (MIT)."
+  ],
+  "firstpouf": [
+    "All 71 free open-source claymorphism shadcn registry items from registry.json (1 registry:style pouf.css, 2 registry:lib modules tone and numberinput-math, 40 Radix UI + CVA + Recharts registry:ui components, and 28 complete registry:block workspaces/templates).",
+    "No paid tier. The www/ docs site and gallery test harness are excluded.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Mojtaba Beheshti. Visual language adapted from MIT-licensed novusgfx/retro-design-system (39-claymorphism)."
   ]
 }

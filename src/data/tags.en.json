@@ -173,5 +173,11 @@
   "纸感": "paper",
   "科幻 HUD": "sci-fi HUD",
   "驾驶舱": "cockpit",
-  "3D 线框": "3D wireframe"
+  "3D 线框": "3D wireframe",
+  "气场特效": "aura VFX",
+  "格斗": "fighting game",
+  "黏土拟态": "claymorphism",
+  "粉彩": "pastel",
+  "设计令牌": "design tokens",
+  "动效组件": "motion widget"
 }
