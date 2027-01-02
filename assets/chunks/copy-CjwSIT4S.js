@@ -1,0 +1,1 @@
+import{j as o,_ as t}from"./client-C42KW-Vk.js";import{A as r}from"./runner-CWF-nAnV.js";const a=()=>t(()=>import("./copy-xUJ3J_dP.js"),[],import.meta.url);function s(){return o.jsx(r,{slug:"copy",markup:'<aura-copy id="el" text="gh repo clone finktheartist/aura-clash-ui" demo status></aura-copy>',loadControl:a})}export{s as default};

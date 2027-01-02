@@ -1,0 +1,1 @@
+import{r}from"./client-C42KW-Vk.js";let t=null;const a=()=>{if(t!==null)return t;try{const e=document.createElement("canvas"),n={failIfMajorPerformanceCaveat:!0};t=e.getContext("webgl2",n)!==null||e.getContext("webgl",n)!==null}catch{t=!1}return t},c=()=>()=>{},o=()=>a(),s=()=>null,u=()=>r.useSyncExternalStore(c,o,s);export{u};

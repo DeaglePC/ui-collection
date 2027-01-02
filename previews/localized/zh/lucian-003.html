@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长按删除按钮 · Lucian</title>
+<!-- Lucian UX/UI Prompt · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ -->
+<style>
+
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+
+html,body{margin:0;min-height:100%;background:var(--ux-page);}
+body{display:grid;place-items:center;padding:28px 16px;}
+</style>
+</head>
+<body class="ux">
+
+
+
+<style>
+.u003{position:relative;width:320px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.u003-file{display:flex;align-items:center;gap:14px;width:268px;padding:14px 16px;border-radius:18px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 18px 30px -22px var(--ux-shadow-strong);transform-origin:50% 100%;transition:transform .7s var(--ux-spring),opacity .5s var(--ux-ease),filter .5s var(--ux-ease)}
+.u003-ic{width:40px;height:46px;border-radius:9px;flex:none;position:relative;background:linear-gradient(160deg,#A48BFF,#6A57F2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.u003-ic::after{content:"FIG";position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#fff}
+.u003-ic::before{content:"";position:absolute;right:0;top:0;width:12px;height:12px;border-radius:0 9px 0 6px;background:rgba(255,255,255,.35)}
+.u003-file b{display:block;font-size:15px;font-weight:680;letter-spacing:-.02em}
+.u003-file small{display:block;margin-top:3px;font-size:12.5px;color:var(--ux-ink-3)}
+.u003-file.is-gone{transform:translateY(18px) scale(.55) rotate(-6deg);opacity:0;filter:blur(6px)}
+.u003-row{position:relative;height:64px;width:268px}
+.u003-btn{--p:0;position:absolute;inset:0;border:0;border-radius:999px;padding:0;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--ux-danger) 12%,var(--ux-surface));color:var(--ux-danger);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ux-danger) 40%,transparent);touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .5s var(--ux-spring),opacity .4s var(--ux-ease),width .6s var(--ux-ease)}
+.u003-btn:focus-visible{outline:2px solid var(--ux-danger);outline-offset:4px}
+.u003-lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.u003-lab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.u003-fill{position:absolute;inset:0;background:var(--ux-danger);color:var(--ux-accent-ink);clip-path:inset(0 calc(100% - var(--p) * 100%) 0 0 round 999px)}
+.u003-btn.is-holding{transform:scale(.97);animation:u003-shake .12s linear infinite;animation-play-state:var(--shake,paused)}
+@keyframes u003-shake{0%,100%{translate:0 0}25%{translate:-.6px .3px}75%{translate:.6px -.3px}}
+.u003-btn.is-gone{opacity:0;transform:scale(.9);pointer-events:none}
+.u003-done{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 22px;border-radius:999px;background:var(--ux-ink);color:var(--ux-page);opacity:0;transform:translateY(10px) scale(.96);pointer-events:none;transition:opacity .4s var(--ux-ease),transform .6s var(--ux-spring)}
+.u003-done span{font-size:15px;font-weight:650}
+.u003-undo{height:46px;padding:0 18px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ux-page) 16%,transparent);color:inherit;font-size:14.5px;font-weight:700;transition:background-color .3s var(--ux-ease),transform .4s var(--ux-spring)}
+.u003-undo:hover{background:color-mix(in srgb,var(--ux-page) 26%,transparent)}
+.u003-undo:active{transform:scale(.94)}
+.u003-done.is-on{opacity:1;transform:none;pointer-events:auto}
+</style>
+<div class="ux u003">
+  <div class="u003-file">
+    <span class="u003-ic" aria-hidden="true"></span>
+    <span><b>品牌设计稿 v3.fig</b><small>48.2 MB · 昨天修改</small></span>
+  </div>
+  <div class="u003-row">
+    <button class="u003-btn" type="button" aria-label="长按品牌设计稿 v3.fig 删除">
+      <span class="u003-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>长按删除</span>
+      <span class="u003-lab u003-fill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>长按删除</span>
+    </button>
+    <div class="u003-done" role="status">
+      <span>文件已删除</span>
+      <button class="u003-undo" type="button">撤销</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var btn = root.querySelector('.u003-btn');
+  var file = root.querySelector('.u003-file');
+  var done = root.querySelector('.u003-done');
+  var undo = root.querySelector('.u003-undo');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOLD = 1200;
+  var p = 0, raf = 0, last = 0, holding = false, finished = false;
+
+  function set(v) { p = v; btn.style.setProperty('--p', v.toFixed(4)); }
+
+  function tick(now) {
+    if (!root.isConnected) return;
+    var dt = now - (last || now);
+    last = now;
+    if (holding) set(Math.min(1, p + dt / HOLD));
+    else set(Math.max(0, p - dt / (HOLD / 2.4)));
+    btn.style.setProperty('--shake', holding && p > 0.55 && !rm ? 'running' : 'paused');
+    if (p >= 1 && holding) { complete(); return; }
+    if (holding || p > 0) raf = requestAnimationFrame(tick);
+    else { raf = 0; last = 0; }
+  }
+  function start() {
+    if (finished) return;
+    holding = true;
+    btn.classList.add('is-holding');
+    if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
+  }
+  function stop() {
+    holding = false;
+    btn.classList.remove('is-holding');
+    if (!raf && p > 0) raf = requestAnimationFrame(tick);
+  }
+  function complete() {
+    holding = false; finished = true; raf = 0; last = 0;
+    btn.classList.remove('is-holding');
+    file.classList.add('is-gone');
+    btn.classList.add('is-gone');
+    btn.setAttribute('tabindex', '-1');
+    done.classList.add('is-on');
+    undo.focus({ preventScroll: true });
+  }
+  function restore() {
+    finished = false;
+    set(0);
+    file.classList.remove('is-gone');
+    btn.classList.remove('is-gone');
+    btn.removeAttribute('tabindex');
+    done.classList.remove('is-on');
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('pointerdown', function (e) { if (e.button === 0) { btn.setPointerCapture(e.pointerId); start(); } });
+  btn.addEventListener('pointerup', stop);
+  btn.addEventListener('pointercancel', stop);
+  btn.addEventListener('lostpointercapture', stop);
+  btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  btn.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); }
+  });
+  btn.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') stop(); });
+  btn.addEventListener('blur', stop);
+  btn.addEventListener('click', function (e) { e.preventDefault(); });
+  undo.addEventListener('click', restore);
+})();
+</script>
+
+<script src="../../_fit.js"></script>
+</body>
+</html>

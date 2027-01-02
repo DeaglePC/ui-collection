@@ -1,0 +1,1 @@
+import{j as o,_ as r}from"./client-C42KW-Vk.js";import{A as t}from"./runner-CWF-nAnV.js";const a=()=>r(()=>import("./dropzone-CouyVVjL.js"),[],import.meta.url);function p(){return o.jsx(t,{slug:"dropzone",markup:'<aura-dropzone id="el" label="Drop your build" accept=".zip" demo status></aura-dropzone>',loadControl:a})}export{p as default};

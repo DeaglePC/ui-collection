@@ -1,0 +1,1 @@
+import{r as e,j as t}from"./client-C42KW-Vk.js";import{S as s}from"./stick-Bgxoa62y.js";import"../synthkit.js";import"./stage-i18n-CrbE8SK_.js";import"./clsx-B-dksMZM.js";import"./bundle-mjs-BMYCqTks.js";function a(){const[r,o]=e.useState({x:0,y:0});return t.jsx(s,{label:"XY",value:r,onValueChange:o})}function c(){return t.jsx(a,{})}export{c as default};

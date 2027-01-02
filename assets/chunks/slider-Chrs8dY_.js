@@ -1,0 +1,1 @@
+import{j as r,_ as a}from"./client-C42KW-Vk.js";import{A as o}from"./runner-CWF-nAnV.js";const t=()=>a(()=>import("./slider-Cl-ySX0j.js"),[],import.meta.url);function s(){return r.jsx(o,{slug:"slider",markup:'<aura-slider id="el" value="50" label="Balance" demo status></aura-slider>',loadControl:t})}export{s as default};

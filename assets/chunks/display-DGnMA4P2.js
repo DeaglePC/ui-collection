@@ -1,0 +1,1 @@
+import{j as i}from"./client-C42KW-Vk.js";function e({label:a,aspect:t="16 / 10",children:s}){return i.jsxs("figure",{"data-kit":"display",children:[i.jsx("div",{"data-kit":"display-bezel",children:i.jsx("div",{"data-kit":"display-screen",style:t==="auto"?void 0:{aspectRatio:t},children:s})}),a&&i.jsx("figcaption",{"data-kit":"display-label",children:a})]})}export{e as D};

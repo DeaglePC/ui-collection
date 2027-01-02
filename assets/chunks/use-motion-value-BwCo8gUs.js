@@ -1,0 +1,1 @@
+import{r as t}from"./client-C42KW-Vk.js";import{u as a,M as r}from"./MotionConfigContext-aYp2F--C.js";import{m as u}from"./is-motion-value-Dc6ulDTj.js";function m(o){const e=a(()=>u(o)),{isStatic:s}=t.useContext(r);if(s){const[,n]=t.useState(o);t.useEffect(()=>e.on("change",n),[])}return e}export{m as u};

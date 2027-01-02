@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";function l({children:e,className:r="",pad:t=!0}){return a.jsx("div",{className:`h-full w-full flex items-center justify-center ${t?"demo-padding":""} ${r}`,style:{color:"#f6f7f9",colorScheme:"dark",background:"radial-gradient(80% 70% at 50% 0%, #14161c 0%, #060709 70%)"},children:e})}export{l as S};

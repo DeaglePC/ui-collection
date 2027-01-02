@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as o}from"./runner-DC18bGyo.js";const u='<sakuga-copy id="el" value="npm i sakuga-vfx"></sakuga-copy>';function p(){return a.jsx(o,{slug:"copy",markup:u})}export{p as default};

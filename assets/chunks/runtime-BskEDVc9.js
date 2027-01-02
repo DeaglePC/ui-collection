@@ -1,0 +1,1 @@
+import{r as u,_ as n}from"./client-C42KW-Vk.js";import"../wizardcn.js";function s(){const r=u.useRef(null);return u.useEffect(()=>{let e=!0;return n(async()=>{const{spark:t}=await import("./charm-light-Dd2WocXn.js");return{spark:t}},[],import.meta.url).then(({spark:t})=>{e&&(r.current=t)}),()=>{e=!1,r.current=null}},[]),r}export{s as u};

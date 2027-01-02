@@ -1,0 +1,1 @@
+import{j as t,_ as o}from"./client-C42KW-Vk.js";import{A as r}from"./runner-CWF-nAnV.js";const a=()=>o(()=>import("./button-CRMgIGsw.js"),[],import.meta.url);function s(){return t.jsx(r,{slug:"button",markup:'<aura-button id="el" label="Unleash" demo status></aura-button>',loadControl:a})}export{s as default};

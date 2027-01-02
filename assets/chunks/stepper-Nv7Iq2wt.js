@@ -1,0 +1,1 @@
+import{j as e}from"./client-C42KW-Vk.js";import{S as s}from"./runner-DC18bGyo.js";const t='<sakuga-stepper id="el" value="4"></sakuga-stepper>';function p(){return e.jsx(s,{slug:"stepper",markup:t})}export{p as default};

@@ -1,0 +1,1 @@
+import{j as e}from"./client-C42KW-Vk.js";function s({legend:t,children:d}){return e.jsxs("fieldset",{"data-kit":"fieldset",children:[e.jsx("legend",{"data-kit":"legend",children:t}),e.jsx("div",{"data-kit":"fieldset-body",children:d})]})}export{s as F};

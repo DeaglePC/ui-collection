@@ -1,0 +1,1 @@
+import{j as o}from"./client-C42KW-Vk.js";import{S as a}from"./runner-DC18bGyo.js";const r='<sakuga-popover id="el" label="Actions"></sakuga-popover>';function t(){return o.jsx(a,{slug:"popover",markup:r})}export{t as default};

@@ -1,0 +1,1 @@
+import{r}from"./client-C42KW-Vk.js";import{M as a}from"./MotionConfigContext-aYp2F--C.js";import{f as u,c}from"./frame-DYvwsQad.js";function x(e){const t=r.useRef(0),{isStatic:i}=r.useContext(a);r.useEffect(()=>{if(i)return;const n=({timestamp:o,delta:s})=>{t.current||(t.current=o),e(o-t.current,s)};return u.update(n,!0),()=>c(n)},[e])}export{x as u};

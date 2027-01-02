@@ -1,0 +1,1 @@
+import{c as t}from"./clsx-B-dksMZM.js";import{e as a}from"./bundle-mjs-BMYCqTks.js";const r=a({extend:{theme:{text:["display-xl","display-lg","display-md","micro","caption"],shadow:["hard","hard-hover"],tracking:["label","button"],ease:["step-2","step-3","step-12"]}}});function i(...e){return r(t(e))}export{i as c};

@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{A as o}from"./ascii-box-BqWvvpbY.js";import"./utils-RgIVz3bh.js";import"./stage-i18n-CrbE8SK_.js";import"./clsx-B-dksMZM.js";import"./bundle-mjs-BMYCqTks.js";import"./style-CHgla1Oe.js";function n(){return t.jsx("div",{className:"stage",children:t.jsx(o,{})})}export{n as default};

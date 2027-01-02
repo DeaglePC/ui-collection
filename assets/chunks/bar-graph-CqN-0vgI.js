@@ -1,0 +1,1 @@
+import{j as r}from"./client-C42KW-Vk.js";function m({values:a,label:t,segments:s=18}){return r.jsx("div",{"data-kit":"bar-graph",role:"img","aria-label":t,style:{"--columns":a.length,"--segments":s},children:a.map((e,i)=>r.jsx("span",{"data-kit":"bar-graph-bar",style:{"--v":Math.min(1,Math.max(0,e))}},i))})}export{m as B};

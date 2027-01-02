@@ -1,0 +1,1 @@
+import{j as e}from"./client-C42KW-Vk.js";import{S as s}from"./runner-DC18bGyo.js";const t='<sakuga-segmented id="el" options="All,FX,Genga,UI"></sakuga-segmented>';function n(){return e.jsx(s,{slug:"segmented",markup:t})}export{n as default};

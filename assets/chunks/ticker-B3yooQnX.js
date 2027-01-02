@@ -1,0 +1,1 @@
+const t=new Set;let a=0,n=0;function i(e){const o=Math.min(Math.max(e-n,0)/1e3,.1);n=e;for(const r of t)r(o)===!1&&t.delete(r);a=t.size?requestAnimationFrame(i):0}function f(e){return t.add(e),a||(n=performance.now(),a=requestAnimationFrame(i)),()=>{t.delete(e)}}export{f as p};

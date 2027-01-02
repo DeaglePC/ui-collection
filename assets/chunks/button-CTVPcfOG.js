@@ -1,0 +1,1 @@
+import{j as n}from"./client-C42KW-Vk.js";import{B as r}from"./button-YjiGQIZu.js";function d({tone:t="secondary",round:o,...a}){return n.jsx(r,{"data-kit":"button","data-tone":t,"data-shape":o?"round":void 0,...a})}export{d as B};

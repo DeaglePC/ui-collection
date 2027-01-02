@@ -1,0 +1,1 @@
+import{j as s}from"./client-C42KW-Vk.js";import"../wizardcn.js";function i({children:e,align:t="start",tone:a="default"}){return s.jsx("div",{className:"spellwork-ui",style:{display:"flex",justifyContent:t==="start"?"flex-start":"flex-end"},children:s.jsx("div",{className:"sw-surface sw-bubble","data-tone":a,"data-align":t,children:e})})}export{i as S};

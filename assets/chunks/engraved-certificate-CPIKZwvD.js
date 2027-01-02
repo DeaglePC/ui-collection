@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{EngravedCertificate as r}from"./NeuformCraftEffects-V0zfvBX5.js";function o(){return t.jsx(r,{style:{width:"100%",height:"100%"}})}export{o as default};

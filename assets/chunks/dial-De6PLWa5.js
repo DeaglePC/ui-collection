@@ -1,0 +1,1 @@
+import{r as e,j as t}from"./client-C42KW-Vk.js";import{D as m}from"./dial-bShB0e6H.js";import"../synthkit.js";import"./stage-i18n-CrbE8SK_.js";import"./clsx-B-dksMZM.js";import"./bundle-mjs-BMYCqTks.js";function a(){const[o,r]=e.useState(120);return t.jsx(m,{label:"Tempo",min:60,max:200,value:o,onValueChange:r})}function l(){return t.jsx(a,{})}export{l as default};

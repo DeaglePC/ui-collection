@@ -1,0 +1,1 @@
+import{j as s}from"./client-C42KW-Vk.js";import{S as o}from"./runner-DC18bGyo.js";const r='<sakuga-progress id="el" demo label="Loading"></sakuga-progress>';function t(){return s.jsx(o,{slug:"progress",markup:r})}export{t as default};

@@ -1,0 +1,1 @@
+window.__YJ=window.__YJ||{};window.__YJ["scrolltide-otis"]={"noticeEn":"For reference only. Redistribution rights have not been verified. No source, prompts or screenshots have been copied.","files":[],"prompt":"","originalUrl":"https://www.scrolltide.co/","install":"","notice":"仅链接，未确认可再分发。本站不收录其源码、提示词或截图。"};

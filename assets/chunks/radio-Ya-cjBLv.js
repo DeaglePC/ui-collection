@@ -1,0 +1,1 @@
+import{j as o,_ as r}from"./client-C42KW-Vk.js";import{A as a}from"./runner-CWF-nAnV.js";const t=()=>r(()=>import("./radio-BWpPhDm-.js"),[],import.meta.url);function i(){return o.jsx(a,{slug:"radio",markup:'<aura-radio id="el" value="Volt" demo status></aura-radio>',loadControl:t})}export{i as default};

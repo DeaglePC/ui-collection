@@ -1,0 +1,1 @@
+import{j as e}from"./client-C42KW-Vk.js";import{I as o,d as b}from"./field-DQz56pNr.js";function m({label:i,hint:s,error:a,id:d,"aria-describedby":t,...n}){return e.jsx(o,{id:d,label:i,hint:s,error:a,children:r=>e.jsx("input",{...r,...n,"aria-describedby":b(r["aria-describedby"],t)})})}export{m as S};

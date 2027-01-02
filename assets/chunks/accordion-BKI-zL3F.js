@@ -1,0 +1,1 @@
+import{j as o}from"./client-C42KW-Vk.js";import{S as a}from"./runner-DC18bGyo.js";const r='<sakuga-accordion id="el" heading="Tool trace · 3 steps"></sakuga-accordion>';function n(){return o.jsx(a,{slug:"accordion",markup:r})}export{n as default};

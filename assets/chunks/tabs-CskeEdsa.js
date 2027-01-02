@@ -1,0 +1,1 @@
+import{j as t,_ as a}from"./client-C42KW-Vk.js";import{A as r}from"./runner-CWF-nAnV.js";const e=()=>a(()=>import("./tabs-Cxp-VI8x.js"),[],import.meta.url);function i(){return t.jsx(r,{slug:"tabs",markup:'<aura-tabs id="el" tabs="Overview|Specs|Reviews" panels="First panel text|Second|Third" demo status></aura-tabs>',loadControl:e})}export{i as default};

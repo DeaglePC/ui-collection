@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{S as a}from"./runner-DC18bGyo.js";const o='<sakuga-notify-stack id="el"></sakuga-notify-stack>';function n(){return t.jsx(a,{slug:"notify-stack",markup:o})}export{n as default};

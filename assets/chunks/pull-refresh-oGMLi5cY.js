@@ -1,0 +1,1 @@
+import{j as r}from"./client-C42KW-Vk.js";import{S as s}from"./runner-DC18bGyo.js";const u='<sakuga-pull-refresh id="el"></sakuga-pull-refresh>';function o(){return r.jsx(s,{slug:"pull-refresh",markup:u})}export{o as default};

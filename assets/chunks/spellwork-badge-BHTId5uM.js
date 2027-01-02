@@ -1,0 +1,1 @@
+import{j as s}from"./client-C42KW-Vk.js";import"../wizardcn.js";function n({tone:a="neutral",children:e}){return s.jsx("span",{className:"spellwork-ui",children:s.jsx("span",{className:"sw-badge","data-tone":a,children:e})})}export{n as S};

@@ -1,0 +1,1 @@
+import{r as f,j as i}from"./client-C42KW-Vk.js";const c=f.forwardRef(function({variant:o="primary",size:t="md",className:n,type:r="button",...s},u){const a=["fui-btn",`fui-btn--${o}`,t!=="md"&&`fui-btn--${t}`,n].filter(Boolean).join(" ");return i.jsx("button",{ref:u,type:r,className:a,...s})});export{c as B};

@@ -1,0 +1,1 @@
+import{r as a}from"./client-C42KW-Vk.js";import{u as s}from"./formatErrorMessage-DQ4n_Lzh.js";import{u}from"./useStableCallback-DfVbovzI.js";function m(r,o){const t=a.useRef(r),e=u(o);s(()=>{t.current!==r&&e(t.current),t.current=r},[r,e])}export{m as u};

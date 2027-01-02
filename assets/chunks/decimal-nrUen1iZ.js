@@ -1,0 +1,1 @@
+function r(e){if(Number.isInteger(e))return 0;const[t,i="0"]=String(e).split("e");return Math.max(0,(t.split(".")[1]?.length??0)-Number(i))}function c(e,t){if(t===0)return e;const[i,n="0"]=String(e).split("e");return+`${i}e${Number(n)+t}`}export{r as g,c as s};

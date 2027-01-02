@@ -1,0 +1,1 @@
+import{j as r}from"./client-C42KW-Vk.js";import{S as i}from"./shell-693XFPdI.js";function a({icon:t,label:n,...e}){return r.jsx(i,{...e,round:!0,"aria-label":n,children:r.jsx("span",{"aria-hidden":"true",style:{display:"contents"},children:t})})}export{a as I};

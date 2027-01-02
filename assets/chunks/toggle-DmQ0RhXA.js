@@ -1,0 +1,1 @@
+import{j as o,_ as t}from"./client-C42KW-Vk.js";import{A as r}from"./runner-CWF-nAnV.js";const a=()=>t(()=>import("./toggle-Dwp-QsHt.js"),[],import.meta.url);function l(){return o.jsx(r,{slug:"toggle",markup:'<aura-toggle id="el" label="Turbo" demo status></aura-toggle>',loadControl:a})}export{l as default};

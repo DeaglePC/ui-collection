@@ -1,0 +1,1 @@
+import{j as r}from"./client-C42KW-Vk.js";import{S as t}from"./spellwork-toggle-NJCKc7Oe.js";import"../wizardcn.js";import"./stage-i18n-CrbE8SK_.js";function s(){return r.jsx(t,{defaultPressed:!0,children:"Pin report"})}export{s as default};

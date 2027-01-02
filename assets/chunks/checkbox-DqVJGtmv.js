@@ -1,0 +1,1 @@
+import{j as e}from"./client-C42KW-Vk.js";import{S as o}from"./runner-DC18bGyo.js";const a='<sakuga-checkbox id="el">Remember me</sakuga-checkbox>';function s(){return e.jsx(o,{slug:"checkbox",markup:a})}export{s as default};

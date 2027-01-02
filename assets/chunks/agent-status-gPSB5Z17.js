@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{S as a}from"./runner-DC18bGyo.js";const s='<sakuga-agent-status id="el"></sakuga-agent-status>';function e(){return t.jsx(a,{slug:"agent-status",markup:s})}export{e as default};

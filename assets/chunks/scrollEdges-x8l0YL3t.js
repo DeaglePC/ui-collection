@@ -1,0 +1,1 @@
+import{c as a}from"./clamp-DyuOe9kr.js";const i=1;function l(n,t){return Math.max(0,n-t)}function u(n,t){if(t<=0)return 0;const r=a(n,0,t),e=r,c=t-r,o=e<=i,s=c<=i;return o&&s?e<=c?0:t:o?0:s?t:r}export{i as S,l as g,u as n};

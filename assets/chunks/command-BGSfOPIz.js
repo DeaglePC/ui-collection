@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as m}from"./runner-DC18bGyo.js";const o='<sakuga-command id="el"></sakuga-command>';function u(){return a.jsx(m,{slug:"command",markup:o})}export{u as default};

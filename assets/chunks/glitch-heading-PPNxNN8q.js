@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{s as r}from"./stage-i18n-CrbE8SK_.js";import{G as s}from"./glitch-heading-BdXksEhj.js";import"./utils-5JFvjaPE.js";import"./clsx-B-dksMZM.js";import"./bundle-mjs-BMYCqTks.js";function l(){return t.jsx("div",{className:"cybr-stage",children:t.jsx(s,{className:"text-[3.125rem]",children:r?"Signal lost":"信号丢失"})})}export{l as default};

@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{S as o}from"./runner-DC18bGyo.js";const a='<sakuga-tooltip id="el" text="Helpful hint!"></sakuga-tooltip>';function i(){return t.jsx(o,{slug:"tooltip",markup:a})}export{i as default};

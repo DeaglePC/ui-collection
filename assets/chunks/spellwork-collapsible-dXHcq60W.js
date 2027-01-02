@@ -1,0 +1,1 @@
+import{j as e}from"./client-C42KW-Vk.js";import{S as i}from"./spellwork-collapsible-BtyJuvRY.js";import"../wizardcn.js";import"./stage-i18n-CrbE8SK_.js";function a(){return e.jsx("div",{className:"wz-specimen",children:e.jsx(i,{label:"View archivist notes",children:"Review the plate index before sealing the cabinet drawer."})})}export{a as default};

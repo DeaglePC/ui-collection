@@ -1,0 +1,1 @@
+import{j as o,_ as t}from"./client-C42KW-Vk.js";import{A as r}from"./runner-CWF-nAnV.js";const e=()=>t(()=>import("./checkbox-B1pYtp_y.js"),[],import.meta.url);function u(){return o.jsx(r,{slug:"checkbox",markup:'<aura-checkbox id="el" items="Lint|Test|Ship" demo status></aura-checkbox>',loadControl:e})}export{u as default};

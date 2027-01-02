@@ -1,0 +1,1 @@
+import{j as s}from"./client-C42KW-Vk.js";import{S as e}from"./runner-DC18bGyo.js";const a='<sakuga-swipe-deck id="el"></sakuga-swipe-deck>';function u(){return s.jsx(e,{slug:"swipe-deck",markup:a})}export{u as default};

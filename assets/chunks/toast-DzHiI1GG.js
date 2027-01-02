@@ -1,0 +1,1 @@
+import{j as t,_ as o}from"./client-C42KW-Vk.js";import{A as a}from"./runner-CWF-nAnV.js";const r=()=>o(()=>import("./toast-KvFnfV6a.js"),[],import.meta.url);function u(){return t.jsx(a,{slug:"toast",markup:'<aura-toast id="el" heading="Saved" demo status></aura-toast>',loadControl:r})}export{u as default};

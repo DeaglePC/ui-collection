@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as o}from"./runner-DC18bGyo.js";const s='<sakuga-sortable id="el"></sakuga-sortable>';function u(){return a.jsx(o,{slug:"sortable",markup:s})}export{u as default};

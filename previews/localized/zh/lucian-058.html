@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读进度文章卡 · Lucian</title>
+<!-- Lucian UX/UI Prompt · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ -->
+<style>
+
+:root{
+  color-scheme:light;
+  --ux-page:#F4F2EE;
+  --ux-surface:#FFFFFF;
+  --ux-surface-2:#F5F3EF;
+  --ux-surface-3:#EAE7E1;
+  --ux-ink:#16151B;
+  --ux-ink-2:#57535F;
+  --ux-ink-3:#8E8A97;
+  --ux-line:rgba(22,21,27,.09);
+  --ux-line-2:rgba(22,21,27,.17);
+  --ux-accent:#6A57F2;
+  --ux-accent-2:#2F8FE0;
+  --ux-accent-soft:rgba(106,87,242,.12);
+  --ux-accent-ink:#FFFFFF;
+  --ux-mint:#119C72;
+  --ux-warn:#D6731E;
+  --ux-danger:#D93A55;
+  --ux-glass:rgba(255,255,255,.58);
+  --ux-glass-line:rgba(255,255,255,.85);
+  --ux-shadow:rgba(40,30,80,.14);
+  --ux-shadow-strong:rgba(40,30,80,.3);
+  --ux-grad:linear-gradient(120deg,#7B61FF,#3D8BFF 55%,#1FB89A);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);
+  --ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ux-page:#07080D;
+    --ux-surface:#13141C;
+    --ux-surface-2:#1A1B25;
+    --ux-surface-3:#252632;
+    --ux-ink:#F4F0E8;
+    --ux-ink-2:rgba(244,240,232,.68);
+    --ux-ink-3:rgba(244,240,232,.42);
+    --ux-line:rgba(255,255,255,.08);
+    --ux-line-2:rgba(255,255,255,.16);
+    --ux-accent:#B7A4FF;
+    --ux-accent-2:#7DB4FF;
+    --ux-accent-soft:rgba(183,164,255,.15);
+    --ux-accent-ink:#0B0C12;
+    --ux-mint:#7EE8C0;
+    --ux-warn:#FFB26B;
+    --ux-danger:#FF7D8C;
+    --ux-glass:rgba(255,255,255,.07);
+    --ux-glass-line:rgba(255,255,255,.18);
+    --ux-shadow:rgba(0,0,0,.45);
+    --ux-shadow-strong:rgba(0,0,0,.72);
+    --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ux-page:#07080D;
+  --ux-surface:#13141C;
+  --ux-surface-2:#1A1B25;
+  --ux-surface-3:#252632;
+  --ux-ink:#F4F0E8;
+  --ux-ink-2:rgba(244,240,232,.68);
+  --ux-ink-3:rgba(244,240,232,.42);
+  --ux-line:rgba(255,255,255,.08);
+  --ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:#B7A4FF;
+  --ux-accent-2:#7DB4FF;
+  --ux-accent-soft:rgba(183,164,255,.15);
+  --ux-accent-ink:#0B0C12;
+  --ux-mint:#7EE8C0;
+  --ux-warn:#FFB26B;
+  --ux-danger:#FF7D8C;
+  --ux-glass:rgba(255,255,255,.07);
+  --ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);
+  --ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-grad:linear-gradient(120deg,#B7A4FF,#7DB4FF 55%,#A5F2D3);
+}
+
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ux,.ux *,.ux *::before,.ux *::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+
+html,body{margin:0;min-height:100%;background:var(--ux-page);}
+body{display:grid;place-items:center;padding:28px 16px;}
+</style>
+</head>
+<body class="ux">
+
+
+
+<style>
+.u058{position:relative;width:340px;height:500px;display:flex;flex-direction:column;border-radius:30px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
+.u058-bar{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--ux-grad);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:2}
+.u058-head{display:flex;align-items:center;gap:12px;padding:18px 18px 10px}
+.u058-head div{flex:1;min-width:0}
+.u058-head small{display:block;font-size:11.5px;font-weight:750;letter-spacing:.06em;color:var(--ux-ink-3)}
+.u058-head b{display:block;margin-top:2px;font-size:16px;font-weight:800;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u058-ring{position:relative;width:48px;height:48px;flex:none}
+.u058-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.u058-ring circle{fill:none;stroke-width:4}
+.u058-ring .t{stroke:var(--ux-surface-3)}
+.u058-ring .p{stroke:var(--ux-accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p,0) * 100);transition:stroke .4s}
+.u058-ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;transition:opacity .3s,transform .4s var(--ux-spring)}
+.u058-ring i{position:absolute;inset:0;display:grid;place-items:center;color:var(--ux-mint);opacity:0;transform:scale(.4);transition:opacity .3s,transform .5s var(--ux-spring)}
+.u058-ring i svg{width:22px;height:22px;transform:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.u058.is-done .u058-ring .p{stroke:var(--ux-mint)}
+.u058.is-done .u058-ring span{opacity:0;transform:scale(.4)}
+.u058.is-done .u058-ring i{opacity:1;transform:none}
+.u058-toc{position:relative;display:flex;gap:4px;margin:0 14px 6px;padding:4px;border-radius:14px;background:var(--ux-surface-2)}
+.u058-pill{position:absolute;top:4px;bottom:4px;left:0;width:var(--w,60px);border-radius:10px;background:var(--ux-surface);box-shadow:0 2px 8px -4px var(--ux-shadow-strong);transform:translateX(var(--x,4px));transition:transform .45s var(--ux-spring),width .45s var(--ux-spring)}
+.u058-toc button{position:relative;flex:1;height:32px;border:0;padding:0;border-radius:10px;background:none;font-size:12.5px;font-weight:700;color:var(--ux-ink-3);transition:color .3s}
+.u058-toc button[aria-current="true"]{color:var(--ux-ink)}
+.u058-toc button:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u058-body{position:relative;flex:1;overflow-y:auto;padding:8px 20px 20px;scrollbar-width:thin;scrollbar-color:var(--ux-line-2) transparent;overscroll-behavior:contain}
+.u058-body:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-4px;border-radius:16px}
+.u058-body h4{margin:18px 0 6px;font-size:16px;font-weight:800;letter-spacing:-.03em;scroll-margin-top:8px}
+.u058-body h4:first-child{margin-top:6px}
+.u058-body p{margin:0 0 10px;font-size:14px;line-height:1.72;color:var(--ux-ink-2)}
+.u058-fig{height:120px;margin:12px 0;border-radius:18px;background:linear-gradient(130deg,#FFB547,#FF6B8B 50%,#7B61FF);position:relative;overflow:hidden}
+.u058-fig::after{content:"";position:absolute;width:120px;height:120px;right:-20px;top:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%)}
+.u058-end{margin-top:18px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--ux-mint) 12%,transparent);text-align:center;font-size:13.5px;font-weight:700;color:var(--ux-mint);transform:scale(.94);opacity:.4;transition:transform .5s var(--ux-spring),opacity .4s}
+.u058.is-done .u058-end{transform:none;opacity:1}
+</style>
+<div class="ux u058">
+  <span class="u058-bar" aria-hidden="true"></span>
+  <div class="u058-head"><div><small>DESIGN NOTE · 4分</small><b>好的转场让人忘记等待</b></div><span class="u058-ring" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="t" cx="24" cy="24" r="20"/><circle class="p" cx="24" cy="24" r="20" pathLength="100"/></svg><span aria-hidden="true">0%</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"/></svg></i></span></div>
+  <nav class="u058-toc" aria-label="目录"><span class="u058-pill" aria-hidden="true"></span></nav>
+  <div class="u058-body" tabindex="0" aria-label="正文">
+    <h4>引言</h4>
+    <p>按下按钮后毫无反应的 0.3秒比想象中更漫长. 人们会把短暂的静止当成 ‘故障’的征兆.</p>
+    <p>所以好的过渡会先给出回应，随后展示结果. 只要按下时就有变化，等待就不再漫长.</p>
+    <h4>三条原则</h4>
+    <p>第一，从触碰的位置开始. 第二，只让发生变化的部分移动. 第三，停下时稍微越过终点再弹回来.</p>
+    <div class="u058-fig" aria-hidden="true"></div>
+    <p>遵循这三条原则，界面就会柔和许多. 第三条尤其能带来真实的重量感.</p>
+    <h4>实际案例</h4>
+    <p>加入购物车时，如果商品飞向图标，用户的视线就会跟着它走. 这样比只改变数字更不容易误操作.</p>
+    <p>切换标签时，滑动的高亮会留下清晰的移动轨迹. 这能帮助用户保持方向感.</p>
+    <p>删除列表项时也一样. 如果下面的项目慢慢填补空位，人们自然就能看出什么被移除了.</p>
+    <h4>小结</h4>
+    <p>过渡能解释界面中发生的事. 它用最简短的方式告诉人们，什么去了哪里.</p>
+    <p>太长会让人等待，太短则看不清. 多数情况下， 0.2秒到 0.5秒之间就很合适.</p>
+    <p>对于希望减少动态效果的人，也要用静态方式传达同样的信息. 这样才是好的过渡.</p>
+    <div class="u058-end">已读完 · 为你推荐下一篇</div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var body = root.querySelector('.u058-body'), toc = root.querySelector('.u058-toc'), pill = root.querySelector('.u058-pill');
+  var ring = root.querySelector('.u058-ring'), pct = ring.querySelector('span');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hs = Array.prototype.slice.call(body.querySelectorAll('h4'));
+  var btns = hs.map(function (h, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = ['引言', '原则', '案例', '小结'][i];
+    b.setAttribute('aria-label', h.textContent + '(处)跳转');
+    b.addEventListener('click', function () { body.scrollTo({ top: h.offsetTop - 8, behavior: rm ? 'auto' : 'smooth' }); });
+    toc.appendChild(b);
+    return b;
+  });
+  var act = -1;
+  function mark(i) {
+    if (i === act) return;
+    act = i;
+    btns.forEach(function (b, k) { b.setAttribute('aria-current', String(k === i)); });
+    pill.style.setProperty('--x', btns[i].offsetLeft + 'px');
+    pill.style.setProperty('--w', btns[i].offsetWidth + 'px');
+  }
+
+  function sync() {
+    var max = body.scrollHeight - body.clientHeight, p = max > 0 ? Math.min(1, body.scrollTop / max) : 1;
+    root.style.setProperty('--p', p.toFixed(4));
+    ring.style.setProperty('--p', p.toFixed(4));
+    pct.textContent = Math.round(p * 100) + '%';
+    ring.setAttribute('aria-valuenow', Math.round(p * 100));
+    root.classList.toggle('is-done', p > 0.985);
+    var i = 0;
+    hs.forEach(function (h, k) { if (h.offsetTop - 60 <= body.scrollTop) i = k; });
+    if (p > 0.985) i = hs.length - 1;
+    mark(i);
+  }
+  body.addEventListener('scroll', sync, { passive: true });
+  sync();
+  if (window.ResizeObserver) new ResizeObserver(function () { var a = act; act = -1; mark(a); }).observe(toc);
+})();
+</script>
+
+<script src="../../_fit.js"></script>
+</body>
+</html>

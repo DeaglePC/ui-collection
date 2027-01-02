@@ -1,0 +1,1 @@
+import{j as r,_ as t}from"./client-C42KW-Vk.js";import{A as e}from"./runner-CWF-nAnV.js";const o=()=>t(()=>import("./meter-CePEPH9H.js"),[],import.meta.url);function u(){return r.jsx(e,{slug:"meter",markup:'<aura-meter id="el" value="0" label="Upload" demo status></aura-meter>',loadControl:o})}export{u as default};

@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{S as e}from"./spellwork-bubble-KBWQbE86.js";import"../wizardcn.js";import"./stage-i18n-CrbE8SK_.js";function s(){return t.jsxs("div",{className:"wz-specimen",children:[t.jsx(e,{children:"Is the north observatory open tonight?"}),t.jsx(e,{align:"end",tone:"muted",children:"Only until midnight."})]})}export{s as default};

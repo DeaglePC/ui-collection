@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as t}from"./runner-DC18bGyo.js";const u='<sakuga-input id="el" label="Name" placeholder="Type something"></sakuga-input>';function s(){return a.jsx(t,{slug:"input",markup:u})}export{s as default};

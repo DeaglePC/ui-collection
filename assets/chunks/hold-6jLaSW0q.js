@@ -1,0 +1,1 @@
+import{j as o,_ as t}from"./client-C42KW-Vk.js";import{A as r}from"./runner-CWF-nAnV.js";const a=()=>t(()=>import("./hold-BUV_Fazk.js"),[],import.meta.url);function u(){return o.jsx(r,{slug:"hold",markup:'<aura-hold id="el" label="Hold to delete" demo status></aura-hold>',loadControl:a})}export{u as default};

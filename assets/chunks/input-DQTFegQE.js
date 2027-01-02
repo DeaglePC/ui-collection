@@ -1,0 +1,1 @@
+import{j as o,_ as t}from"./client-C42KW-Vk.js";import{A as a}from"./runner-CWF-nAnV.js";const r=()=>t(()=>import("./input-BoXk7fCS.js"),[],import.meta.url);function m(){return o.jsx(a,{slug:"input",markup:'<aura-input id="el" placeholder="Type a command" label="Command" demo status></aura-input>',loadControl:r})}export{m as default};

@@ -1,0 +1,1 @@
+import{j as o}from"./client-C42KW-Vk.js";import{S as t}from"./runner-DC18bGyo.js";const a='<sakuga-toggle id="el" label="Notifications"></sakuga-toggle>';function g(){return o.jsx(t,{slug:"toggle",markup:a})}export{g as default};

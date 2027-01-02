@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as o}from"./runner-DC18bGyo.js";const e='<sakuga-dialog id="el" heading="Deploy release?"></sakuga-dialog>';function t(){return a.jsx(o,{slug:"dialog",markup:e})}export{t as default};

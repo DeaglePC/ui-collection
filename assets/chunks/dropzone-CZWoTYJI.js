@@ -1,0 +1,1 @@
+import{j as o}from"./client-C42KW-Vk.js";import{S as r}from"./runner-DC18bGyo.js";const a='<sakuga-dropzone id="el"></sakuga-dropzone>';function u(){return o.jsx(r,{slug:"dropzone",markup:a})}export{u as default};

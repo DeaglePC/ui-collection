@@ -1,0 +1,1 @@
+import{j as r}from"./client-C42KW-Vk.js";import{P as t}from"./progress-bar-DL1HT-uZ.js";import"./utils-RgIVz3bh.js";import"./stage-i18n-CrbE8SK_.js";import"./clsx-B-dksMZM.js";import"./bundle-mjs-BMYCqTks.js";import"./motion-DMKXV-Zk.js";import"./style-CHgla1Oe.js";function u(){return r.jsx("div",{className:"stage",children:r.jsx(t,{})})}export{u as default};

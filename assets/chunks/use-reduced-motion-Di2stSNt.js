@@ -1,0 +1,1 @@
+import{r}from"./client-C42KW-Vk.js";const n="(prefers-reduced-motion: reduce)";function c(){return r.useSyncExternalStore(o,()=>window.matchMedia(n).matches,()=>!1)}function o(e){const t=window.matchMedia(n);return t.addEventListener("change",e),()=>t.removeEventListener("change",e)}export{c as u};

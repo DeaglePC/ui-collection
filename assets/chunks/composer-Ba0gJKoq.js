@@ -1,0 +1,1 @@
+import{j as o}from"./client-C42KW-Vk.js";import{S as s}from"./runner-DC18bGyo.js";const a='<sakuga-composer id="el" placeholder="Ask anything..."></sakuga-composer>';function t(){return o.jsx(s,{slug:"composer",markup:a})}export{t as default};

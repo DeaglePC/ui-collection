@@ -1,0 +1,1 @@
+import{r as t}from"./client-C42KW-Vk.js";import{N as e}from"./useRenderElement-IbNFTxHr.js";const s=t.createContext({controlId:void 0,registerControlId:e,resetControlId:e,labelId:void 0,setLabelId:e,messageIds:[],setMessageIds:e,getDescriptionProps:o=>o});function n(){return t.useContext(s)}export{s as L,n as u};

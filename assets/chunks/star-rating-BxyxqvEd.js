@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as t}from"./runner-DC18bGyo.js";const r='<sakuga-star-rating id="el"></sakuga-star-rating>';function u(){return a.jsx(t,{slug:"star-rating",markup:r})}export{u as default};

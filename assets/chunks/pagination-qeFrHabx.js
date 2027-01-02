@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{J as o}from"./runner-XphFu0Db.js";import"./stage-i18n-CrbE8SK_.js";const a='<jelly-pagination total="12" page="3"></jelly-pagination>';function r(){return t.jsx(o,{slug:"pagination",markup:a})}export{r as default};

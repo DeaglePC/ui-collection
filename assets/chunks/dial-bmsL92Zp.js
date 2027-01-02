@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as u}from"./runner-DC18bGyo.js";const o='<sakuga-dial id="el" value="0.4"></sakuga-dial>';function r(){return a.jsx(u,{slug:"dial",markup:o})}export{r as default};

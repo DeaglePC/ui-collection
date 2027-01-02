@@ -1,0 +1,1 @@
+import{j as o}from"./client-C42KW-Vk.js";import{S as t}from"./runner-DC18bGyo.js";const a='<sakuga-hold-button id="el" label="Hold to deploy" done-label="Deployed"></sakuga-hold-button>';function e(){return o.jsx(t,{slug:"hold-button",markup:a})}export{e as default};

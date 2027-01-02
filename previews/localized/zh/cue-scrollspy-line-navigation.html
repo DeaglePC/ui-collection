@@ -1,0 +1,331 @@
+<!-- /**
+ * Cue Kit / Cue Foundations · Scrollspy Line Navigation
+ * MIT License · Copyright (c) 2026 Alok Srivastava (Cue)
+ * https://kit.cuedesign.space/components/scrollspy-line-navigation
+ * https://github.com/aloksivastava1025-prog/cue-foundations
+ */ -->
+<!-- /**
+ * Cue Foundations · Scrollspy Line Navigation
+ * ────────────────────────────────────────────
+ * A fixed left-side nav of expanding line indicators that track scroll position and trigger custom eased smooth-scrolling to blog sections.
+ *
+ * The full AI prompt used to design this lives at:
+ *   lib/prompts/scrollspy-line-navigation.md
+ *
+ * Awwwards-tier premium version → https://cuedesign.space/component/cue084
+ *
+ * Original Cue ID: cue084
+ * Category: Navigation
+ * ────────────────────────────────────────────
+ */ -->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>滚动指示线导航 · Cue Kit</title>
+    <!-- Premium Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.8;
+        }
+
+        /* --- Left Side Line Navigation --- */
+        .side-nav {
+            position: fixed;
+            left: 6vw;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .nav-line {
+            display: flex;
+            align-items: center;
+            width: 40px; /* Massive hit area for easy clicking */
+            height: 24px; /* Massive hit area for easy clicking */
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+        }
+
+        /* The actual visible line */
+        .nav-line::before {
+            content: '';
+            display: block;
+            width: 8px; /* Small inactive visual */
+            height: 2px;
+            background-color: #e0e0e0;
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Hover effect */
+        .nav-line:hover::before {
+            width: 14px;
+            background-color: #999;
+        }
+
+        /* Active State (The section currently in view) */
+        .nav-line.active::before {
+            width: 22px; /* Active line size */
+            background-color: #111;
+        }
+        
+        /* Optional: Tooltip on hover */
+        .nav-line::after {
+            content: attr(data-title);
+            position: absolute;
+            left: 36px;
+            top: 50%;
+            transform: translateY(-50%) translateX(-10px);
+            opacity: 0;
+            pointer-events: none;
+            font-size: 12px;
+            font-weight: 500;
+            color: #555;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-line:hover::after {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        /* --- Blog Content Layout --- */
+        .blog-container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 20px 120px 20px;
+        }
+
+        /* Blog Header */
+        .blog-header {
+            margin-bottom: 60px;
+        }
+
+        .blog-header img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .blog-header .caption {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Sections */
+        .blog-section {
+            padding: 60px 0;
+            /* Minimum height to ensure scrolling is required to see the effect */
+            min-height: 70vh; 
+            scroll-margin-top: 100px; /* Ensures clicking link doesn't stick heading to absolute top */
+        }
+
+        .blog-section h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #111;
+            letter-spacing: -0.5px;
+        }
+
+        .blog-section p {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 22px;
+            line-height: 1.85;
+            letter-spacing: -0.2px;
+            text-align: justify; /* Gives it that blocky blog feel */
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .side-nav {
+                left: 2vw;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* Hide line nav on mobile, use a different pattern if needed */
+            .side-nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Left Line Navigation -->
+    <nav class="side-nav">
+        <!-- href matches section id, data-title is for tooltip -->
+        <a href="#chapter-1" class="nav-line active" data-title="第一章"></a>
+        <a href="#chapter-2" class="nav-line" data-title="第二章"></a>
+        <a href="#chapter-3" class="nav-line" data-title="第三章"></a>
+        <a href="#chapter-4" class="nav-line" data-title="第四章"></a>
+        <a href="#chapter-5" class="nav-line" data-title="第五章"></a>
+    </nav>
+
+    <!-- Main Blog Content -->
+    <main class="blog-container">
+        
+        <header class="blog-header">
+            <img src="https://i.pinimg.com/736x/5c/cc/30/5ccc30436d61700ded360abc031f004f.jpg" alt="小说封面">
+            <div class="caption">掉进兔子洞</div>
+        </header>
+
+        <!-- Section 1 -->
+        <section class="blog-section" id="chapter-1">
+            <h2>第一章　掉进兔子洞</h2>
+            <p>爱丽丝坐在河岸上，陪着姐姐，实在无事可做。她瞥了几眼姐姐手里的书，里头既没有插图，也没有对话。“一本书要是没有插图和对话，”她想，“还有什么意思呢？”天气热得她昏昏欲睡。她正琢磨着，编一串雏菊花环的乐趣，值不值得自己站起来去摘花，忽然，一只粉红眼睛的白兔从身旁跑了过去。</p>
+            <p>这倒没什么稀奇。连听到兔子自言自语地说“哎呀，哎呀，我要迟到了”，爱丽丝也觉得再自然不过。后来回想起来，她才觉得那时真该吃一惊。可当白兔当真从背心口袋里掏出一只表，瞧了一眼又匆匆往前赶时，她一下子跳了起来。她从没见过有背心口袋的兔子，更没见过兔子从口袋里掏表。她好奇极了，穿过田野追上去，恰好看见白兔钻进了树篱下的一个大洞。</p>
+            <p>爱丽丝紧跟着跳了下去，压根没想过自己怎么出来。兔子洞先像隧道一样笔直向前伸了一段，接着猛地向下一折。来得实在太突然，她还来不及想怎么停住，就已经掉进了一口很深的井里。</p>
+            <p>也许是井太深，也许是她落得太慢，总之她有足够的时间四处张望，猜猜接下来会出什么事。她先往下看，想弄明白自己将落到哪里，可底下一片漆黑。再看四壁，竟排满了橱柜和书架，几处挂钩上还挂着地图和图画。经过一个架子时，她顺手拿下一只写着“甜橙果酱”的罐子。真叫人失望，里面是空的。她怕扔下去砸到人，等飘过下一只橱柜，便设法把罐子放了进去。</p>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="blog-section" id="chapter-2">
+            <h2>第二章　泪水池</h2>
+            <p>“越来越怪啦！”爱丽丝叫道。她惊讶得连话都快说不好了。“我正像一架天底下最大的望远镜那样伸展开来呢！再见啦，我的脚！”她低头去看，双脚已经远得几乎看不见了。“可怜的小脚呀，今后谁给你们穿鞋袜呢？我肯定是够不着了。离得这么远，你们只好自己想办法。不过，”她又想，“我得对它们好一点，否则它们也许不肯往我想去的地方走。让我想想，每年圣诞节我都送它们一双新靴子吧。”</p>
+            <p>她接着盘算该怎么办。“得请人把靴子送过去，”她想，“给自己的脚寄礼物，多有趣呀！收件地址写出来也一定奇怪极了。壁炉前，围栏旁的地毯上，爱丽丝的右脚先生亲启。爱你的爱丽丝寄。哎呀，我尽说些什么傻话呀！”</p>
+            <p>就在这时，她的头撞上了大厅的天花板。原来她已经长到九英尺多高了。她马上拿起那把小金钥匙，匆匆走到通往花园的小门前。可怜的爱丽丝！她侧身躺下，也只能勉强用一只眼睛往花园里看。要挤过去，比先前更没希望了。她坐下来，又哭了起来。</p>
+            <p>“真该害臊，”爱丽丝对自己说，“这么大的姑娘了，还哭个没完！我叫你马上停下来！”可眼泪还是一股劲地往下掉，足足流了好几加仑。她身边积起一大池泪水，约有四英寸深，一直漫到大厅中央。</p>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="blog-section" id="chapter-3">
+            <h2>第三章　一场奇怪的赛跑和一个长故事</h2>
+            <p>岸上聚集的这一群，模样着实古怪。鸟儿的羽毛乱蓬蓬的，兽儿的皮毛紧贴在身上，个个都在滴水，又生气又难受。头等大事自然是怎样把自己弄干。大家商量了一会儿，爱丽丝就和它们熟络地聊了起来，仿佛从小便认识。她还和一只鹦鹉争论了好半天。鹦鹉最后闹了别扭，只说“我比你年长，自然懂得更多”。爱丽丝非得先知道它多大才肯认账，鹦鹉又坚决不肯说，争论便只好作罢。</p>
+            <p>最后，那只看起来颇有威望的老鼠高声说道，“大家坐下来，听我说！我很快就能让你们干透！”大家立刻围坐成一个大圈，老鼠在正中央。爱丽丝焦急地盯着它，她觉得自己要是再不快点弄干，准会得一场重感冒。</p>
+            <p>“咳咳！”老鼠摆出一副郑重的神气，“都准备好了吗？这是我所知道的最干巴巴的一段话。请大家安静！‘征服者威廉得到了教皇的支持。英格兰人当时缺少领袖，近来又早已习惯了篡位和征服，便很快归顺了他。麦西亚和诺森布里亚的两位伯爵埃德温与莫卡——’”</p>
+            <p>“呃！”鹦鹉打了个寒战。“对不起，”老鼠皱着眉，却十分客气地问，“您说话了吗？”“我没有！”鹦鹉赶忙答道。“我还以为您说了呢，”老鼠说，“那我接着讲。‘麦西亚和诺森布里亚的两位伯爵埃德温与莫卡都宣布拥护他。甚至那位爱国的坎特伯雷大主教斯蒂甘德也认为，最好还是——’”</p>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="blog-section" id="chapter-4">
+            <h2>第四章　白兔派来了小比尔</h2>
+            <p>回来的正是那只白兔。它一路小跑，焦急地东张西望，像是丢了什么东西。爱丽丝听见它嘟囔着，“公爵夫人！公爵夫人！哎呀，我的爪子！我的白毛和胡须呀！她一定会叫人砍掉我的脑袋，准没错！我到底把它们丢在哪儿了？”爱丽丝立刻猜到它在找那把扇子和那副白色小羊皮手套，便好心帮它找起来。可哪里都不见踪影。自从在泪水池里游了一回泳，一切似乎都变了，连那座有玻璃桌和小门的大厅都不见了。</p>
+            <p>没过多久，白兔注意到了四下寻找的爱丽丝，气呼呼地喊道，“玛丽安，你在外头干什么？马上跑回家去，给我拿副手套和一把扇子来！快点！”爱丽丝吓了一跳，连解释它认错人的工夫都没有，立刻顺着它指的方向跑去。</p>
+            <p>“它把我当成了它的女佣，”爱丽丝边跑边想，“等它发现我是谁，一定大吃一惊！不过我还是先把扇子和手套拿给它吧，前提是我能找到。”说话间，她来到一栋整洁的小房子前。门上钉着一块亮闪闪的黄铜牌，刻着“白兔先生”。她顾不上敲门，径直走进去，匆匆跑上楼，生怕遇上真正的玛丽安，还没找到东西就被赶出门。</p>
+            <p>“给一只兔子跑腿，多奇怪呀！”爱丽丝自言自语，“我看接下来，连黛娜也要差我去办事了。”她不禁想象起来。“爱丽丝小姐！快过来，该准备出去散步啦！”“马上来，保姆！不过黛娜回来之前，我得守着这个老鼠洞，不能让老鼠跑出去。”她接着想，“要是黛娜真这样使唤起人来，家里怕是不会再留它了。”</p>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="blog-section" id="chapter-5">
+            <h2>第五章　毛毛虫的忠告</h2>
+            <p>毛毛虫和爱丽丝默默地对望了好一阵。最后，毛毛虫从嘴里拿开水烟管，用懒洋洋、睡意蒙眬的声音问道，“你是谁？”这样的开场白实在叫人不知怎么接。爱丽丝有点害羞地说，“我……先生，我眼下也说不大准。至少今天早晨起床的时候，我还知道自己是谁。可从那以后，我想我已经变过好几回了。”</p>
+            <p>“这话是什么意思？”毛毛虫严厉地问，“把你自己解释清楚！”“先生，我恐怕解释不了我自己，”爱丽丝说，“您瞧，我已经不是原来的我了。”“我瞧不出来。”毛毛虫说。“恐怕我也没法说得更明白了，”爱丽丝很有礼貌地回答，“我自己就没弄懂。一天之内变了这么多种大小，实在叫人糊涂。”</p>
+            <p>“一点也不。”毛毛虫说。“也许您还没碰上这样的事，”爱丽丝说，“不过等您要变成蛹的时候，您知道，总有这么一天的，然后再变成蝴蝶，我想您总会觉得有一点儿古怪吧？”“一点也不会。”毛毛虫说。“那也许您的感觉和我不同，”爱丽丝说，“我只知道，换作我，一定会觉得很古怪。”</p>
+            <p>“你！”毛毛虫轻蔑地说，“你又是谁？”这下谈话又绕回了开头。毛毛虫总是这样惜字如金，爱丽丝有点恼火。她挺直了身子，一本正经地说，“我想，您应该先告诉我您是谁。”“为什么？”毛毛虫问。这又是个难题。爱丽丝想不出什么好理由，见毛毛虫看上去心情糟极了，便转身走开。</p>
+            <p>“回来！”毛毛虫在身后喊她，“我有重要的话要说！”这倒挺让人期待。爱丽丝转身走了回来。“别发脾气。”毛毛虫说。“就这些？”爱丽丝尽力把火气压了下去。“还有。”毛毛虫说。</p>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Precise Scroll Listener for ScrollSpy ---
+        const sections = document.querySelectorAll('.blog-section');
+        const navLines = document.querySelectorAll('.nav-line');
+
+        function updateNav() {
+            let current = '';
+            
+            // Detection line is 1/3 down the screen
+            const scrollPos = window.scrollY + (window.innerHeight / 3);
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            // Special case: if we are at the absolute bottom of the page
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) {
+                current = sections[sections.length - 1].getAttribute('id');
+            }
+
+            // Update classes
+            navLines.forEach(line => {
+                line.classList.remove('active');
+                if (line.getAttribute('href') === `#${current}`) {
+                    line.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateNav);
+        
+        // Initial call to set correct state on load
+        updateNav();
+
+        // --- Custom Cinematic Smooth Scroll Animation ---
+        navLines.forEach(line => {
+            line.addEventListener('click', function(e) {
+                e.preventDefault(); // Stop native jump
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // target position minus the 100px padding we defined earlier
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - 100;
+                    const startPosition = window.scrollY;
+                    const distance = targetPosition - startPosition;
+                    
+                    const duration = 1000; // 1 second duration for cinematic feel
+                    let start = null;
+                    
+                    // Cinematic Easing Function (easeInOutQuart)
+                    function easeInOutQuart(t) {
+                        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+                    }
+
+                    function step(timestamp) {
+                        if (!start) start = timestamp;
+                        const progress = timestamp - start;
+                        
+                        // Calculate completion percentage (0 to 1)
+                        let percentage = Math.min(progress / duration, 1);
+                        
+                        // Apply easing curve
+                        const easing = easeInOutQuart(percentage);
+                        
+                        window.scrollTo(0, startPosition + (distance * easing));
+                        
+                        if (progress < duration) {
+                            window.requestAnimationFrame(step);
+                        } else {
+                            // Ensure precise final landing
+                            window.scrollTo(0, targetPosition);
+                        }
+                    }
+                    
+                    window.requestAnimationFrame(step);
+                }
+            });
+        });
+    </script>
+<script src="../../_fit.js"></script>
+</body>
+</html>

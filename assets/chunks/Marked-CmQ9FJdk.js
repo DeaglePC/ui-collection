@@ -1,0 +1,1 @@
+import{j as n}from"./client-C42KW-Vk.js";function o({text:r,q:s}){const e=s?r.toLowerCase().indexOf(s.toLowerCase()):-1;return e<0?n.jsx(n.Fragment,{children:r}):n.jsxs(n.Fragment,{children:[r.slice(0,e),n.jsx("mark",{children:r.slice(e,e+s.length)}),r.slice(e+s.length)]})}export{o as M};

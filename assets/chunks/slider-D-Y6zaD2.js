@@ -1,0 +1,1 @@
+import{j as a}from"./client-C42KW-Vk.js";import{S as s}from"./runner-DC18bGyo.js";const e='<sakuga-slider id="el" value="30" label="Volume"></sakuga-slider>';function o(){return a.jsx(s,{slug:"slider",markup:e})}export{o as default};

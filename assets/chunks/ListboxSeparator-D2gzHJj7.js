@@ -1,0 +1,1 @@
+import{r as s}from"./client-C42KW-Vk.js";import{b as a}from"./useRenderElement-IbNFTxHr.js";const d=s.forwardRef(function(r,t){const{className:i,render:p,orientation:e="horizontal",style:f,...o}=r;return a("div",r,{state:{orientation:e},ref:t,props:[{role:"presentation"},o]})});export{d as L};

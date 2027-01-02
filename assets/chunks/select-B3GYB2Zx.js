@@ -1,0 +1,1 @@
+import{j as o}from"./client-C42KW-Vk.js";import{S as t}from"./runner-DC18bGyo.js";const a='<sakuga-select id="el" placeholder="Choose model"><option value="flash">Flash</option><option value="pro">Pro</option><option value="ultra">Ultra</option></sakuga-select>';function s(){return o.jsx(t,{slug:"select",markup:a})}export{s as default};

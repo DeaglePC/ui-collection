@@ -1,0 +1,1 @@
+import{j as t}from"./client-C42KW-Vk.js";import{J as o}from"./runner-XphFu0Db.js";import"./stage-i18n-CrbE8SK_.js";const e='<jelly-otp label="Verification code" length="6" variant="azure"></jelly-otp>';function i(){return t.jsx(o,{slug:"otp",markup:e})}export{i as default};
