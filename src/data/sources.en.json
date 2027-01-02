@@ -243,5 +243,20 @@
     "All 71 free open-source claymorphism shadcn registry items from registry.json (1 registry:style pouf.css, 2 registry:lib modules tone and numberinput-math, 40 Radix UI + CVA + Recharts registry:ui components, and 28 complete registry:block workspaces/templates).",
     "No paid tier. The www/ docs site and gallery test harness are excluded.",
     "Repository LICENSE, MIT. Copyright (c) 2026 Mojtaba Beheshti. Visual language adapted from MIT-licensed novusgfx/retro-design-system (39-claymorphism)."
+  ],
+  "spec01": [
+    "All 70 core reusable open-source items from https://spec-01.vercel.app/r/registry.json (1 core hardware root/CSS/haptics/audio runtime, 62 @ui-sdk/react hardware UI controls, and 7 complete pocket hardware device blocks: color, dashboard, image-editor, midi-editor, music-player, paint, and timer), bundled with all 52 upstream interactive demo references.",
+    "No paid tier. The 52 *-demo registry entries serve as preview references without creating duplicate cards; Unsplash photos under public/photos/ and SIL OFL 1.1 Spec Mono font binaries under public/fonts/ are strictly excluded and replaced with procedural SVG graphics and system monospace stacks in preview stages.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Shu Ding."
+  ],
+  "skinsui": [
+    "All 163 free open-source items from https://skinsui.dev/r/registry.json (1 registry:theme perceptual hue/shadow/motion token foundation + all 162 single-file .tsx material skin components spanning 27 component types and 27 material aesthetics, built on @base-ui/react and motion/react). Official llms.txt and auth-free HTTP MCP at https://skinsui.dev/mcp.",
+    "No paid tier. The docs site shell and site font binaries are excluded; card, frame, and avatar previews use procedural inline SVG placeholders instead of external image URLs.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 Skins UI."
+  ],
+  "tweenui": [
+    "All 71 core reusable open-source items from https://tween-ui.staticmania.com/r/registry.json (34 registry:ui GSAP/CSS micro-interaction components + 37 registry:block interactive page sections), paired with all 71 upstream demo files and lib/utils.ts. Official llms.txt at https://tween-ui.staticmania.com/llms.txt.",
+    "No paid tier. The 71 registry:example items are bundled as preview references without creating duplicate cards; the docs site shell is excluded.",
+    "Repository LICENSE, MIT. Copyright (c) 2026 StaticMania."
   ]
 }

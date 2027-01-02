@@ -53,6 +53,9 @@ const STAGE_SOURCES = [
   "auraclash",
   "mose",
   "firstpouf",
+  "spec01",
+  "skinsui",
+  "tweenui",
 ];
 
 // Detect actual generated stage mounts on disk so zero broken stage links exist.
@@ -106,6 +109,9 @@ const SOURCE_ORDER = [
   "auraclash",
   "mose",
   "firstpouf",
+  "spec01",
+  "skinsui",
+  "tweenui",
   "republic",
   "arc",
   "cybr",

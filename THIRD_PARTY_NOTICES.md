@@ -493,3 +493,33 @@
 - 收录：`registry.json` 中的全部 71 个免费开源 shadcn 注册表条目（1 个 `registry:style` 粉彩黏土主题 `pouf.css`、2 个 `registry:lib` 工具模块 `tone` 与 `numberinput-math`、40 个基于 Radix UI + CVA + Recharts 的 `registry:ui` 组件与 28 个完整 `registry:block` 页面与工作台区块），随条目附带官方 `demos/` 演示代码与共享主题样式。
 - 未收录：无 Pro 档。文档站 `www/` 与画廊测试外壳未收录。
 - 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Mojtaba Beheshti`。
+
+## SPEC-01 Hardware
+- 站点：https://spec-01.vercel.app/
+- 仓库：https://github.com/shuding/spec-01
+- 许可：MIT（代码与皮肤样式，100% 免费开源，无 Pro 档；上游 `public/fonts/` 中的 `Spec Mono` 字体为 SIL OFL 1.1、`public/photos/` 为 Unsplash License，二者均未复制）
+- 许可原文：https://github.com/shuding/spec-01/blob/main/LICENSE（本地副本：`LICENSES/SPEC-01-MIT.txt`）
+- 作者：Shu Ding
+- 收录：官方注册表 `https://spec-01.vercel.app/r/registry.json` 中的全部 70 个核心可复用开源项（1 个核心 `hardware` 样式与声学/触觉行为运行时、62 个基于 `@ui-sdk/react` 与 `@carbon/icons-react` 的 `registry:ui` 硬件控件、7 个 `registry:block` 口袋硬件设备：`color`、`dashboard`、`image-editor`、`midi-editor`、`music-player`、`paint`、`timer`），随条目附带 52 份官方 `examples/*-demo.tsx` 演示参考。
+- 未收录：无 Pro 档。52 个 `*-demo` 仅作为对应控件的交互预览参考不重复建卡片；严禁且未复制 `public/photos/` 的 Unsplash 照片与 `public/fonts/` 字体二进制，预览舞台使用纯 SVG/CSS 程序化占位图案与系统等宽字体栈。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Shu Ding`。
+
+## Skins UI
+- 站点：https://skinsui.dev/（AI 文档：https://skinsui.dev/llms.txt ｜ 免认证 HTTP MCP：https://skinsui.dev/mcp）
+- 仓库：https://github.com/ksparth12/skins-ui
+- 许可：MIT（组件与令牌源码，100% 免费开源，无 Pro 档；文档站自有字体二进制与外部照片均未复制）
+- 许可原文：https://github.com/ksparth12/skins-ui/blob/main/LICENSE（本地副本：`LICENSES/Skins-UI-MIT.txt`）
+- 作者：Skins UI
+- 收录：官方注册表 `https://skinsui.dev/r/registry.json` 中的全部 163 个免费开源项（1 个 `registry:theme` 感知色系与动效令牌基座 `skins.css` + 全部 162 个单文件 `.tsx` `registry:component` 材质皮肤，覆盖 27 类组件 × 27 种视觉材质皮肤，基于 `@base-ui/react` 与 `motion/react`）。
+- 未收录：无 Pro 档。文档站外壳与站点字体二进制（Cal Sans / Geist）未复制，预览舞台卡片/头像/相框示例使用内置程序化 SVG 占位画作替代外部图片链接。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 Skins UI`。
+
+## Tween UI
+- 站点：https://tween-ui.staticmania.com/（AI 文档：https://tween-ui.staticmania.com/llms.txt）
+- 仓库：https://github.com/StaticMania/tween-ui
+- 许可：MIT（100% 免费开源，无 Pro 档）
+- 许可原文：https://github.com/StaticMania/tween-ui/blob/main/LICENSE（本地副本：`LICENSES/Tween-UI-MIT.txt`）
+- 作者：StaticMania
+- 收录：官方注册表 `https://tween-ui.staticmania.com/r/registry.json` 中的全部 71 个核心可复用开源项（34 个 `registry:ui` GSAP / CSS 微交互组件 + 37 个 `registry:block` 交互式页面区块），随条目附带 71 份官方 `registry/demos/*.tsx` 演示代码与 `lib/utils.ts`。
+- 未收录：无 Pro 档。71 个 `registry:example` 仅作为对应组件/区块的预览参考不重复建卡片；文档站外壳未收录。
+- 依据：公开仓库 `LICENSE` 为 MIT，`Copyright (c) 2026 StaticMania`。

@@ -179,5 +179,13 @@
   "黏土拟态": "claymorphism",
   "粉彩": "pastel",
   "设计令牌": "design tokens",
-  "动效组件": "motion widget"
+  "动效组件": "motion widget",
+  "口袋硬件": "pocket hardware",
+  "声学反馈": "haptics & sound",
+  "材质皮肤": "material skin",
+  "新粗野主义": "brutalism",
+  "新拟态": "neumorphism",
+  "镀铬金属": "liquid chrome",
+  "动效区块": "animated block",
+  "微交互动效": "GSAP motion"
 }

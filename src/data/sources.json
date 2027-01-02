@@ -586,5 +586,41 @@
     "included": "registry.json 中的全部 71 个免费开源粉彩黏土风 shadcn 注册表条目（1 个 registry:style pouf.css、2 个 registry:lib tone 与 numberinput-math、40 个 Radix UI + CVA + Recharts 组件、28 个完整业务区块与页面模板）。",
     "excluded": "无 Pro 档。文档站 www/ 与测试画廊外壳未收录。",
     "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Mojtaba Beheshti；视觉语言改编自 MIT 许可的 novusgfx/retro-design-system（39-claymorphism）。"
+  },
+  {
+    "id": "spec01",
+    "name": "SPEC-01 Hardware",
+    "url": "https://spec-01.vercel.app/",
+    "repo": "https://github.com/shuding/spec-01",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/shuding/spec-01/blob/main/LICENSE",
+    "author": "Shu Ding",
+    "included": "官方注册表 https://spec-01.vercel.app/r/registry.json 中的全部 70 个核心可复用开源项（1 个核心 hardware 样式与声学/触觉行为运行时、62 个基于 @ui-sdk/react 的硬件拟物控件、7 个口袋硬件设备区块：CX-1 Color、DX-1 Dashboard、IX-1 Photo、MX-1 MIDI、MP-1 Player、PX-1 Paint、TM-1 Timer），随条目附带 52 份官方交互演示参考。",
+    "excluded": "无 Pro 档。52 个 *-demo 仅作为对应控件的预览参考不重复建卡片；严禁且未复制上游 public/photos/ 的 Unsplash 照片与 public/fonts/ 的 SIL OFL 1.1 Spec Mono 字体文件，预览舞台以程序化 SVG 占位图案与系统等宽字体栈替代。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Shu Ding。"
+  },
+  {
+    "id": "skinsui",
+    "name": "Skins UI",
+    "url": "https://skinsui.dev/",
+    "repo": "https://github.com/ksparth12/skins-ui",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/ksparth12/skins-ui/blob/main/LICENSE",
+    "author": "Skins UI",
+    "included": "官方注册表 https://skinsui.dev/r/registry.json 中的全部 163 个免费开源项（1 个 registry:theme 感知色系令牌基座 + 全部 162 个单文件 .tsx 材质皮肤实现，覆盖 27 类组件 × 27 种视觉材质皮肤，基于 @base-ui/react 与 motion/react）；另提供官方 llms.txt 与免认证 HTTP MCP（https://skinsui.dev/mcp）。",
+    "excluded": "无 Pro 档。文档站外壳与站点自有字体二进制未复制，预览舞台以程序化 SVG 占位插画替代外部图片。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 Skins UI。"
+  },
+  {
+    "id": "tweenui",
+    "name": "Tween UI",
+    "url": "https://tween-ui.staticmania.com/",
+    "repo": "https://github.com/StaticMania/tween-ui",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/StaticMania/tween-ui/blob/main/LICENSE",
+    "author": "StaticMania",
+    "included": "官方注册表 https://tween-ui.staticmania.com/r/registry.json 中的全部 71 个核心可复用开源项（34 个 registry:ui GSAP / CSS 微交互组件 + 37 个 registry:block 交互式页面区块），随条目附带 71 份官方演示代码与 lib/utils.ts；另提供官方 llms.txt。",
+    "excluded": "无 Pro 档。71 个 registry:example 仅作为对应项的交互预览参考不重复建卡片；文档站外壳未收录。",
+    "why": "仓库 LICENSE 为 MIT，Copyright (c) 2026 StaticMania。"
   }
 ]

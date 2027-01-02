@@ -139,6 +139,18 @@ export function noticeInEnglish(item) {
     const registry = item.install.split(" ").at(-1);
     return `MIT (100% free open-source, no Pro tier; visual language adapted from MIT novusgfx/retro-design-system 39-claymorphism), Copyright (c) 2026 Mojtaba Beheshti. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Built with Radix UI, CVA, Recharts, and Tailwind v4 claymorphism utilities.`;
   }
+  if (sourceId === "spec01") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT (code and stylesheets, 100% free open-source, no Pro tier; upstream Spec Mono SIL OFL 1.1 fonts and Unsplash photos are excluded), Copyright (c) 2026 Shu Ding. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Built on @ui-sdk/react, @ui-sdk/core, and @carbon/icons-react with tactile haptics and synthesized sounds.`;
+  }
+  if (sourceId === "skinsui") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT (single-file component and token source, 100% free open-source, no Pro tier; docs site font binaries excluded), Copyright (c) 2026 Skins UI. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. AI llms.txt: https://skinsui.dev/llms.txt. Auth-free HTTP MCP: https://skinsui.dev/mcp.`;
+  }
+  if (sourceId === "tweenui") {
+    const registry = item.install.split(" ").at(-1);
+    return `MIT (100% free open-source, no Pro tier), Copyright (c) 2026 StaticMania. Original: ${item.originalUrl}. Repository: ${item.repo}. Registry: ${registry}. Official llms.txt: https://tween-ui.staticmania.com/llms.txt. Built with GSAP, @gsap/react, Tailwind CSS, and pure CSS micro-interactions.`;
+  }
   if (notes[sourceId]) return notes[sourceId];
   // The other notices share a provenance template. Keep per-item URLs and dependencies.
   return notice
